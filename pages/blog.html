@@ -840,6 +840,8 @@
   }
 </style>
 <link rel="stylesheet" href="../assets/interface-polish.css">
+<link rel="stylesheet" href="../assets/cybersecurity-reading.css">
+<script src="../js/blog-title-highlights.js" defer></script>
 <script defer src="../js/interface-polish.js"></script>
 </head>
 <body>
@@ -6241,6 +6243,9 @@ BLOG_SIMS['tokens-claude-code']=function(root){
 <script src="../data/prompt-workshops.js"></script>
 <script src="../data/prompt-concepts.js"></script>
 <script src="../js/prompt-articles.js"></script>
+<script src="../js/cybersecurity-reading.js"></script>
+<script src="../data/cybersecurity-readings.js"></script>
+<script src="../js/cybersecurity-articles.js"></script>
 <script src="../paths/article-playlists.js"></script>
 <script src="../paths/blog-technologies.js"></script>
 <script>
@@ -6331,7 +6336,7 @@ BLOG_SIMS['tokens-claude-code']=function(root){
     var head=document.createElement('header'); head.className='p-head';
     head.innerHTML='<a class="p-back" href="#">'+IC.back+'Todos os artigos</a><div>'+pill(d.tag)+'</div><h1>'+esc(d.title)+'</h1><p class="p-sub">'+esc(d.sub)+'</p>'
       +'<div class="p-by"><img class="p-ava" src="'+AUTHOR.photo+'" alt="" width="40" height="40" loading="lazy">'
-      +'<span class="p-by-t"><b>'+AUTHOR.name+'</b><small>'+esc(d.tag)+' · '+d.min+' min de leitura</small></span>'
+      +'<span class="p-by-t"><b>'+AUTHOR.name+'</b><small>'+esc(d.tag)+' · '+d.min+(d.readingTime?' min de leitura e prática':' min de leitura')+'</small></span>'
       +'<a class="p-li" href="'+AUTHOR.linkedin+'" target="_blank" rel="noopener">'+LI_IC+'Conectar no LinkedIn</a></div>';
     p.insertBefore(head,cov);
     /* cartão do autor no fim do artigo */

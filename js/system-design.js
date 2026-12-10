@@ -87,23 +87,25 @@
     return items.map(id=>'<a href="'+url(byId(id))+'">'+code(id)+' · '+esc(byId(id).title)+'</a>').join('<br>');
   }
   function articleContent(item,data){
+    const expanded=window.CYBER_READINGS?.[item.catalogId];
     const visualStory=SYSTEM_DESIGN_CONCEPTS[item.slug];
-    const sections=data.sections.map(([title,body],i)=>'<section>'+heading('tema-'+(i+1),title)+'<p>'+esc(body)+'</p></section>').join('');
+    const sections=expanded?'<div data-cyber-reading-host></div>':data.sections.map(([title,body],i)=>'<section>'+heading('tema-'+(i+1),title)+'<p>'+esc(body)+'</p></section>').join('');
     const options=data.challenge[1].map(([label,result],i)=>'<button class="sd-pick" type="button" data-answer="'+i+'" aria-pressed="false">'+esc(label)+'</button>').join('');
-    const toc=[['conceito','Conceito em movimento'],...data.sections.map(([title],i)=>['tema-'+(i+1),title]),['exemplo','Exemplos e trade-offs'],['simulacao',item.simulation],['ferramenta',item.tool],['decisoes','Checklist'],['desafio','Mini desafio'],['referencias','Referências']];
+    const readingToc=expanded?[...expanded.sections.map((section,i)=>['cyber-'+i,section.title]),['cyber-pratica','Uma decisão para praticar'],['cyber-resumo','Leve para a próxima prática']]:data.sections.map(([title],i)=>['tema-'+(i+1),title]);
+    const toc=[['conceito','Conceito em movimento'],...readingToc,['exemplo','Exemplos e trade-offs'],['simulacao',item.simulation],['ferramenta',item.tool],['decisoes','Checklist'],['desafio','Mini desafio'],['referencias','Referências']];
     host.innerHTML='<a href="'+home+'">← Trilha de System Design</a>'
       +banner(item.title,'Artigo '+code(item.id)+' · Módulo '+code(item.moduleId)+' · '+item.level,item)
       +'<div class="sd-read-grid"><article class="sd-read" aria-label="'+esc(item.title)+'">'
       +'<div class="sd-metadata"><span>'+item.min+' min com prática</span>'+ (item.prerequisiteIds.length?'<details><summary>Pré-requisitos</summary>'+related(item.prerequisiteIds)+'</details>':'<span>Sem pré-requisitos</span>')+'</div>'
-      +'<p class="concept-lead">'+esc(visualStory.lead)+'</p><p><strong>Objetivo de aprendizagem.</strong> '+esc(data.objective)+'</p><div data-concept-story></div>'+sections
+      +'<p class="concept-lead">'+esc(expanded?.lead||visualStory.lead)+'</p><p><strong>Objetivo de aprendizagem.</strong> '+esc(data.objective)+'</p><div data-concept-story></div>'+sections
       +'<section>'+heading('exemplo','Exemplos e trade-offs')+'<h3>Cenário simples</h3><p>'+esc(data.simple)+'</p><h3>Com escala ou falhas</h3><p>'+esc(data.scale)+'</p></section>'
       +'<section>'+heading('simulacao',item.simulation)+'<div data-sd-sim class="sd-design"></div></section>'
       +'<section>'+heading('ferramenta',item.tool)+'<div data-sd-tool class="sd-design"></div><a href="'+home+'/tools/'+item.slug+'">Abrir no catálogo</a></section>'
       +'<section>'+heading('decisoes','Decisões e erros comuns')+'<p><strong>Antipadrão.</strong> '+esc(data.error)+'</p><ul>'
       +data.checks.map(line=>'<li><label><input type="checkbox"> '+esc(line)+'</label></li>').join('')+'</ul><p><strong>Em resumo.</strong> '+esc(data.summary)+'</p></section>'
       +'<section>'+heading('desafio','Mini desafio')+'<p>'+esc(data.challenge[0])+'</p><div class="sd-actions">'+options+'</div><output data-sd-feedback class="sd-output" aria-live="polite"></output></section>'
-      +'<section>'+heading('referencias','Referências')+'<ul>'+data.refs.map(key=>{
-        const [title,address]=SD_REFERENCES[key]; return '<li><a href="'+esc(address)+'" target="_blank" rel="noopener">'+esc(title)+'</a></li>';
+      +'<section class="cyber-references">'+heading('referencias','Referências')+'<ul>'+(expanded?expanded.refs:data.refs.map(key=>SD_REFERENCES[key])).map(([title,address])=>{
+        return '<li><a href="'+esc(address)+'" target="_blank" rel="noopener">'+esc(title)+'</a></li>';
       }).join('')+'</ul>'+(item.relatedArticleIds.length?'<p><strong>Leia também</strong><br>'+related(item.relatedArticleIds)+'</p>':'')+'</section>'
       +'<nav class="sd-actions" aria-label="Continuar trilha">'+(byId(item.id-1)?'<a class="sd-btn" href="'+url(byId(item.id-1))+'">← Anterior</a>':'')
       +'<button type="button" class="sd-btn" data-sd-done></button>'+(byId(item.id+1)?'<a class="sd-btn" href="'+url(byId(item.id+1))+'">Próximo →</a>':'<a class="sd-btn" href="'+home+'">Voltar à trilha</a>')+'</nav></article>'
@@ -114,6 +116,18 @@
     conceptHeading.id='sd-conceito';conceptHeading.tabIndex=-1;
     host.querySelector('[data-concept-story]').replaceWith(concept);
     active.signal.addEventListener('abort',()=>concept.dispose(),{once:true});
+    if(expanded){
+      const reading=CyberReading.create(expanded,{includeLead:false,includeStory:false,includeReferences:false,prefix:'sd-cyber'});
+      host.querySelector('[data-cyber-reading-host]').replaceWith(reading);
+      active.signal.addEventListener('abort',()=>reading.dispose(),{once:true});
+      reading.querySelectorAll('pre').forEach(pre=>{
+        const button=document.createElement('button');button.type='button';button.className='sd-btn';button.textContent='Copiar exemplo';
+        button.addEventListener('click',async()=>{
+          try{await navigator.clipboard.writeText(pre.querySelector('code').textContent);button.textContent='Copiado';}
+          catch(error){button.textContent='Selecione o exemplo para copiar';}
+        });pre.after(button);
+      });
+    }
     const done=readProgress(), mark=host.querySelector('[data-sd-done]');
     const renderMark=()=>{
       mark.textContent=done.has(item.id)?'Concluído':'Marcar como concluído';

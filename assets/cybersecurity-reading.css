@@ -1,0 +1,46 @@
+.cyber-reading{font-family:Georgia,"Times New Roman",serif;font-size:1.045rem;line-height:1.9;min-width:0}
+.cyber-reading .cyber-lead{font-size:1.16rem;line-height:1.85;max-width:72ch}
+.cyber-reading-goal{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:17px 20px;margin:20px 0 30px;font-family:var(--sans);font-size:.9rem}
+.cyber-reading-goal p{margin:5px 0 0}
+.cyber-chapter{margin:34px 0;max-width:82ch}
+.cyber-reading h2{font:780 clamp(1.35rem,2.5vw,1.9rem)/1.35 var(--sans);letter-spacing:-.025em;margin:0 0 20px;scroll-margin-top:calc(var(--head-h) + 18px)}
+.cyber-reading h3{font:730 1.1rem/1.5 var(--sans);margin:25px 0 12px}
+.cyber-reading p{margin:0 0 20px;max-width:78ch}
+.cyber-reading code{overflow-wrap:anywhere}
+.cyber-reading pre{max-width:100%;overflow:auto;font-size:.86rem;line-height:1.75;white-space:pre}
+.cyber-reading pre code{overflow-wrap:normal}
+.cyber-table{overflow:auto;max-width:100%;margin:20px 0;overscroll-behavior-inline:contain}
+.cyber-table table{font:400 .88rem/1.65 var(--sans);min-width:min(100%,600px);border-collapse:collapse;width:100%}
+.cyber-table :is(th,td){padding:13px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cyber-table th{font-weight:750;background:var(--soft)}
+.cyber-sketch{margin:32px 0;border:1px solid var(--line);border-radius:10px;overflow:auto;background:#f9fbfd;color:#263448;overscroll-behavior-inline:contain}
+.cyber-sketch svg{display:block;width:100%;height:auto;min-width:560px}
+.cyber-sketch rect{fill:white;stroke:#8ba0ba;stroke-width:1.5}
+.cyber-sketch g:nth-child(n+4) rect{fill:#e9f2ff;stroke:#4877a3}
+.cyber-sketch text{fill:#263448;font:650 12px var(--sans)}
+.cyber-sketch path{stroke:#4877a3;stroke-width:1.6;fill:none}
+.concept-story[data-cyber-layout="flow"] .concept-edge-label{transform:translateY(-40px)}
+.cyber-sketch figcaption{padding:8px 18px 16px;font:500 .83rem/1.7 var(--sans);max-width:80ch;color:#465b72}
+.cyber-check,.cyber-takeaways,.cyber-references{margin:32px 0;padding-top:24px;border-top:1px solid var(--line)}
+.cyber-choices{display:flex;flex-wrap:wrap;gap:10px}
+.cyber-check button,.cyber-platforms button{padding:10px 14px;min-height:44px;border:1px solid var(--line-strong);border-radius:7px;background:var(--card);color:var(--ink);font:650 .88rem/1.6 var(--sans);cursor:pointer}
+.cyber-platforms{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.cyber-platforms button:hover,.cyber-check button:hover{border-color:var(--accent);background:var(--soft)}
+.cyber-reading :is(button,a):focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.cyber-reading :is(code,pre){font-family:var(--mono)}
+.cyber-reading :is(.concept-story,.cyber-platforms){font-family:var(--sans)}
+.cyber-platform-label{font:700 .8rem/1.5 var(--sans);color:var(--ink-soft);margin-top:30px}
+.cyber-check button[aria-pressed=true]{border-color:var(--accent);background:var(--soft)}
+.cyber-check output{display:block;padding:16px 18px;background:var(--soft);border-radius:8px;margin:15px 0;font:500 .95rem/1.8 var(--sans)}
+.cyber-check output:empty{display:none}
+.cyber-takeaways li{margin:12px 0;line-height:1.8}
+.cyber-references{font:.9rem/1.7 var(--sans)}
+.cyber-references li{margin:8px 0}
+.cyber-labs{padding-block:20px;margin:32px 0;border-top:1px solid var(--line)}
+.cyber-labs>h2{font:750 1.5rem/1.35 var(--sans)}
+:root{--title-marker:#ffe399;--title-marker-ink:#292416}
+.title-highlight{color:var(--title-marker-ink)!important;background:linear-gradient(178deg,transparent 3%,var(--title-marker) 5%,var(--title-marker) 94%,transparent 97%);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.01em .1em .04em;border-radius:2px;text-shadow:none;-webkit-text-fill-color:var(--title-marker-ink)}
+.sd-hero h1:has(.title-highlight){line-height:1.24}
+.p-head h1:has(.title-highlight),.feature-copy h2:has(.title-highlight){line-height:1.24}
+.cyber-reading h2:has(.title-highlight){line-height:1.5}
+@media(max-width:540px){.cyber-reading{font-size:1rem}.cyber-table table{min-width:500px}.cyber-reading-goal{padding:14px}.cyber-choices{flex-direction:column}}
