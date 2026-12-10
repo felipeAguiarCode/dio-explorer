@@ -1,5 +1,5 @@
 /* =====================================================================
-   PROJECTS — projetos (labs) DIO, web.dio.me/lab/...
+   PROJECTS — projetos DIO, com links para labs ou páginas públicas do desafio.
    Cada item:  id: {t, u, ancora}
      id      número único em todo o catálogo
      t, u    título e link
@@ -27,4 +27,6 @@ const PROJECTS={
   90:{t:"Agente de IA para Consultas SQL",u:"https://web.dio.me/lab/agente-de-ia-para-consultas-sql/learning/d29374c1-6aa6-44b9-98c4-41515fe7465a",ancora:58},
   91:{t:"Treinando seu Primeiro Modelo de Machine Learning para prever Vendas",u:"https://web.dio.me/lab/treinando-um-modelo-de-machine-learning-para-prever-vendas/learning/2923a5ee-1a38-4844-a00c-aac5ebc2214d",ancora:61},
   92:{t:"Criando um Chatbot Baseado em Conteúdo de PDFs",u:"https://web.dio.me/lab/como-criar-um-chat-que-responde-com-base-em-pdfs-proprios/learning/c2168e0e-783c-4977-a13f-20a064147b0c",ancora:93},
+  412:{t:"Docker: Utilização Prática no Cenário de Microsserviços",u:"https://www.dio.me/projects/docker-utilizacao-pratica-no-cenario-de-microsservicos",ancora:49,
+     ori:['Containers empilhados','a 3,5 9,2 15,5 9,8|b 3,5 9,8 9,14 3,11|c 9,8 15,5 15,11 9,14|a 9,13 15,10 21,13 15,16|b 9,13 15,16 15,22 9,19|c 15,16 21,13 21,19 15,22|l 5,8 5,10|l 7,9 7,12|l 17,17 17,20|l 19,16 19,18']},
 };
