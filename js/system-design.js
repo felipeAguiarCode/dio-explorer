@@ -12,6 +12,9 @@
   const heading=(id,text)=>'<h2 class="sd-section-title" id="sd-'+id+'" tabindex="-1">'+esc(text)+'</h2>';
   const jump=(route,section)=>route+'?sec='+section;
   const byId=id=>articles[id-1];
+  /* Seções publicadas antes da ampliação continuam apontando ao conceito correspondente. */
+  const legacySections={375:[0,1,2,3,4],377:[0,1,2,3,5],378:[0,1,3,4,5],
+    407:[0,2,3,4],408:[0,1,2,4],409:[0,3,2,3],410:[0,1,2,3],411:[0,1,3,4]};
   const normalized=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   function script(relative){
     return new Promise((resolve,reject)=>{
@@ -156,7 +159,11 @@
     active.signal.addEventListener('abort',()=>observer.disconnect(),{once:true});
   }
   function locate(section){
-    const element=section&&document.getElementById('sd-'+section);
+    const legacy=/^tema-(\d+)$/.exec(section||'');
+    const reading=host.querySelector('[data-cyber-reading]');
+    const index=legacy&&legacySections[reading?.dataset.cyberReading]?.[Number(legacy[1])-1];
+    const element=section&&(document.getElementById('sd-'+section)
+      ||(typeof index==='number'&&document.getElementById('sd-cyber-'+index)));
     if(element&&host.contains(element)){
       element.focus({preventScroll:true});
       element.scrollIntoView({block:'start'});
