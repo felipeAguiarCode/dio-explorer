@@ -18,8 +18,8 @@
                 ou 'blocos' (padrão)
      aprender   lista "O que você vai aprender"
      itens      na ordem de estudo: ids de data/ (cursos, projetos, mentorias com id...),
-                ou {id, nota} para explicar o papel daquele item no pack. Item sem capa (ou
-                com capa que não carrega) ganha uma das 20 capas animadas de js/pack-covers.js
+                ou {id, nota} para explicar o papel daquele item no pack. Cada item
+                recebe uma das 20 capas animadas de js/pack-covers.js.
    ===================================================================== */
 var LESSON_PACKS=[
   {id:'ia-do-zero', titulo:"IA do Zero",

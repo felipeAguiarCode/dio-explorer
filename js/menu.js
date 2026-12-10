@@ -4,12 +4,14 @@
    e o botão do celular é montado a partir dos links de <nav class="tabs">.
    Desktop: logo grudado à esquerda e abas como links simples (sem fundo,
    fonte fina, logo depois do logo); "Meu plano" segue no canto direito.
-   Celular (≤ 640px): as abas viram um menu hambúrguer no canto direito e o
-   botão "Meu plano" fica oculto.
+   Celular (≤ 640px): as abas viram um menu hambúrguer no canto direito.
    ===================================================================== */
 (function(){
   var BP=640;
   var css=''
+    +'.topbar{position:sticky;top:0;z-index:30;width:100%;background:rgba(22,22,23,.96);'
+    +  'border-bottom:1px solid rgba(255,255,255,.08);backdrop-filter:saturate(180%) blur(24px);'
+    +  '-webkit-backdrop-filter:saturate(180%) blur(24px)}'
     /* topo em largura total: logo na borda esquerda, como de costume */
     +':root .topbar .topbar-in{max-width:none;padding-left:24px;padding-right:24px}'
     /* abas: links simples, sem o fundo de pílula, fonte fina, colados ao logo */
@@ -22,7 +24,7 @@
     +':root .topbar .tab-ext .ext-ic{width:12px;height:12px;opacity:.7}'
     +':root .topbar .tab[aria-current="page"]::after{content:"";position:absolute;left:12px;right:12px;bottom:-2px;height:2px;border-radius:2px;background:#BF5AF2}'
     +'.mm-btn{display:none;flex:none;width:38px;height:38px;margin-left:2px;padding:0;border:0;border-radius:10px;place-items:center;'
-    +  'background:transparent;color:#f5f5f7;cursor:pointer;transition:background .2s}'
+    +  'background:transparent;color:#f5f5f7;font:inherit;cursor:pointer;transition:background .2s}'
     +'.mm-btn:hover{background:rgba(255,255,255,.08)}'
     +'.mm-btn:focus-visible{outline:3px solid rgba(191,90,242,.7);outline-offset:2px}'
     +'.mm-btn svg{width:22px;height:22px}'
@@ -45,8 +47,7 @@
     +'@media (max-width:'+BP+'px){'
     +  '.topbar .topbar-in{flex-wrap:nowrap}'
     +  '.topbar-in>.tabs{display:none}'
-    +  '.topbar-in>#planBtn{display:none}'
-    +  '.mm-btn{display:inline-grid}'
+    +  '.mm-btn{display:inline-grid;order:2}'
     +'}'
     +'@media (prefers-reduced-motion:reduce){.mm-panel{animation:none}}';
   var st=document.createElement('style');

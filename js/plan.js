@@ -160,20 +160,24 @@
     +  'font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,system-ui,Arial,sans-serif;font-size:.9rem;color:#f5f5f7;'
     +  'background:rgba(28,28,30,.96);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 16px;box-shadow:0 12px 30px rgba(0,0,0,.4);transition:opacity .25s,transform .25s}'
     +'.dp-toast.show{opacity:1;transform:translate(-50%,0)}'
-    /* botão criado nas páginas que não têm o "Meu plano" no topo */
-    +'.dp-btn{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:.8rem;font-weight:500;letter-spacing:-.01em;color:#f5f5f7;'
+    /* Botão do plano nos cabeçalhos com e sem marcação própria. */
+    +'.topbar-in>#planBtn{display:inline-flex;flex:none;align-items:center;gap:7px;font:inherit;font-size:.8rem;line-height:1.25;'
+    +  'font-weight:500;letter-spacing:-.01em;color:var(--ink,#f5f5f7);text-decoration:none;white-space:nowrap;'
     +  'background:transparent;border:0;border-radius:980px;padding:7px 12px;cursor:pointer;transition:background .2s}'
-    +'.dp-btn:hover{background:rgba(255,255,255,.08)}'
-    +'.dp-btn svg{width:16px;height:16px}'
-    +'.dp-btn .plan-count{min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:inline-grid;place-items:center;background:#B700FF;color:#fff;font-size:.7rem;font-weight:600}'
-    +'.dp-btn .plan-count.zero{background:rgba(118,118,128,.24);color:#a1a1a6}'
+    +'.topbar-in>#planBtn:hover{background:var(--fill,rgba(255,255,255,.08))}'
+    +'#planBtn svg{width:16px;height:16px;flex:none}'
+    +'#planBtn .plan-count{min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:inline-grid;place-items:center;'
+    +  'background:var(--brand,#B700FF);color:#fff;font-size:.7rem;font-weight:600}'
+    +'#planBtn .plan-count.zero{background:var(--fill,rgba(118,118,128,.24));color:var(--ink-soft,#a1a1a6)}'
+    +'@media (max-width:960px){.topbar-in>#planBtn{font-size:0;gap:6px;padding-inline:8px}}'
+    +'@media (max-width:640px){.topbar-in>#planBtn{order:1}}'
     +'@media (max-width:560px){.dp-panel{width:100vw}}'
     +'@media (prefers-reduced-motion:reduce){.dp-row.enter,.dp-node.enter,.dp-l.t1,.dp-node.t1 .dp-gem{animation:none}.dp-panel,.dp-ov,.dp-row{transition:none}}';
   var st=document.createElement('style'); st.setAttribute('data-plan','');
   st.textContent=css; (document.head||document.documentElement).appendChild(st);
 
   /* ---------- painel ---------- */
-  var ICO_PLAN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>';
+  var ICO_PLAN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>';
   var ICO_OPEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>';
   var ICO_GRIP='<svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
   var ICO_LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
@@ -369,11 +373,16 @@
     var b=document.getElementById('planBtn');
     if(!b){
       var bar=document.querySelector('.topbar .topbar-in'); if(!bar) return;
-      b=document.createElement('button'); b.type='button'; b.id='planBtn'; b.className='dp-btn';
+      b=document.createElement('button'); b.type='button'; b.id='planBtn';
       b.innerHTML=ICO_PLAN+'Meu plano <span class="plan-count zero" id="planCount">0</span>';
       bar.appendChild(b);
     }
-    if(b.tagName==='A'){ b.setAttribute('role','button'); b.removeAttribute('title'); }
+    if(b.tagName==='A'){
+      b.setAttribute('role','button');
+      b.addEventListener('keydown',function(e){ if(e.key===' '){ e.preventDefault(); b.click(); } });
+    }
+    b.setAttribute('aria-label','Meu plano');
+    b.title='Meu plano';
     b.setAttribute('aria-haspopup','dialog');
     b.addEventListener('click',function(e){ e.preventDefault(); open(); });
   }
@@ -383,7 +392,7 @@
   window.addEventListener('storage',function(e){ if(e.key===KEY) changed(); });
 
   function set(p){ save(Array.isArray(p)?p:[]); changed(); }
-  window.DioPlan={open:open,close:close,list:load,has:has,add:add,remove:remove,toggle:toggle,set:set,refresh:changed};
+  window.DioPlan={open:open,close:close,list:load,has:has,add:add,remove:remove,toggle:toggle,set:set,refresh:changed,ensureCatalog:ensureData};
 
   function init(){
     hookButton(); syncCount();

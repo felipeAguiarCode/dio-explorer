@@ -1,0 +1,50 @@
+:root {
+  --scrollbar-thumb: #8a749b;
+  --scrollbar-hover: #b69aca;
+  --scrollbar-track: #231b2d;
+}
+
+:root[data-theme="light"], .mv, .pn, .pi-wrap {
+  --scrollbar-thumb: #746582;
+  --scrollbar-hover: #524360;
+  --scrollbar-track: #ede8f0;
+}
+
+.topbar, .dp-panel, .content-search {
+  --scrollbar-thumb: #8a749b;
+  --scrollbar-hover: #b69aca;
+  --scrollbar-track: #231b2d;
+}
+
+.sim, .quiz, [data-platforms], .article-tools, .article-checklist, .prompt-editor textarea, .p-body pre {
+  --scrollbar-thumb: #9b89ac;
+  --scrollbar-hover: #cdb9dd;
+  --scrollbar-track: #272033;
+}
+
+* {
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  * { scrollbar-color: auto; scrollbar-width: auto; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--scrollbar-track); }
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid var(--scrollbar-track);
+    border-radius: 99px;
+    background: var(--scrollbar-thumb);
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { background-color: var(--scrollbar-hover); }
+}
+
+@media (forced-colors: active) {
+  :root, :root[data-theme], .mv, .pn, .pi-wrap, .topbar, .dp-panel, .content-search,
+  .sim, .quiz, [data-platforms], .article-tools, .article-checklist, .prompt-editor textarea, .p-body pre {
+    --scrollbar-thumb: ButtonText;
+    --scrollbar-hover: Highlight;
+    --scrollbar-track: Canvas;
+  }
+}

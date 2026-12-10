@@ -1,0 +1,45 @@
+.concept-story{--concept-blue:#2563a8;--concept-paper:#f9fbfd;--concept-ink:#263448;--concept-muted:#53657b;margin:32px 0 40px;min-width:0}
+.concept-story>h2{font:760 clamp(1.4rem,2.6vw,2rem)/1.2 var(--sans);letter-spacing:-.025em;margin-bottom:14px}
+.concept-lead{font-size:1.08em;line-height:1.8;max-width:72ch}
+.concept-panel{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);margin-top:22px}
+.concept-drawing{margin:0;background:var(--concept-paper);color:var(--concept-ink);border-bottom:1px solid var(--line)}
+.concept-drawing svg{display:block;width:100%;height:auto;max-height:430px;background-image:radial-gradient(#91a4bb35 .8px,transparent .8px);background-size:17px 17px}
+.concept-drawing figcaption{padding:6px 18px 12px;font:500 .78rem/1.6 var(--sans);color:var(--concept-muted);min-height:35px;overflow-wrap:anywhere}
+.concept-node rect{fill:#fff;stroke:#9babbf;stroke-width:1.4;filter:drop-shadow(0 3px 0 #c7d5e425);transition:fill .25s,stroke .25s}
+.concept-node.is-active rect{fill:#e9f2ff;stroke:var(--concept-blue);stroke-width:2}
+.concept-icon{fill:none;stroke:#53657b;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.concept-node.is-active .concept-icon{stroke:var(--concept-blue)}
+.concept-node-label{fill:var(--concept-ink);font:650 12px var(--sans)}
+.concept-link{color:#9babbf}
+.concept-link>path{fill:none;stroke:currentColor;stroke-width:1.6}
+.concept-link.is-active{color:var(--concept-blue)}
+.concept-link.is-active>path{stroke-width:2.3}
+.concept-link.is-blocked{color:#a93737}
+.concept-link.is-blocked>path{stroke-dasharray:5 5}
+.concept-block-label{fill:#a93737;paint-order:stroke;stroke:var(--concept-paper);stroke-width:5px;font:800 19px var(--sans)}
+.concept-edge-label{fill:var(--concept-muted);paint-order:stroke;stroke:var(--concept-paper);stroke-width:5px;stroke-linejoin:round;font:500 10px var(--sans)}
+.concept-packet{fill:#dd7d24;stroke:white;stroke-width:1.5}
+.concept-controls{display:flex;gap:8px;flex-wrap:wrap;padding:16px 18px 8px}
+.concept-story button{font:650 .8rem/1.4 var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line-strong);border-radius:7px;min-height:40px;padding:8px 12px;cursor:pointer}
+.concept-story button:hover{background:var(--soft)}
+.concept-story button:disabled{opacity:.45;cursor:default}
+.concept-story :is(button,summary,.concept-drawing):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.concept-steps{display:flex;flex-wrap:wrap;gap:6px;padding:4px 18px 12px}
+.concept-steps button{border-color:transparent;background:var(--soft);font-weight:500}
+.concept-steps button[aria-pressed=true]{border-color:var(--accent-text);color:var(--accent-text);font-weight:750}
+.concept-caption{padding:0 20px 20px;min-height:190px}
+.concept-story .concept-caption h3{font:750 1.12rem/1.5 var(--sans);margin:10px 0 8px}
+.concept-story .concept-caption p{line-height:1.8;margin:0 0 12px;font-size:1rem;max-width:75ch}
+.concept-caption output{display:block;border-inline-start:3px solid var(--accent);padding:8px 12px;background:var(--soft);font:600 .86rem/1.7 var(--sans);color:var(--ink)}
+.concept-transcript{margin:16px 0;padding:12px 16px;border:1px solid var(--line);border-radius:8px}
+.concept-transcript summary{font:650 .86rem/1.5 var(--sans);cursor:pointer}
+.concept-transcript h3{font-size:1rem;margin-bottom:6px}
+.concept-transcript p{font-size:.95rem;line-height:1.8}
+.concept-principle{border-block:1px solid var(--line);padding:18px 0;margin-top:22px}
+.concept-principle strong{font:750 .78rem var(--sans);letter-spacing:.04em;color:var(--accent-text)}
+.concept-principle p{font-size:1.03rem;line-height:1.8;margin:8px 0 0}
+.prompt-topic{margin:18px 0 24px;max-width:78ch}
+.prompt-topic h3{font:750 1.12rem/1.45 var(--sans);margin:0 0 8px}
+.prompt-topic p{line-height:1.85;margin:0}
+@media(max-width:540px){.concept-drawing svg{min-width:540px}.concept-drawing{overflow-x:auto}.concept-controls,.concept-steps{padding-inline:12px}.concept-caption{padding-inline:14px}.concept-caption{min-height:240px}.concept-story button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.concept-node rect{transition:none}.concept-packet{display:none!important}}

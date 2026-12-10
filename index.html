@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="assets/scrollbars.css">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-dio-32.png">
 <title>DIO | Mapa do AI Builder</title>
 <!-- menu hambúrguer do celular (no head para não piscar as abas) -->
@@ -33,6 +34,7 @@
     --shadow-1:0 8px 28px rgba(0,0,0,.32); --shadow-2:0 24px 60px rgba(0,0,0,.45);
     --radius-md:18px; --radius-lg:22px; --radius-xl:28px; --radius-pill:980px;
     --brand-gradient:linear-gradient(135deg,#8c21ff 0%,#c700ff 45%,#ef38df 100%);
+    --career-action:linear-gradient(95deg,var(--ment) 0%,#FF6FB5 55%,var(--accent) 110%);
     --brand-gradient-soft:linear-gradient(135deg,rgba(140,33,255,.26),rgba(239,56,223,.12));
   }
 
@@ -49,9 +51,6 @@
   .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
 
   /* ---------- top bar (barra global translúcida, largura total) ---------- */
-  .topbar{position:sticky;top:0;z-index:30;width:100%;margin:0;
-    background:rgba(22,22,23,.72);border-bottom:1px solid var(--line);
-    backdrop-filter:var(--material-blur);-webkit-backdrop-filter:var(--material-blur)}
   .topbar-in{max-width:1080px;margin:0 auto;min-height:52px;padding:8px 22px;display:flex;align-items:center;gap:14px}
   .brand{display:flex;align-items:center;gap:10px;font-weight:600}
   .brand .pin{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:8px;
@@ -64,14 +63,6 @@
     transition:background .2s var(--ease),color .2s var(--ease)}
   .tbtn:hover{background:rgba(255,255,255,.08)}
   /* busca na navbar, estilo Spotlight: ícone + texto + atalho de teclado */
-  .searchbar-btn{min-width:220px;justify-content:flex-start;color:var(--ink-soft);background:var(--fill);border-radius:10px}
-  .searchbar-btn:hover{background:var(--fill-2)}
-  .searchbar-btn span{flex:1;text-align:left;color:var(--ink-soft);font-weight:400}
-  .searchbar-btn kbd{font-family:var(--sans);font-size:.72rem;font-weight:500;color:var(--ink-faint);
-    background:transparent;border:0;padding:0;line-height:1.4}
-  @media (max-width:820px){.searchbar-btn span{display:none}.searchbar-btn{min-width:auto}}
-  .tbtn svg{width:16px;height:16px}
-
   /* ---------- hero ---------- */
   /* hero One UI: superfície escura, cantos generosos, brilho suave (paleta do projeto) */
   .hero{position:relative;width:100%;margin:0;padding:104px 0 96px;border-radius:0;overflow:hidden;
@@ -183,7 +174,6 @@
   .sec-head-t{flex:1;min-width:220px}
   .sec-head h2{font-weight:700;font-size:clamp(2rem,4vw,3rem);line-height:1.08;letter-spacing:-.032em;margin:0 0 12px}
   .sec-head p{margin:0;color:var(--ink-soft);font-size:clamp(1.05rem,1.5vw,1.2rem);line-height:1.42;max-width:56ch}
-  #searchBtn{flex:none}
 
   /* ---------- legend ---------- */
   .legend{display:flex;flex-wrap:wrap;gap:12px 24px;margin:0 0 20px;padding:18px 22px;
@@ -281,10 +271,11 @@
     box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
   .brick-num.flag{background:rgba(255,255,255,.24)}
   .brick-num.flag svg{width:15px;height:15px}
-  .brick-t{flex:1;font-weight:600;font-size:1rem;line-height:1.25;letter-spacing:-.01em}
+  .brick-t{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600;font-size:1rem;line-height:1.25;letter-spacing:-.01em}
   .brick-tail{flex:none;display:flex;align-items:center;gap:9px}
   .brick .ext{width:16px;height:16px;color:currentColor;opacity:.8}
   .brick:hover .ext{opacity:1;transform:translate(2px,-2px)}
+  @media (max-width:380px){.brick{gap:7px;padding-inline:10px}.brick-tail{gap:5px}.brick-badge{white-space:normal}}
   .brick-badge{font-size:.72rem;font-weight:700;letter-spacing:-.005em;
     padding:3px 9px;border-radius:8px;background:rgba(255,255,255,.22);color:#fff;white-space:nowrap}
 
@@ -361,7 +352,7 @@
 
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important;scroll-behavior:auto !important}
-    .card:hover,.brick:hover,.brick:active,.add-all:hover,.ag-day:hover,.sr-block:hover{transform:none}
+    .card:hover,.brick:hover,.brick:active,.add-all:hover,.ag-day:hover{transform:none}
     .ag-day.enter{animation:none !important}
     .reveal{opacity:1 !important;transform:none !important}
     .tower.cascade>*{animation:none !important}
@@ -375,8 +366,8 @@
   @media (prefers-reduced-motion:reduce){
     .hero-deco,.animated-hero-character .ahc-stage,.animated-hero-character::after,
     .animated-hero-character::before,.animated-hero-character .ahc-ghost-1,.animated-hero-character .ahc-ghost-2,
-    .qopt,.qopt-bob,.qopt-card,.qopt-sym,.crest-boil,.quiz-crest-row .quiz-crest,.quiz-crest-big,.quiz-crest-stage::before,
-    .quiz-question,.quiz-modal::before,.quiz-modal::after,.quiz-profile-item,.quiz-result-type,.quiz-progress span,
+    .crest-boil,.quiz-crest-big,.quiz-crest-stage::before,
+    .quiz-profile-item,.quiz-result-type,
     .quiz-sorting-core,.quiz-intro-title,.qr-punch,.qr-badge,.qr-icon,.qr-bar i,.qr-eyebrow{animation:none !important}
     .animated-hero-character .ahc-ghost-1,.animated-hero-character .ahc-ghost-2{opacity:0}
     .card:hover,.tbtn:hover,.tbtn:active{transform:none !important}
@@ -464,18 +455,6 @@
     .toast.show::after{transition:none;transform:scaleX(1)}
   }
 
-  /* contador no header */
-  .plan-count{min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:inline-grid;place-items:center;
-    background:var(--brand);color:#fff;font-size:.7rem;font-weight:600}
-  .plan-count.zero{background:var(--fill);color:var(--ink-soft)}
-
-  body.plan-open{overflow:hidden} /* a busca em modal trava a rolagem da página */
-
-  @media (max-width:560px){
-    #planBtn{font-size:0;gap:0;padding:8px 10px}
-    #planBtn .plan-count{font-size:.68rem}
-  }
-
   /* ---------- abas de navegação (Roadmap | Mentorias) — segmented control (iOS/macOS) ---------- */
   .tabs{display:flex;gap:2px;padding:2px;background:var(--fill);border:0;border-radius:9px}
   .tab{font-size:.8rem;font-weight:500;letter-spacing:-.01em;text-align:center;
@@ -489,186 +468,101 @@
     .tabs{order:10;width:100%;justify-content:center}
   }
 
-  /* ---------- busca (modal) ---------- */
-  /* modal de busca estilo Spotlight: material translúcido, campo grande, sem moldura colorida */
-  .search-overlay{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.4);
-    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .3s ease}
-  .search-overlay.show{opacity:1}
-  .search-modal{position:fixed;top:10vh;left:50%;transform:translateX(-50%) translateY(-10px) scale(.98);
-    width:min(680px,94vw);max-height:80vh;z-index:85;display:flex;flex-direction:column;
-    background:var(--material);border:.5px solid rgba(255,255,255,.14);border-radius:var(--radius-lg);overflow:hidden;
-    -webkit-backdrop-filter:var(--material-blur);backdrop-filter:var(--material-blur);
-    box-shadow:0 30px 80px -20px rgba(0,0,0,.7);opacity:0;pointer-events:none;
-    transition:opacity .3s var(--ease),transform .45s cubic-bezier(.32,.72,0,1)}
-  .search-modal.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1);pointer-events:auto}
-  .search-top{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:.5px solid var(--line-strong);background:transparent}
-  .search-top>svg{width:22px;height:22px;flex:none;color:var(--ink-soft)}
-  #searchInput{flex:1;min-width:0;font:inherit;font-size:1.35rem;font-weight:400;letter-spacing:-.02em;color:var(--ink);
-    background:transparent;border:0;outline:none;padding:4px 2px}
-  #searchInput::placeholder{color:var(--ink-faint)}
-  #searchInput::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
-  .search-x{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
-    border:0;background:var(--fill);color:var(--ink-soft);transition:background .2s var(--ease)}
-  .search-x svg{width:14px;height:14px}
-  .search-x:hover{background:var(--fill-2);color:var(--ink)}
-  .search-meta{padding:14px 18px 0;font-size:.78rem;font-weight:600;color:var(--ink-faint)}
-  .search-results{overflow-y:auto;padding:20px 18px 22px;display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px 14px;align-content:start}
-  .search-empty{grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:34px 16px;font-size:.95rem}
-  .search-empty .se-ic{font-size:2rem;display:block;margin-bottom:8px}
-  /* resultado = peça de LEGO (pode ir pro plano): cor sólida, pinos no topo, "degrau" 3D embaixo */
-  .sr-block{--huec:color-mix(in srgb,var(--hue) calc(100% - var(--hue-lift)),var(--hue-mix) var(--hue-lift));
-    --deep:color-mix(in srgb,var(--hue) 58%,#000);
-    position:relative;display:flex;flex-direction:column;gap:8px;padding:15px 14px 13px;border-radius:13px;
-    background:var(--hue);color:#fff;border:0;
-    box-shadow:inset 0 2px 0 rgba(255,255,255,.32),inset 0 -5px 0 rgba(0,0,0,.2),
-      0 6px 0 -1px var(--deep),0 13px 18px -9px rgba(0,0,0,.4);
-    transition:transform .14s ease,box-shadow .14s ease}
-  .sr-block::before{content:"";position:absolute;top:-6px;left:14px;width:52px;height:13px;pointer-events:none;
-    background:
-      radial-gradient(circle at 6.5px 6.5px,color-mix(in srgb,var(--hue) 45%,#fff) 0,var(--hue) 6px,transparent 6.5px),
-      radial-gradient(circle at 26px 6.5px,color-mix(in srgb,var(--hue) 45%,#fff) 0,var(--hue) 6px,transparent 6.5px),
-      radial-gradient(circle at 45.5px 6.5px,color-mix(in srgb,var(--hue) 45%,#fff) 0,var(--hue) 6px,transparent 6.5px);
-    filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))}
-  .sr-block:hover,.sr-block.active{transform:translateY(-3px);
-    box-shadow:inset 0 2px 0 rgba(255,255,255,.32),inset 0 -5px 0 rgba(0,0,0,.2),
-      0 9px 0 -1px var(--deep),0 18px 24px -9px rgba(0,0,0,.46)}
-  .sr-type{font-size:.72rem;font-weight:600;
-    color:#fff;align-self:flex-start;padding:2px 9px;border-radius:8px;
-    background:rgba(255,255,255,.22);border:0}
-  .sr-name{font-weight:600;font-size:.92rem;line-height:1.3;flex:1}
-  .sr-name mark{background:rgba(255,255,255,.3);color:inherit;border-radius:3px;padding:0 1px}
-  .sr-foot{display:flex;align-items:center;gap:8px;margin-top:2px}
-  .sr-open{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:.78rem;font-weight:600;
-    text-decoration:none;color:#fff;padding:6px 10px;border-radius:9px;
-    border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);transition:.15s}
-  .sr-open svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .sr-open:hover{background:#fff;color:var(--deep);border-color:#fff}
-  /* mentoria/projeto: tons claros → peça translúcida, como nas trilhas */
-  .sr-block.ment,.sr-block.proj{background:color-mix(in srgb,var(--hue) 15%,var(--surface));color:var(--ink);
-    border:1px solid color-mix(in srgb,var(--hue) 28%,var(--line));--deep:color-mix(in srgb,var(--hue) 28%,var(--surface));
-    box-shadow:inset 0 2px 0 rgba(255,255,255,.12),inset 0 -4px 0 color-mix(in srgb,var(--hue) 20%,var(--surface)),
-      0 5px 0 -1px var(--deep),0 11px 16px -9px rgba(0,0,0,.3)}
-  .sr-block.ment::before,.sr-block.proj::before{
-    background:
-      radial-gradient(circle at 6.5px 6.5px,#fff 0,color-mix(in srgb,var(--hue) 26%,var(--surface)) 6px,transparent 6.5px),
-      radial-gradient(circle at 26px 6.5px,#fff 0,color-mix(in srgb,var(--hue) 26%,var(--surface)) 6px,transparent 6.5px),
-      radial-gradient(circle at 45.5px 6.5px,#fff 0,color-mix(in srgb,var(--hue) 26%,var(--surface)) 6px,transparent 6.5px)}
-  .sr-block.ment .sr-type,.sr-block.proj .sr-type{color:var(--huec);background:color-mix(in srgb,var(--huec) 16%,transparent)}
-  .sr-block.ment .sr-open,.sr-block.proj .sr-open{color:var(--huec);border-color:color-mix(in srgb,var(--huec) 34%,var(--line));
-    background:color-mix(in srgb,var(--huec) 10%,var(--surface))}
-  .sr-block.ment .sr-open:hover,.sr-block.proj .sr-open:hover{background:var(--huec);color:#1d1d1f}
-  .sr-block.ment .add-brick,.sr-block.proj .add-brick{border-color:color-mix(in srgb,var(--huec) 45%,var(--line));
-    background:color-mix(in srgb,var(--huec) 14%,var(--surface));color:var(--huec)}
-  .sr-block .add-brick.in-plan{background:var(--gold);border-color:var(--gold);color:#1c1600}
-  @media (max-width:560px){ .search-modal{top:0;left:0;transform:none;width:100vw;max-height:100dvh;height:100dvh;border-radius:0}
-    .search-modal.show{transform:none} }
+  /* ---------- teste de aptidão ---------- */
+  html:has(body.quiz-open),body.quiz-open{overflow:hidden}
+  .quiz-modal{--quiz-accent:var(--ment);--q-ink:var(--ink);--q-serif:var(--sans);
+    position:fixed;inset:var(--quiz-viewport-top,0px) 0 auto;margin:0;padding:0;width:100%;
+    height:100%;height:var(--quiz-viewport-height,100dvh);max-width:none;max-height:none;
+    color:var(--q-ink);border:0;overflow:hidden;
+    background:radial-gradient(ellipse at 78% 0%,rgba(183,0,255,.20),transparent 55%),var(--paper)}
+  .quiz-modal[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+  .quiz-header,.quiz-actions{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 28px}
+  .quiz-header{border-bottom:1px solid var(--line);background:rgba(22,22,23,.96);font-weight:650;
+    padding-top:calc(12px + env(safe-area-inset-top,0px))}
+  .quiz-header-name{display:flex;align-items:center;gap:10px}
+  .quiz-x{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+    border:1px solid var(--line);background:var(--surface);color:inherit}
+  .quiz-x svg{width:17px;height:17px}
+  .quiz-x:hover{background:var(--surface-2)}
+  .quiz-body{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:24px 28px 32px}
+  .quiz-body>:is(.qr,.quiz-profiles){max-width:960px;margin-inline:auto}
+  .quiz-actions{border-top:1px solid var(--line);background:rgba(22,22,23,.96);
+    padding-inline:max(28px,calc((100% - 680px)/2));
+    padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .quiz-actions:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr)}
+  .quiz-actions [type="submit"]{justify-self:end;max-width:100%;text-align:center}
+  .quiz-actions[hidden]{display:none}
+  .quiz-actions .quiz-btn:disabled{background:var(--surface-2);color:var(--ink-soft);cursor:default;transform:none;filter:none}
+  .quiz-modal :is(a,button,[tabindex="-1"]):focus-visible,.quiz-option input:focus-visible+.quiz-option-card{
+    outline:3px solid color-mix(in srgb,var(--accent) 80%,#fff);outline-offset:2px}
 
-  /* ---------- teste de aptidão (quiz) — cerimônia de seleção ----------
-     clima: céu noturno com poeira dourada e pergunta em serifa (ritual de seleção);
-     motion: objetos de traço "rabiscado" que fervem, pulam com squash & stretch e somem num puff */
-  .quiz-overlay{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);
-    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .3s ease}
-  .quiz-overlay.show{opacity:1}
-  .quiz-modal{--q-gold:#F2CF7A;--q-ink:#FBF4E4;--q-serif:var(--sans); /* mesma fonte do resto do site */
-    position:fixed;top:3vh;left:50%;transform:translateX(-50%) translateY(-10px) scale(.98);
-    width:min(1040px,96vw);height:94vh;max-height:94vh;z-index:85;display:flex;flex-direction:column;
-    background:
-      radial-gradient(90% 60% at 50% 0%,rgba(122,72,255,.28),transparent 70%),
-      radial-gradient(70% 50% at 50% 110%,rgba(242,207,122,.10),transparent 70%),
-      linear-gradient(180deg,#120a24 0%,#0a0716 60%,#07050f 100%);
-    border:.5px solid rgba(242,207,122,.22);border-radius:var(--radius-xl);overflow:hidden;
-    box-shadow:0 30px 80px -20px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.03);opacity:0;pointer-events:none;
-    transition:opacity .3s var(--ease),transform .45s cubic-bezier(.32,.72,0,1)}
-  .quiz-modal.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1);pointer-events:auto}
-  /* poeira mágica: duas camadas de pontinhos subindo devagar */
-  .quiz-modal::before,.quiz-modal::after{content:"";position:absolute;inset:-50% 0 0;pointer-events:none;z-index:0;
-    background-image:radial-gradient(rgba(242,207,122,.55) 1px,transparent 1.6px),radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.5px);
-    background-size:140px 140px,90px 90px;background-position:0 0,45px 60px;opacity:.35;
-    animation:qDust 38s linear infinite}
-  .quiz-modal::after{background-size:220px 220px,170px 170px;background-position:60px 30px,10px 120px;opacity:.22;animation-duration:60s}
-  @keyframes qDust{to{transform:translateY(33%)}}
-  .quiz-modal>*{position:relative;z-index:1}
-  .quiz-x{position:absolute;top:16px;right:16px;z-index:3;width:30px;height:30px;border-radius:50%;
-    display:grid;place-items:center;cursor:pointer;border:0;background:rgba(255,255,255,.08);
-    color:var(--ink-soft);transition:background .2s var(--ease)}
-  .quiz-x svg{width:15px;height:15px}
-  .quiz-x:hover{background:rgba(255,255,255,.16);color:var(--ink)}
-
-  .quiz-stage{flex:none;display:flex;align-items:center;gap:14px;padding:22px 64px 0 28px;background:transparent}
-  .quiz-character{flex:none;width:80px;height:80px}
-  .quiz-character .animated-hero-character{width:100%}
-  /* balão de fala com contorno de rabisco */
-  .quiz-dialogue{position:relative;flex:1;background:rgba(255,255,255,.06);
-    border:1.5px solid rgba(251,244,228,.28);border-radius:22px 18px 24px 16px/18px 24px 16px 22px;
-    padding:11px 16px;font-size:.96rem;line-height:1.4;color:var(--q-ink);min-height:1.4em}
-
-  .quiz-body{overflow-y:auto;overflow-x:hidden;padding:16px 34px 36px;flex:1;display:flex;flex-direction:column;gap:18px}
-
-  /* progresso: estrelinhas desenhadas */
-  .quiz-progress-label{text-align:center;font-family:var(--q-serif);font-style:italic;font-size:.9rem;letter-spacing:.01em;
-    color:var(--q-gold);opacity:.85;margin-bottom:-10px}
-  .quiz-progress{display:flex;gap:7px;align-self:center}
-  .quiz-progress span{width:12px;height:12px;color:rgba(255,255,255,.18);transition:color .3s}
-  .quiz-progress span svg{width:100%;height:100%;display:block}
-  .quiz-progress span.done{color:var(--q-gold)}
-  .quiz-progress span.now{animation:qStarNow 1.2s ease-in-out infinite}
-  @keyframes qStarNow{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.45) rotate(18deg)}}
-
-  .quiz-question{font-family:var(--q-serif);font-weight:600;font-size:clamp(1.35rem,3.2vw,1.85rem);line-height:1.22;
-    letter-spacing:-.01em;text-align:center;max-width:34ch;margin:2px auto 6px;color:var(--q-ink);text-wrap:balance;
-    animation:qInk .7s cubic-bezier(.2,.8,.2,1) both}
+  .quiz-step{width:min(680px,100%);margin:0 auto}
+  .quiz-progress{display:flex;align-items:center;gap:16px;color:var(--quiz-accent);font-size:.85rem;font-weight:650}
+  .quiz-progress progress{appearance:none;flex:1;min-width:0;height:6px;overflow:hidden;border:0;border-radius:999px;background:var(--surface-2)}
+  .quiz-progress progress::-webkit-progress-bar{background:var(--surface-2)}
+  .quiz-progress progress::-webkit-progress-value{background:var(--career-action);border-radius:999px}
+  .quiz-progress progress::-moz-progress-bar{background:var(--career-action);border-radius:999px}
+  .quiz-question{font:650 clamp(1.4rem,3.2vw,2rem)/1.18 var(--q-serif);letter-spacing:-.025em;
+    margin:18px 0 8px;max-width:34ch;text-wrap:balance}
+  .quiz-step-hint{margin:0 0 18px;color:var(--ink-soft);font-size:.92rem}
+  .quiz-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .quiz-option{position:relative;display:flex;cursor:pointer}
+  .quiz-option input{position:absolute;left:16px;top:50%;width:18px;height:18px;margin:0;opacity:0}
+  .quiz-option-card{display:flex;align-items:center;gap:12px;width:100%;min-height:66px;padding:12px 14px;
+    border:1px solid var(--line-strong);border-radius:14px;background:var(--surface);font-size:.95rem;line-height:1.35;
+    transition:background .15s,border-color .15s}
+  .quiz-option-card::before{content:"";flex:none;width:18px;height:18px;border:1.5px solid var(--ink-soft);border-radius:50%}
+  .quiz-option:hover .quiz-option-card{background:var(--surface-2);border-color:var(--accent)}
+  .quiz-option input:checked+.quiz-option-card{background-color:color-mix(in srgb,var(--accent) 18%,var(--surface));border-color:var(--quiz-accent)}
+  .quiz-option input:checked+.quiz-option-card::before{border-color:var(--quiz-accent);background:radial-gradient(circle,var(--quiz-accent) 0 46%,transparent 51%)}
+  .quiz-option-copy{min-width:0;overflow-wrap:anywhere}
+  .quiz-option-glyph{font-size:1.3rem;color:var(--step-accent);line-height:1}
+  .quiz-step{--step-accent:#c4adff}
+  .quiz-format-project .quiz-option-card{border-radius:8px 24px 8px 24px;background-image:linear-gradient(145deg,#482e602f,transparent 65%)}
+  .quiz-format-agenda{grid-template-columns:1fr;gap:6px;border-left:1px solid #645473;padding-left:12px}
+  .quiz-format-agenda .quiz-option-card{min-height:48px;border-radius:6px 18px 18px 6px}
+  .quiz-format-library{gap:8px 14px}
+  .quiz-format-library .quiz-option-card{min-height:56px;border-radius:5px 14px 14px 5px;border-left:4px solid #8de2d5}
+  .quiz-format-signal{grid-template-columns:1fr;gap:7px}
+  .quiz-format-signal .quiz-option-card{border-left:3px solid #db867c;border-radius:6px 14px 14px 6px;min-height:48px}
+  .quiz-format-arcade{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .quiz-format-arcade .quiz-option-card{flex-wrap:wrap;border-radius:10px;box-shadow:inset 0 -3px #9876bf45}
+  .quiz-format-arcade .quiz-option-copy{flex-basis:100%}
+  .quiz-format-voice{grid-template-columns:1fr;gap:7px}
+  .quiz-format-voice .quiz-option-card{border-radius:16px 16px 16px 3px;min-height:48px}
+  .quiz-format-voice .quiz-option:nth-child(even){margin-left:clamp(8px,4vw,30px)}
+  .quiz-format-voice .quiz-option:nth-child(odd){margin-right:clamp(8px,4vw,30px)}
+  .quiz-carousel-controls{display:flex;justify-content:flex-end;gap:8px;margin:-6px 0 4px}
+  .quiz-carousel-controls button{min-width:44px;min-height:44px;border:1px solid #655475;border-radius:12px;
+    background:#241837;color:var(--q-ink);cursor:pointer;font:inherit}
+  .quiz-carousel-controls button:hover{background:#392852}
+  .quiz-format-roles{display:flex;gap:10px;padding:5px 4px 12px;overflow-x:auto;scroll-snap-type:x proximity}
+  .quiz-format-roles .quiz-option{flex:0 0 min(200px,74%);scroll-snap-align:start}
+  .quiz-format-roles .quiz-option-card{flex-direction:column;align-items:flex-start;min-height:126px;border-radius:20px}
+  .quiz-format-workshop .quiz-option-card{border-style:dashed;border-radius:10px}
+  .quiz-format-workshop .quiz-option input:checked+.quiz-option-card{border-style:solid}
+  .quiz-format-portfolio .quiz-option-card{min-height:84px;border-radius:18px 18px 6px 6px;border-bottom:3px solid #7761a1}
+  .quiz-format-team .quiz-option-card{border-radius:34px;min-height:62px}
+  .quiz-format-milestone .quiz-option-card{border-top:3px solid #b4975f;border-radius:6px 6px 16px 16px}
+  .quiz-format-toolbox .quiz-option-card{flex-direction:row-reverse;justify-content:space-between;border-radius:8px;background-image:linear-gradient(0deg,#0d182968,transparent)}
+  .quiz-option-card{animation:quizStepIn .18s ease-out}
+  @keyframes quizStepIn{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.quiz-option-card{animation:none}}
+  .quiz-option-icon{flex:none;font-size:1.25rem}
+  .quiz-option-detail{display:block;margin-top:4px;color:#d1c8dc;font-size:.83rem}
+  @media (forced-colors:active){
+    .quiz-option input:checked+.quiz-option-card::before{background:Highlight;border:3px double Canvas;forced-color-adjust:none}
+    .quiz-option input:checked+.quiz-option-card{border-color:Highlight}
+  }
+  @media (prefers-reduced-motion:reduce){.quiz-option-card{transition:none}}
   @keyframes qInk{from{opacity:0;filter:blur(8px);transform:translateY(10px)}to{opacity:1;filter:none;transform:none}}
-
-  /* opções: 3 camadas — botão (entrada/saída), bob (flutuação ociosa), card (hover) */
-  .quiz-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 18px;padding:10px 4px 4px;width:100%;max-width:900px;margin:0 auto}
-  @media (max-width:860px){.quiz-cards{grid-template-columns:repeat(2,1fr)}}
-  .qopt{--tilt:0deg;position:relative;font:inherit;text-align:left;cursor:pointer;padding:0;border:0;background:none;color:inherit;
-    animation:qPop .62s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d,0ms)}
-  .qopt-bob{display:block;animation:qBob var(--bob,3.4s) ease-in-out infinite;animation-delay:calc(var(--d,0ms) * -3)}
-  .qopt-card{position:relative;display:flex;align-items:center;gap:12px;min-height:76px;padding:14px 16px;
-    color:var(--q-ink);font-size:.97rem;line-height:1.32;
-    background:color-mix(in srgb,var(--c) 10%,rgba(255,255,255,.035));
-    border:2px solid color-mix(in srgb,var(--c) 70%,#fff);
-    border-radius:255px 18px 225px 18px/18px 225px 18px 255px;
-    transform:rotate(var(--tilt));transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .25s ease,box-shadow .25s ease;
-    animation:qSketch .45s steps(1) infinite}
-  /* "fervura" do traço: o contorno troca de forma em passos, como animação desenhada à mão */
-  @keyframes qSketch{
-    0%{border-radius:255px 18px 225px 18px/18px 225px 18px 255px}
-    33%{border-radius:18px 245px 20px 235px/230px 18px 250px 20px}
-    66%{border-radius:240px 22px 250px 16px/22px 240px 16px 230px}}
-  .qopt:hover .qopt-card,.qopt:focus-visible .qopt-card{transform:rotate(calc(var(--tilt) * -1.5)) scale(1.06);
-    background:color-mix(in srgb,var(--c) 22%,rgba(255,255,255,.04));
-    box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent),0 18px 30px -16px color-mix(in srgb,var(--c) 70%,transparent)}
-  .qopt:focus-visible{outline:none}
-  .qopt-sym{flex:none;width:34px;height:34px;color:var(--c)}
-  .qopt-sym svg{width:100%;height:100%;display:block;overflow:visible}
-  .qopt:hover .qopt-sym{animation:qWiggle .5s ease-in-out}
-  .qopt-txt{flex:1}
   @keyframes qPop{
     0%{opacity:0;transform:translateY(24px) scale(.3) rotate(-10deg)}
     45%{opacity:1;transform:translateY(-6px) scale(1.12,.88) rotate(3deg)}
     65%{transform:translateY(2px) scale(.94,1.07) rotate(-1deg)}
     82%{transform:scale(1.03,.98)}
     100%{opacity:1;transform:none}}
-  @keyframes qBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(.8deg)}}
   @keyframes qWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg) scale(1.15)}50%{transform:rotate(10deg)}75%{transform:rotate(-5deg)}}
-  /* escolha: agacha, salta e some num puff; as outras caem com gravidade */
-  .qopt.chosen{animation:qChosen .62s cubic-bezier(.4,0,.2,1) forwards;z-index:2}
-  .qopt.chosen .qopt-card{background:color-mix(in srgb,var(--c) 34%,transparent)}
-  @keyframes qChosen{
-    0%{transform:none;opacity:1}
-    22%{transform:scale(1.14,.82) translateY(6px)}
-    48%{transform:scale(.9,1.16) translateY(-34px)}
-    70%{transform:scale(1.08) translateY(-46px);opacity:1}
-    100%{transform:scale(1.5) translateY(-50px);opacity:0}}
-  .qopt.dropped{animation:qDrop .55s cubic-bezier(.55,0,.85,.35) forwards;animation-delay:var(--fd,0ms);pointer-events:none}
-  @keyframes qDrop{
-    0%{transform:none;opacity:1}
-    25%{transform:translateY(-8px) rotate(calc(var(--fr) * -.2))}
-    100%{transform:translateY(180px) rotate(var(--fr));opacity:0}}
-  .quiz-cards.locked .qopt{pointer-events:none}
 
   /* partículas de puff (estrelas e nuvenzinhas desenhadas) */
   .qpuff{position:absolute;left:0;top:0;z-index:5;pointer-events:none;font-size:var(--s,18px);line-height:1;color:var(--c,#fff);
@@ -706,41 +600,18 @@
 
   .quiz-intro,.quiz-result,.quiz-profiles{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
   .quiz-intro-title{font-family:var(--q-serif);font-size:clamp(1.5rem,3.6vw,2.1rem);font-weight:700;letter-spacing:-.025em;color:var(--q-ink);margin:4px 0 0;
-    animation:qInk .8s cubic-bezier(.2,.8,.2,1) both}
+    animation:qInk .28s cubic-bezier(.2,.8,.2,1) both}
   .quiz-intro-sub{color:var(--ink-soft);font-size:.98rem;max-width:44ch;margin:-4px 0 4px}
   /* galeria dos brasões na abertura: cada um pendurado e balançando no seu tempo */
-  .quiz-crest-row{display:flex;gap:12px 10px;justify-content:center;flex-wrap:wrap;max-width:720px;margin:6px 0}
-  .quiz-crest-row .quiz-crest{width:68px;height:84px;transform-origin:50% 0;
-    animation:qPop .6s cubic-bezier(.3,1.6,.5,1) both,qSwing var(--sw,3s) ease-in-out infinite;
-    animation-delay:var(--d,0ms),calc(var(--d,0ms) + 600ms)}
-  @keyframes qSwing{0%,100%{rotate:-4deg}50%{rotate:4deg}}
-  .quiz-crest-caption{font-size:.8rem;color:var(--ink-faint)}
-  /* abertura: baralho de cards grandes passando sozinho, um por cima do outro (seleção de personagem) */
-  .qdeck{position:relative;width:min(780px,100%);height:452px;margin:2px 0 4px;perspective:1100px}
-  .qdeck-card{position:absolute;left:50%;top:0;width:min(290px,72vw);height:440px;margin-left:calc(min(290px,72vw) / -2);
-    display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 18px 16px;border-radius:22px;text-align:center;
-    background:linear-gradient(180deg,color-mix(in srgb,var(--cg) 20%,#0c0718),#0c0718 62%);
-    border:1.5px solid color-mix(in srgb,var(--cg) 70%,transparent);
-    box-shadow:0 0 0 1px rgba(255,255,255,.05) inset,0 24px 60px -18px #000,0 0 44px -10px var(--cg);
-    opacity:0;transform:translateX(120%) scale(.7) rotateY(-28deg);z-index:0;pointer-events:none;
-    transition:transform .75s cubic-bezier(.2,.9,.25,1),opacity .55s ease,filter .55s ease}
-  .qdeck-card.is-next{opacity:.5;transform:translateX(78%) scale(.8) rotateY(-24deg);filter:brightness(.55) saturate(.7);z-index:1}
-  .qdeck-card.is-prev{opacity:.5;transform:translateX(-78%) scale(.8) rotateY(24deg);filter:brightness(.55) saturate(.7);z-index:1}
-  .qdeck-card.is-gone{opacity:0;transform:translateX(-120%) scale(.7) rotateY(28deg)}
-  .qdeck-card.is-cur{opacity:1;transform:none;filter:none;z-index:3}
-  .qdeck-card.is-cur::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-    background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);background-size:250% 100%;
-    animation:qDeckFlash .9s ease-out both}
-  @keyframes qDeckFlash{from{background-position:120% 0;opacity:1}to{background-position:-60% 0;opacity:0}}
-  .qdeck-card .quiz-crest{width:176px;height:220px;flex:none}
-  .qdeck-card .cl-fine{display:inline}
-  .qdeck-name{font-size:1.5rem;font-weight:800;letter-spacing:-.03em;line-height:1.05;color:#fff}
-  .qdeck-punch{font-size:.86rem;line-height:1.35;color:var(--ink-soft);text-wrap:balance}
-  .qdeck-dots{display:flex;gap:6px;justify-content:center;margin-top:-2px}
-  .qdeck-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2);transition:background .3s,transform .3s}
-  .qdeck-dots i.on{background:var(--q-gold);transform:scale(1.35)}
-  @media (max-width:560px){.qdeck{height:400px}.qdeck-card{height:388px}.qdeck-card .quiz-crest{width:140px;height:175px}.qdeck-name{font-size:1.25rem}}
-  @media (prefers-reduced-motion:reduce){.qdeck-card{transition:none}.qdeck-card.is-cur::after{display:none}}
+  .quiz-intro--start{min-height:100%;justify-content:center;padding:20px 0 28px}
+  .quiz-intro--start .quiz-intro-title{font-size:clamp(1.85rem,5.5vw,3rem);letter-spacing:-.04em;text-wrap:balance}
+  .quiz-crest-preview{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,26px);margin:8px 0}
+  .quiz-crest-preview .quiz-crest{width:clamp(54px,15vw,104px);aspect-ratio:4/5}
+  .quiz-crest-preview .quiz-crest:nth-child(2){width:clamp(75px,22vw,146px)}
+  .quiz-crest-preview .quiz-crest:first-child{transform:rotate(-11deg) translateY(12px)}
+  .quiz-crest-preview .quiz-crest:last-child{transform:rotate(11deg) translateY(12px)}
+  .quiz-crest-preview .quiz-crest svg{animation:none;filter:drop-shadow(0 9px 15px color-mix(in srgb,var(--cg) 28%,transparent))}
+  .quiz-crest-preview .quiz-crest:nth-child(2){z-index:1}
 
   /* roleta da seleção */
   .quiz-sorting{position:relative;width:min(440px,80vw);aspect-ratio:1;margin:8px auto 0}
@@ -778,10 +649,13 @@
     animation:qPop .55s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
   .quiz-profile-item:hover{background:rgba(255,255,255,.08);transform:scale(1.04) rotate(-1deg)}
   .quiz-profile-item:hover .quiz-crest{animation:qWiggle .5s ease-in-out}
-  .quiz-profile-item .quiz-crest{width:38px;height:46px;flex:none}
+  .quiz-profile-item .quiz-crest{width:53px;height:66px;flex:none}
+  .quiz-profile-item .quiz-crest svg{animation:none}
+  .quiz-profile-item .quiz-profile-name{overflow-wrap:anywhere}
+  .quiz-profile-item .quiz-profile-name em{display:block;margin-top:3px}
   .quiz-profile-name{font-weight:600;font-size:.95rem}
-  .quiz-profile-name em{font-style:normal;font-weight:500;color:var(--q-gold);font-size:.8rem}
-  .quiz-profile-item.is-mine{border-color:rgba(242,207,122,.6);background:rgba(242,207,122,.08)}
+  .quiz-profile-name em{font-style:normal;font-weight:500;color:var(--quiz-accent);font-size:.8rem}
+  .quiz-profile-item.is-mine{border-color:color-mix(in srgb,var(--quiz-accent) 60%,transparent);background:color-mix(in srgb,var(--quiz-accent) 8%,var(--surface))}
   /* botões em pílula, sem sombra/glow — primário sólido, secundário em "fill" do sistema */
   .quiz-btn{font:inherit;font-weight:500;font-size:1rem;letter-spacing:-.015em;cursor:pointer;border:none;border-radius:var(--radius-pill);
     min-height:46px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -790,28 +664,27 @@
   .quiz-btn:active{transform:scale(.97)}
   .quiz-btn.ghost{background:var(--fill);color:var(--ink);border:0}
   .quiz-btn.ghost:hover{background:var(--fill-2)}
-  .quiz-btn.q-gold{background:var(--q-gold);color:#2a1d00;font-weight:600;min-height:50px;padding:0 28px;font-size:1.05rem}
-  .quiz-btn.q-gold:hover{background:#FFE29E}
-  .quiz-modal .quiz-btn.ghost{background:rgba(255,255,255,.08)}
-  .quiz-modal .quiz-btn.ghost:hover{background:rgba(255,255,255,.14)}
+  .quiz-btn.quiz-primary{background:var(--career-action);color:#161019;font-weight:700;min-height:50px;padding:0 28px;font-size:1.05rem}
+  .quiz-btn.quiz-primary:hover{filter:brightness(1.08)}
+  .quiz-modal .quiz-btn.ghost{background:var(--surface);border:1px solid var(--line-strong)}
+  .quiz-modal .quiz-btn.ghost:hover{background:var(--surface-2)}
 
   /* ---------- tela do tipo de builder (perfil completo) ---------- */
   .qr{width:100%;display:flex;flex-direction:column;gap:22px;text-align:left;color:var(--q-ink)}
   /* herói estilo "resultado de teste": brasão → rótulo → nome → frase de impacto → selos */
   .qr-hero{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;
-    padding:10px 24px 30px;border-radius:30px;overflow:hidden;
-    background:radial-gradient(70% 70% at 50% 18%,color-mix(in srgb,var(--cc) 30%,transparent),transparent 70%),rgba(255,255,255,.03);
-    border:1px solid rgba(255,255,255,.08)}
+    padding:18px 24px 38px;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--line-strong);
+    background:radial-gradient(ellipse at 75% 0%,rgba(183,0,255,.23),transparent 68%),var(--surface);box-shadow:var(--shadow)}
   .qr-hero .quiz-crest-stage{width:260px;height:262px;margin:0}
   .qr-hero .quiz-crest-big{width:184px;height:225px}
-  .qr-eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--q-gold);margin:2px 0 6px;
+  .qr-eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--quiz-accent);margin:2px 0 6px;
     animation:qInk .8s .25s cubic-bezier(.2,.8,.2,1) both}
   .quiz-result-type{font-family:var(--q-serif);font-size:clamp(2.2rem,5.4vw,3.4rem);font-weight:600;letter-spacing:-.015em;line-height:1.05;
     color:var(--q-ink);margin:0;animation:qInk .8s .35s cubic-bezier(.2,.8,.2,1) both}
-  .quiz-result-type::after{content:"";display:block;width:72px;height:3px;margin:16px auto 0;border-radius:3px;background:var(--cc,var(--q-gold))}
+  .quiz-result-type::after{content:"";display:block;width:72px;height:3px;margin:16px auto 0;border-radius:3px;background:var(--cc,var(--quiz-accent))}
   /* frase de impacto: grande, pesada, com tinta na cor do brasão */
   .qr-punch{margin:20px auto 0;max-width:30ch;font-size:clamp(1.7rem,4.4vw,2.9rem);font-weight:800;line-height:1.12;filter:drop-shadow(0 0 22px color-mix(in srgb,var(--cc) 55%,transparent));letter-spacing:-.025em;
-    text-wrap:balance;background:linear-gradient(95deg,#fff 0%,color-mix(in srgb,var(--cc) 55%,#fff) 60%,var(--q-gold) 100%);
+    text-wrap:balance;background:linear-gradient(95deg,#fff 0%,color-mix(in srgb,var(--cc) 55%,#fff) 60%,var(--quiz-accent) 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
     animation:qSlam .7s .6s cubic-bezier(.3,1.5,.5,1) both}
   @keyframes qSlam{0%{opacity:0;transform:scale(1.5);filter:blur(6px)}60%{opacity:1;transform:scale(.96);filter:none}100%{transform:none}}
@@ -827,19 +700,20 @@
   /* figuras geek com o mesmo perfil */
   .qr-icons{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
   .qr-icon{--d:0ms;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 10px 14px;border-radius:20px;
-    background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);
+    background:var(--surface);border:1px solid var(--line);
     animation:qPop .55s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-  .qr-icon:hover{transform:translateY(-4px) rotate(-1.5deg)}
+  .qr-icon:hover{transform:translateY(-3px)}
   .qr-ava img{background:color-mix(in srgb,var(--cc) 35%,#14101f);position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:50%}
   .qr-ava{position:relative;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;
     font-family:var(--q-serif);font-size:1.3rem;font-weight:700;color:#fff;
-    background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--cc) 60%,#fff),var(--cc) 55%,color-mix(in srgb,var(--cc) 50%,#000));
+    background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--cc) 42%,#100c19),#171025 76%);
     box-shadow:0 0 0 3px rgba(255,255,255,.12),0 8px 18px -8px var(--cc)}
   .qr-ava em{position:absolute;right:-4px;bottom:-4px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
     font-style:normal;font-size:.8rem;background:#1c1530;box-shadow:0 0 0 2px rgba(255,255,255,.14)}
   .qr-icon b{font-size:.92rem;font-weight:700;color:var(--q-ink);line-height:1.2;margin-top:4px}
   .qr-icon .qr-src{font-size:.76rem;color:var(--ink-soft);line-height:1.25}
-  .qr-icon i{font-style:normal;font-size:.66rem;font-weight:700;color:var(--q-gold);text-transform:uppercase;letter-spacing:.08em}
+  .qr-icon .qr-character-fit{font-size:.79rem;color:#dfd7e8;line-height:1.4;margin:3px 0 0;max-width:30ch;text-wrap:pretty}
+  .qr-icon i{font-style:normal;font-size:.66rem;font-weight:700;color:var(--quiz-accent);text-transform:uppercase;letter-spacing:.08em}
   .qr-mix-row{display:grid;grid-template-columns:24px minmax(90px,150px) 1fr 42px;align-items:center;gap:10px;font-size:.88rem}
   .qr-mix-row .quiz-crest{width:24px;height:30px}
   .qr-mix-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--q-ink)}
@@ -847,7 +721,7 @@
   .qr-bar i{display:block;height:100%;width:var(--p);border-radius:8px;background:linear-gradient(90deg,var(--b1),var(--b2));
     transform-origin:left;animation:qGrow 1.1s cubic-bezier(.2,.9,.3,1) both;animation-delay:var(--d,900ms)}
   @keyframes qGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-  .qr-pct{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;color:var(--q-gold)}
+  .qr-pct{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;color:var(--quiz-accent)}
 
   .qr-blurb{margin:0;font-size:1.08rem;line-height:1.55;color:#DCD5E8;max-width:70ch}
   /* conquistas desbloqueadas */
@@ -856,17 +730,17 @@
     background:rgba(242,207,122,.07);border:1px solid rgba(242,207,122,.32);font-size:.86rem;color:var(--q-ink);
     animation:qPop .55s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
   .qr-badge-ic{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:.9rem;color:#2a1d00;
-    background:radial-gradient(circle at 40% 32%,#FFF1C2,var(--q-gold) 70%);box-shadow:0 2px 0 #B8960A}
-  .qr-badge small{display:block;font-size:.68rem;font-weight:600;color:var(--q-gold);line-height:1.1}
+    background:radial-gradient(circle at 40% 32%,#FFF1C2,var(--quiz-accent) 70%);box-shadow:0 2px 0 #B8960A}
+  .qr-badge small{display:block;font-size:.68rem;font-weight:600;color:var(--quiz-accent);line-height:1.1}
 
   .qr-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .qr-panel{padding:20px 22px;border-radius:22px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
-  .qr-panel h4,.qr-sec-t{font-family:var(--q-serif);font-style:italic;font-weight:500;font-size:1.12rem;color:var(--q-gold);margin:0 0 12px}
+  .qr-panel h4,.qr-sec-t{font-family:var(--q-serif);font-style:italic;font-weight:500;font-size:1.12rem;color:var(--quiz-accent);margin:0 0 12px}
   .qr-panel ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
   .qr-panel li{display:flex;gap:10px;align-items:flex-start;font-size:.94rem;line-height:1.4;color:var(--q-ink)}
   .qr-panel li::before{flex:none;width:20px;text-align:center;font-weight:700}
-  .qr-strong li::before{content:"✦";color:var(--cc,var(--q-gold))}
-  .qr-tips li::before{content:"→";color:var(--q-gold)}
+  .qr-strong li::before{content:"✦";color:var(--cc,var(--quiz-accent))}
+  .qr-tips li::before{content:"→";color:var(--quiz-accent)}
 
   /* trilhas recomendadas */
   .qr-sec-t{margin:4px 0 -8px}
@@ -883,7 +757,7 @@
   .quiz-career-card b{color:var(--q-ink);font-size:1.05rem;font-weight:600}
   .quiz-career-tag{font-size:.86rem;line-height:1.4;color:var(--ink-soft);flex:1}
   .quiz-career-match{position:absolute;top:14px;right:14px;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;
-    color:#2a1d00;background:var(--q-gold)}
+    color:#2a1d00;background:var(--quiz-accent)}
   .quiz-career-card button{align-self:flex-start;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;margin-top:4px;
     color:#fff;background:var(--hue);border:0;border-radius:999px;padding:8px 14px;transition:filter .15s}
   .quiz-career-card button:hover{filter:brightness(1.15)}
@@ -904,8 +778,8 @@
   .qs-btn.li{background:#0A66C2}
   .qs-btn.x{background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
   .qs-btn.wa{background:#25D366;color:#06301a}
-  .qs-btn.dl{background:var(--q-gold);color:#2a1d00}
-  .qs-hint{min-height:1.2em;margin-top:10px;font-size:.82rem;color:var(--q-gold);opacity:0;transition:opacity .25s}
+  .qs-btn.dl{background:var(--quiz-accent);color:#2a1d00}
+  .qs-hint{min-height:1.2em;margin-top:10px;font-size:.82rem;color:var(--quiz-accent);opacity:0;transition:opacity .25s}
   .qs-hint.show{opacity:1}
   .qr-card-prev{position:relative;display:block;width:100%;padding:0;border:0;cursor:pointer;border-radius:14px;overflow:hidden;
     aspect-ratio:1200/627;background:#0a0716;box-shadow:0 18px 40px -18px rgba(0,0,0,.8);
@@ -924,12 +798,24 @@
   }
 
   @media (max-width:560px){
-    .quiz-modal{top:0;left:0;transform:none;width:100vw;max-height:100dvh;height:100dvh;border-radius:0}
-    .quiz-modal.show{transform:none}
-    .quiz-stage{padding:20px 46px 4px 16px}
-    .quiz-body{padding:12px 16px 26px}
-    .quiz-cards{grid-template-columns:1fr;gap:12px}
-    .qopt-card{min-height:62px;padding:11px 14px}
+    .quiz-header,.quiz-actions{padding-inline:16px}
+    .quiz-header{padding-block:calc(6px + env(safe-area-inset-top,0px)) 6px}
+    .quiz-body{padding:18px 16px 24px}
+    .quiz-cards{grid-template-columns:1fr}
+    .quiz-format-arcade,.quiz-format-workshop,.quiz-format-milestone{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .quiz-option-card{min-height:56px}
+    .quiz-actions .quiz-btn{padding-inline:16px}
+    .quiz-actions [type="submit"]{width:100%}
+  }
+  @media (max-height:500px){
+    .quiz-header,.quiz-actions{padding-block:6px}
+    .quiz-header{padding-top:calc(6px + env(safe-area-inset-top,0px))}
+    .quiz-actions{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+    .quiz-body{padding-block:12px 20px}
+    .quiz-intro--start{padding-block:8px 14px}
+    .quiz-crest-preview .quiz-crest{width:55px}
+    .quiz-crest-preview .quiz-crest:nth-child(2){width:76px}
+    .quiz-actions .quiz-btn{min-height:44px}
   }
 
   /* ---------- reveal ao rolar ---------- */
@@ -970,55 +856,12 @@
   .leg{font-size:.8rem;font-weight:500;color:var(--ink);background:var(--surface);border:1px solid var(--line);
     border-radius:var(--radius-pill);padding:6px 14px 6px 10px;gap:8px}
 
-  /* ============ perguntas do teste: cartas grandes, cheias de movimento, troca rápida ============ */
-  .quiz-question{animation:qAsk .32s cubic-bezier(.2,.9,.3,1) both}
-  @keyframes qAsk{from{opacity:0;transform:translateY(14px) scale(.97);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
-  .quiz-cards{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;max-width:960px;perspective:1200px;padding:14px 6px 10px}
-  @media (max-width:560px){.quiz-cards{grid-template-columns:repeat(2,1fr);gap:12px}}
-  .qopt{animation:qDeal .46s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:var(--d,0ms);transform-style:preserve-3d}
-  @keyframes qDeal{
-    0%{opacity:0;transform:translateY(90px) rotateX(-70deg) rotateZ(calc(var(--tilt) * 6)) scale(.7)}
-    70%{opacity:1}
-    100%{opacity:1;transform:none}}
-  .qopt-card{flex-direction:column;justify-content:center;text-align:center;gap:14px;min-height:176px;padding:22px 16px 18px;
-    font-size:1rem;line-height:1.3;font-weight:500;overflow:hidden;
-    border-radius:20px;border:1.5px solid color-mix(in srgb,var(--c) 65%,transparent);
-    background:
-      radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%),
-      linear-gradient(180deg,#171029,#0c0718);
-    box-shadow:0 14px 34px -16px #000,0 0 26px -12px var(--c),inset 0 0 0 1px rgba(255,255,255,.04);
-    animation:none;transform:rotate(calc(var(--tilt) * .6))}
-  /* brilho que varre a carta o tempo todo, cada uma no seu tempo */
-  .qopt-card::before{content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.16) 50%,transparent 62%);background-size:260% 100%;
-    animation:qSweep 3.6s ease-in-out infinite;animation-delay:calc(var(--d,0ms) * 4)}
   @keyframes qSweep{0%,55%{background-position:130% 0}100%{background-position:-70% 0}}
-  /* moldura interna tracejada, como carta de baralho */
-  .qopt-card::after{content:"";position:absolute;inset:7px;border-radius:14px;pointer-events:none;
-    border:1px dashed color-mix(in srgb,var(--c) 45%,transparent);opacity:.7}
-  .qopt-sym{width:56px;height:56px;filter:drop-shadow(0 0 10px var(--c));animation:qSymFloat 2.8s ease-in-out infinite;animation-delay:calc(var(--d,0ms) * -5)}
-  @keyframes qSymFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
-  .qopt-txt{flex:none}
-  .qopt:hover .qopt-card,.qopt:focus-visible .qopt-card{transform:translateY(-10px) rotateX(8deg) scale(1.05);
-    border-color:var(--c);background:
-      radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--c) 44%,transparent),transparent 72%),
-      linear-gradient(180deg,#1d1436,#0c0718);
-    box-shadow:0 26px 44px -18px #000,0 0 44px -8px var(--c),inset 0 0 0 1px rgba(255,255,255,.08)}
-  .qopt:hover .qopt-sym{animation:qWiggle .45s ease-in-out,qSymFloat 2.8s ease-in-out .45s infinite}
-  .qopt:active .qopt-card{transform:translateY(-4px) scale(.98)}
-  /* escolhida: salta, acende e some; as outras somem rápido para os lados */
-  .qopt.chosen{animation:qPick .36s cubic-bezier(.3,1.4,.5,1) forwards;z-index:3}
-  .qopt.chosen .qopt-card{border-color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));color:#12091f;
-    box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 30%,transparent),0 0 70px var(--c)}
-  @keyframes qPick{0%{transform:scale(1)}45%{transform:scale(1.16) rotate(-2deg)}100%{transform:scale(1.28);opacity:0;filter:blur(6px)}}
-  .qopt.dropped{animation:qAway .24s ease-in forwards;animation-delay:var(--fd,0ms)}
-  @keyframes qAway{to{opacity:0;transform:translate(calc(var(--fr) * 3),40px) rotate(var(--fr)) scale(.8);filter:blur(4px)}}
-  @media (prefers-reduced-motion:reduce){.qopt,.qopt-card::before,.qopt-sym,.quiz-question{animation:none !important}}
 
   /* ============ "Hmm… deixa eu ver": carta misteriosa de costas que vira e revela (brilho holográfico) ============ */
   .qmyst{position:relative;width:min(280px,70vw);aspect-ratio:5/7;margin:14px auto 6px;perspective:1100px}
   .qmyst::before{content:"";position:absolute;inset:-34%;border-radius:50%;pointer-events:none;
-    background:radial-gradient(circle,color-mix(in srgb,var(--q-gold) 34%,transparent),transparent 62%);animation:qCore 1.6s ease-in-out infinite}
+    background:radial-gradient(circle,color-mix(in srgb,var(--quiz-accent) 34%,transparent),transparent 62%);animation:qCore 1.6s ease-in-out infinite}
   .qmyst.revealed::before{background:
       repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--cg) 55%,transparent) 0 6deg,transparent 6deg 20deg);
     -webkit-mask-image:radial-gradient(circle,#000 20%,transparent 66%);mask-image:radial-gradient(circle,#000 20%,transparent 66%);
@@ -1028,8 +871,6 @@
   @keyframes qMystFloat{
     0%,100%{transform:translateY(0) rotateY(-16deg) rotateX(5deg) rotateZ(-2deg)}
     50%{transform:translateY(-16px) rotateY(16deg) rotateX(-4deg) rotateZ(2deg)}}
-  .qmyst.charge .qmyst-float{animation:qMystShake .1s linear infinite}
-  @keyframes qMystShake{0%{transform:translate(-3px,1px) rotateZ(-1.6deg)}50%{transform:translate(3px,-2px) rotateZ(1.6deg)}100%{transform:translate(-2px,2px) rotateZ(-1deg)}}
   .qmyst.revealed .qmyst-float{animation:qMystSettle 3.4s ease-in-out .8s infinite}
   @keyframes qMystSettle{0%,100%{transform:rotateY(-9deg) rotateX(3deg)}50%{transform:translateY(-8px) rotateY(9deg) rotateX(-3deg)}}
   .qmyst-card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.35,.45,1)}
@@ -1037,14 +878,14 @@
   .qmyst-face{position:absolute;inset:0;border-radius:20px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
   /* verso: padrão de carta + interrogação */
-  .qmyst-back{border:2px solid var(--q-gold);
+  .qmyst-back{border:2px solid var(--quiz-accent);
     background:
       radial-gradient(circle at 50% 50%,rgba(242,207,122,.22),transparent 55%),
       repeating-linear-gradient(45deg,rgba(242,207,122,.10) 0 2px,transparent 2px 14px),
       repeating-linear-gradient(-45deg,rgba(191,90,242,.14) 0 2px,transparent 2px 14px),
       linear-gradient(160deg,#2a1552,#0c0718 70%);
-    box-shadow:0 30px 60px -20px #000,0 0 50px -10px var(--q-gold),inset 0 0 0 6px #0c0718,inset 0 0 0 7px rgba(242,207,122,.5)}
-  .qmyst-back b{font-family:var(--q-serif);font-size:7.5rem;line-height:1;color:var(--q-gold);
+    box-shadow:0 30px 60px -20px #000,0 0 50px -10px var(--quiz-accent),inset 0 0 0 6px #0c0718,inset 0 0 0 7px rgba(242,207,122,.5)}
+  .qmyst-back b{font-family:var(--q-serif);font-size:7.5rem;line-height:1;color:var(--quiz-accent);
     text-shadow:0 0 30px rgba(242,207,122,.8);animation:qMystQ 1.4s ease-in-out infinite}
   @keyframes qMystQ{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.12);opacity:1}}
   .qmyst-back::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.3) 50%,transparent 60%);
@@ -1072,36 +913,6 @@
   .qmyst.revealed .qmyst-flash{animation:qFlash .7s ease-out .3s both}
   @keyframes qFlash{0%{opacity:0;transform:scale(.3)}25%{opacity:.9}100%{opacity:0;transform:scale(1.3)}}
   @media (prefers-reduced-motion:reduce){.qmyst *,.qmyst::before{animation:none !important;transition:none !important}}
-  /* ============ escolha de origem: carrossel de cartas grandes ============ */
-  .qbg-wrap{position:relative;width:100%;max-width:980px;display:flex;align-items:center;gap:6px}
-  .qbg{flex:1;min-width:0;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
-    padding:18px 6px 22px;scrollbar-width:none;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-  .qbg::-webkit-scrollbar{display:none}
-  .qbg-nav{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);
-    color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;transition:background .2s,transform .2s}
-  .qbg-nav:hover{background:rgba(255,255,255,.16);transform:scale(1.08)}
-  @media (max-width:640px){.qbg-nav{display:none}}
-  .qbg-card{flex:none;width:min(270px,74vw);min-height:370px;scroll-snap-align:center;position:relative;overflow:hidden;
-    display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;padding:22px 20px 20px;
-    font:inherit;color:var(--q-ink);cursor:pointer;border-radius:24px;border:1.5px solid color-mix(in srgb,var(--c) 60%,transparent);
-    background:radial-gradient(130% 60% at 50% 0%,color-mix(in srgb,var(--c) 32%,transparent),transparent 70%),linear-gradient(180deg,#171029,#0c0718);
-    box-shadow:0 18px 40px -18px #000,0 0 30px -14px var(--c);
-    animation:qDeal .5s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:var(--d);
-    transition:transform .3s cubic-bezier(.3,1.5,.5,1),box-shadow .3s,border-color .3s}
-  .qbg-card:hover,.qbg-card:focus-visible{transform:translateY(-10px) scale(1.03);border-color:var(--c);
-    box-shadow:0 30px 50px -20px #000,0 0 50px -8px var(--c)}
-  .qbg-n{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;color:var(--c)}
-  .qbg-ic{font-size:4.6rem;line-height:1;margin:6px 0 4px;filter:drop-shadow(0 0 18px var(--c));animation:qSymFloat 3s ease-in-out infinite;animation-delay:calc(var(--d) * -4)}
-  .qbg-card b{font-size:1.45rem;font-weight:800;letter-spacing:-.03em;line-height:1.08;color:#fff}
-  .qbg-d{font-size:.92rem;line-height:1.4;color:var(--ink-soft)}
-  .qbg-go{margin-top:auto;font-size:.85rem;font-weight:700;color:var(--c);transition:letter-spacing .2s}
-  .qbg-card:hover .qbg-go{letter-spacing:.02em}
-  .qbg-card::after{content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.14) 50%,transparent 62%);background-size:260% 100%;
-    animation:qSweep 4s ease-in-out infinite;animation-delay:calc(var(--d) * 5)}
-  .qbg.locked .qbg-card{pointer-events:none;opacity:.25;filter:blur(2px);transition:opacity .25s,filter .25s}
-  .qbg.locked .qbg-card.picked{opacity:1;filter:none;transform:scale(1.08);border-color:#fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 30%,transparent),0 0 70px var(--c)}
   /* ============ resultado: frases de afirmação ============ */
   .qr-affirm{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:26px}
   .qr-aff{position:relative;margin:0;padding:26px 20px 18px;border-radius:20px;overflow:hidden;
@@ -1112,10 +923,10 @@
     color:var(--cc);opacity:.45}
   .qr-aff p{position:relative;margin:0 0 12px;font-size:1.22rem;font-weight:800;letter-spacing:-.025em;line-height:1.2;color:#fff;text-wrap:balance}
   .qr-aff cite{font-style:normal;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cc)}
-  .qr-aff.is-quote{background:linear-gradient(160deg,rgba(242,207,122,.14),#0c0718 70%);border-color:rgba(242,207,122,.4)}
-  .qr-aff.is-quote::before,.qr-aff.is-quote cite{color:var(--q-gold)}
+  .qr-aff.is-quote{background:linear-gradient(160deg,color-mix(in srgb,var(--quiz-accent) 12%,var(--surface)),var(--surface) 70%);border-color:var(--line-strong)}
+  .qr-aff.is-quote::before,.qr-aff.is-quote cite{color:var(--quiz-accent)}
   .qr-aff.is-quote p{font-family:var(--q-serif);font-style:italic;font-weight:600}
-  @media (prefers-reduced-motion:reduce){.qbg-card,.qbg-ic,.qbg-card::after,.qr-aff{animation:none !important}}
+  @media (prefers-reduced-motion:reduce){.qr-aff{animation:none !important}}
 
   /* ============ botões do hero: pílula em degradê (igual ao título) + pílula de vidro ============ */
   .hero-cta-row{gap:12px;margin-top:6px}
@@ -1128,9 +939,9 @@
   .hero-btn:hover{transform:translateY(-2px)}
   .hero-btn:active{transform:scale(.98)}
   .hero-cta-row .hero-btn--main{color:#1d1d1f;font-weight:700;
-    background:linear-gradient(95deg,var(--ment) 0%,#FF6FB5 55%,var(--accent) 110%);
+    background:var(--career-action);
     box-shadow:0 10px 30px -8px color-mix(in srgb,#FF6FB5 60%,transparent),inset 0 1px 0 rgba(255,255,255,.45)}
-  .hero-cta-row .hero-btn--main:hover{background:linear-gradient(95deg,var(--ment) 0%,#FF6FB5 55%,var(--accent) 110%);filter:brightness(1.07);
+  .hero-cta-row .hero-btn--main:hover{filter:brightness(1.07);
     box-shadow:0 16px 38px -8px color-mix(in srgb,#FF6FB5 75%,transparent),inset 0 1px 0 rgba(255,255,255,.55)}
   .hero-cta-row .hero-btn--alt{color:var(--ink);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);
     backdrop-filter:var(--material-blur);-webkit-backdrop-filter:var(--material-blur)}
@@ -1138,57 +949,39 @@
   .hero-cta-row .hero-btn--alt:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.4)}
   @media (max-width:560px){.hero-cta-row .hero-btn{width:100%;justify-content:center;font-size:.95rem;padding:0 16px}}
 
-  /* ============ resultado épico: hero com aurora, títulos HUD, pontos fracos e árvore de habilidades ============ */
+  /* Resultado: tipografia e superfícies da home com acentos do perfil. */
   .hero-cta-row .quiz-btn.hero-btn--main{color:#1d1d1f;font-weight:700;
-    background:linear-gradient(95deg,var(--ment) 0%,#FF6FB5 55%,var(--accent) 110%);
+    background:var(--career-action);
     box-shadow:0 10px 30px -8px color-mix(in srgb,#FF6FB5 60%,transparent),inset 0 1px 0 rgba(255,255,255,.45)}
-  .hero-cta-row .quiz-btn.hero-btn--main:hover{background:linear-gradient(95deg,var(--ment) 0%,#FF6FB5 55%,var(--accent) 110%);filter:brightness(1.07)}
+  .hero-cta-row .quiz-btn.hero-btn--main:hover{filter:brightness(1.07)}
   .hero-cta-row .quiz-btn.hero-btn--alt{color:var(--ink);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2)}
   .hero-cta-row .quiz-btn.hero-btn--alt:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.4)}
 
-  .qr-hero{padding:18px 24px 38px;border:1px solid color-mix(in srgb,var(--cc) 45%,transparent);
-    box-shadow:0 0 80px -30px var(--cc),inset 0 0 90px -40px var(--cc);
-    background:
-      radial-gradient(60% 55% at 50% 16%,color-mix(in srgb,var(--cc) 42%,transparent),transparent 70%),
-      linear-gradient(180deg,rgba(255,255,255,.04),rgba(12,7,24,.6))}
-  /* aurora girando devagar atrás de tudo + grade em perspectiva no chão */
-  .qr-hero::before{content:"";position:absolute;inset:-40%;z-index:0;pointer-events:none;opacity:.5;
-    background:conic-gradient(from 0deg,transparent 0 12%,color-mix(in srgb,var(--cc) 50%,transparent) 20%,transparent 30% 55%,rgba(0,229,255,.35) 64%,transparent 74%);
-    filter:blur(60px);animation:qRays 16s linear infinite}
-  .qr-hero::after{content:"";position:absolute;left:-10%;right:-10%;bottom:0;height:46%;z-index:0;pointer-events:none;opacity:.35;
-    background:
-      repeating-linear-gradient(90deg,color-mix(in srgb,var(--cc) 70%,transparent) 0 1px,transparent 1px 44px),
-      repeating-linear-gradient(0deg,color-mix(in srgb,var(--cc) 70%,transparent) 0 1px,transparent 1px 26px);
-    transform:perspective(420px) rotateX(62deg);transform-origin:50% 100%;
-    -webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent)}
-  .qr-hero>*{position:relative;z-index:1}
-  .qr .quiz-result-type{font-size:clamp(2.4rem,6.4vw,4.2rem);line-height:1;text-shadow:0 0 40px color-mix(in srgb,var(--cc) 60%,transparent)}
-  .qr .qr-eyebrow{font-family:var(--mono);letter-spacing:.24em;color:var(--cc)}
-  /* títulos de seção em estilo HUD */
-  .qr .qr-sec-t,.qr .qr-panel h4{font-family:var(--sans);font-style:normal;font-weight:800;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;
-    color:var(--cc);display:flex;align-items:center;gap:10px}
+  .qr .quiz-result-type{font-size:clamp(2.4rem,6.4vw,4.2rem);font-weight:700;letter-spacing:-.04em;line-height:1}
+  .qr .qr-eyebrow{letter-spacing:.15em;color:var(--quiz-accent)}
+  .qr .qr-sec-t,.qr .qr-panel h4{font-family:var(--sans);font-style:normal;font-weight:700;font-size:1rem;letter-spacing:-.018em;
+    color:var(--ink);display:flex;align-items:center;gap:10px}
+  .qr .qr-sec-t{font-size:clamp(1.15rem,2.4vw,1.6rem)}
   .qr .qr-sec-t{margin:34px 0 14px}
-  .qr .qr-sec-t::before,.qr .qr-panel h4::before{content:"";width:9px;height:9px;flex:none;background:var(--cc);transform:rotate(45deg);
-    box-shadow:0 0 12px var(--cc)}
-  .qr .qr-sec-t::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 60%,transparent),transparent)}
-  .qr .qr-panel{border-color:color-mix(in srgb,var(--cc) 22%,rgba(255,255,255,.08));background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015))}
+  .qr .qr-panel h4::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;background:var(--cc)}
+  .qr .qr-panel{border-color:var(--line);background:var(--surface)}
   /* fortes | fracos | dicas */
   .qr .qr-cols{grid-template-columns:repeat(3,1fr)}
   @media (max-width:900px){.qr .qr-cols{grid-template-columns:1fr}}
-  .qr-weak{border-color:rgba(255,99,99,.35) !important;background:linear-gradient(180deg,rgba(255,80,80,.09),rgba(255,255,255,.015)) !important}
+  .qr .qr-weak{border-color:color-mix(in srgb,#ff7b7b 26%,var(--line));background:var(--surface)}
   .qr .qr-weak h4{color:#FF7B7B}
-  .qr .qr-weak h4::before{background:#FF7B7B;box-shadow:0 0 12px #FF7B7B}
+  .qr .qr-weak h4::before{background:#FF7B7B}
   .qr-weak ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   .qr-weak li{position:relative;padding-left:26px;font-size:.95rem;line-height:1.4;color:#E9DCE0}
   .qr-weak li::before{content:"⚠";position:absolute;left:0;top:0;color:#FF7B7B;font-size:.9rem}
 
   /* árvore de habilidades */
   .qr-tree{position:relative;height:610px;border-radius:26px;overflow:hidden;margin-bottom:8px;
-    border:1px solid color-mix(in srgb,var(--cc) 35%,transparent);
+    border:1px solid var(--line-strong);
     background:
-      radial-gradient(50% 40% at 50% 0%,color-mix(in srgb,var(--cc) 26%,transparent),transparent 75%),
+      radial-gradient(50% 40% at 50% 0%,color-mix(in srgb,var(--cc) 18%,transparent),transparent 75%),
       radial-gradient(circle,rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/22px 22px,
-      linear-gradient(180deg,#110a22,#07040f)}
+      var(--surface)}
   .qt-lines{position:absolute;inset:0;width:100%;height:100%}
   .t-l{fill:none;stroke:rgba(255,255,255,.16);stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:5 6}
   .t-l.on{stroke:var(--cc);stroke-dasharray:none;filter:drop-shadow(0 0 5px var(--cc));
@@ -1200,7 +993,7 @@
   .qt-root .quiz-crest{width:100%;height:100%}
   .qt-branch{position:absolute;transform:translate(-50%,-50%);font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
     color:var(--cc);background:#0c0718;padding:2px 10px;border-radius:99px;border:1px solid color-mix(in srgb,var(--cc) 40%,transparent);white-space:nowrap}
-  .qt-node{position:absolute;translate:-50% -50%;width:min(210px,30%);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;
+  .qt-node{position:absolute;left:var(--qt-x,50%);top:66%;translate:-50% -50%;width:min(210px,30%);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;
     animation:qPop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
   .qt-gem{width:46px;height:46px;display:grid;place-items:center;font-size:1.05rem;color:#12091f;
     clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,#fff,var(--cc));
@@ -1230,12 +1023,38 @@
   .qt-node .qt-gem svg{width:28px;height:28px}
   .qt-node b{font-size:1.05rem}
   .qt-tag{font-size:.78rem;line-height:1.35;color:var(--ink-soft);text-wrap:balance}
-  .qt-match{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1c1600;background:var(--q-gold);
+  .qt-match{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1c1600;background:var(--quiz-accent);
     border-radius:99px;padding:2px 9px;margin-bottom:2px}
   .qt-go{font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;margin-top:4px;padding:7px 16px;border-radius:99px;
-    color:#12091f;background:color-mix(in srgb,var(--hue,var(--cc)) 55%,#fff);border:0;transition:transform .2s cubic-bezier(.3,1.6,.5,1),filter .2s}
+    color:#12091f;background:color-mix(in srgb,var(--hue,var(--cc)) 55%,#fff);border:0;text-decoration:none;
+    transition:transform .2s cubic-bezier(.3,1.6,.5,1),filter .2s}
   .qt-go:hover{transform:scale(1.07);filter:brightness(1.15)}
-  @media (max-width:560px){.qr-tree{height:470px}.qt-node b{font-size:.82rem}.qt-tag{display:none}.qt-go{padding:6px 10px;font-size:.7rem}.qt-node .qt-gem{width:46px;height:46px}}
+  .qt-pulse{fill:none;stroke:#f4e9ff;stroke-width:3;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:7 130;stroke-dashoffset:8;
+    opacity:0;filter:drop-shadow(0 0 5px var(--cc));animation:qtDataFlow 4.2s linear var(--pulse-delay,0ms) infinite}
+  @keyframes qtDataFlow{
+    0%{stroke-dashoffset:8;opacity:0}
+    8%{opacity:1}
+    34%{opacity:1}
+    39%,100%{stroke-dashoffset:-105;opacity:0}
+  }
+  @media (max-width:560px){
+    .qr-tree{height:auto;display:grid;gap:10px;padding:12px 12px 12px 25px}
+    .qr-tree .qt-lines,.qr-tree .qt-root{display:none}
+    .qr-tree::after{content:"";position:absolute;top:12px;bottom:12px;left:13px;width:2px;pointer-events:none;
+      background:linear-gradient(transparent 0 34%,#f4e9ff 45% 52%,transparent 64% 100%) 0 -110%/100% 45% no-repeat,
+        color-mix(in srgb,var(--cc) 45%,transparent);animation:qtDataRail 4.2s linear infinite}
+    .qr-tree .qt-node{position:relative;inset:auto;translate:none;width:100%;min-width:0;padding:12px 12px 12px 68px;
+      align-items:flex-start;text-align:left;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);animation:none}
+    .qr-tree .qt-node::before{content:"";position:absolute;left:-12px;top:33px;width:12px;height:2px;pointer-events:none;
+      background:color-mix(in srgb,var(--cc) 45%,transparent)}
+    .qr-tree .qt-node b{font-size:.94rem;overflow-wrap:anywhere}
+    .qr-tree .qt-node .qt-gem{position:absolute;top:13px;left:12px;width:42px;height:42px}
+    .qr-tree .qt-go{padding:7px 12px;font-size:.76rem}
+    .qr-hero .quiz-crest-stage{width:min(100%,260px)}
+    .qr .qr-badges{grid-template-columns:minmax(0,1fr)}
+  }
+  @keyframes qtDataRail{0%{background-position:0 -110%}38%,100%{background-position:0 215%}}
+  @media(prefers-reduced-motion:reduce){.qt-pulse,.qr-tree::after{animation:none}}
 
   /* ============ "Conquista desbloqueada": cartão de troféu, estilo aviso de conquista de jogo ============ */
   .qr-badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;width:min(760px,100%);margin-top:22px}
@@ -1243,15 +1062,15 @@
     font-size:.98rem;font-weight:600;line-height:1.25;color:#fff;
     background:linear-gradient(100deg,rgba(242,207,122,.2),rgba(242,207,122,.05) 45%,rgba(12,7,24,.55));
     border:1px solid rgba(242,207,122,.45);box-shadow:0 10px 26px -14px #000,inset 0 1px 0 rgba(255,255,255,.1)}
-  .qr .qr-badge::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--q-gold);box-shadow:0 0 14px var(--q-gold)}
+  .qr .qr-badge::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--quiz-accent);box-shadow:0 0 14px var(--quiz-accent)}
   .qr .qr-badge::after{content:"";position:absolute;inset:0;pointer-events:none;
     background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.2) 50%,transparent 60%);background-size:260% 100%;
     animation:qSweep 4.5s ease-in-out infinite;animation-delay:var(--d)}
   .qr .qr-badge-ic{width:44px;height:44px;border-radius:0;font-size:1.2rem;color:#2a1d00;box-shadow:none;
     clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
-    background:linear-gradient(160deg,#FFF6D6,var(--q-gold) 55%,#C9952B);filter:drop-shadow(0 0 10px rgba(242,207,122,.7))}
+    background:linear-gradient(160deg,#FFF6D6,var(--quiz-accent) 55%,#C9952B);filter:drop-shadow(0 0 10px rgba(242,207,122,.7))}
   .qr .qr-badge small{font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--q-gold);margin-bottom:3px;line-height:1.2}
+    color:var(--quiz-accent);margin-bottom:3px;line-height:1.2}
   @media (prefers-reduced-motion:reduce){.qr .qr-badge::after{animation:none}}
 
   /* ============ peças LEGO (legenda + blocos das trilhas): pinos cilíndricos encaixados e plástico brilhante ============ */
@@ -1371,6 +1190,8 @@
     .hero-cta-row{justify-content:center;width:100%}
   }
 </style>
+<link rel="stylesheet" href="assets/interface-polish.css">
+<script defer src="js/interface-polish.js"></script>
 </head>
 <body>
 
@@ -1385,15 +1206,9 @@
       <a class="tab" href="pages/mentorships.html">Mentorias</a>
       <a class="tab" href="pages/blog.html">Blog</a>
     </nav>
-    <button class="tbtn searchbar-btn" id="searchBtn" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <span>Buscar conteúdo</span>
-      <kbd id="searchKbd">Ctrl K</kbd>
-    </button>
-    <!-- marca, abas e busca à esquerda; o Meu plano fica sozinho no canto direito -->
     <div class="spacer"></div>
     <button class="tbtn" id="planBtn" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
       Meu plano
       <span class="plan-count zero" id="planCount">0</span>
     </button>
@@ -1482,37 +1297,25 @@
 
 <!-- ===== painel: plano de estudos (agenda estilo Outlook) ===== -->
 
-<!-- ===== busca ===== -->
-<div class="search-overlay" id="searchOverlay" hidden></div>
-<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Buscar conteúdos" hidden>
-  <div class="search-top">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-    <input id="searchInput" type="search" placeholder="Buscar cursos, formações, mentorias…" autocomplete="off" spellcheck="false">
-    <button class="search-x" id="searchClose" type="button" aria-label="Fechar busca">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
-    </button>
-  </div>
-  <div class="search-meta" id="searchMeta"></div>
-  <div class="search-results" id="searchResults"></div>
-</div>
-
 <!-- ===== teste de aptidão ===== -->
-<div class="quiz-overlay" id="quizOverlay" hidden></div>
-<div class="quiz-modal" id="quizModal" role="dialog" aria-modal="true" aria-label="Teste de aptidão de carreira" hidden>
+<dialog class="quiz-modal" id="quizModal" aria-labelledby="quizTitle">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
     <filter id="qBoilA"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
     <filter id="qBoilB"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
     <filter id="qBoilC"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="13"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
   </defs></svg>
-  <button class="quiz-x" id="quizClose" type="button" aria-label="Fechar teste">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
-  </button>
-  <div class="quiz-stage">
-    <div class="quiz-character"><div id="quizCharacter"></div></div>
-    <div class="quiz-dialogue" id="quizDialogue"></div>
-  </div>
+  <header class="quiz-header">
+    <div class="quiz-header-name"><img class="brand-logo" src="assets/dio-logo.webp" width="28" height="28" alt=""><span id="quizTitle">Teste de carreira</span></div>
+    <button class="quiz-x" id="quizClose" type="button" aria-label="Fechar teste">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </header>
   <div class="quiz-body" id="quizBody"></div>
-</div>
+  <footer class="quiz-actions" id="quizActions" hidden>
+    <button class="quiz-btn ghost" id="quizBack" type="button">Voltar</button>
+    <button class="quiz-btn quiz-primary" id="quizNext" type="submit" form="quizStepForm">Continuar</button>
+  </footer>
+</dialog>
 
 <!-- ===== toasts ===== -->
 <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="false"></div>
@@ -1527,6 +1330,7 @@
 <script src="js/catalog.js"></script>
 <!-- "Meu plano": componente que abre em qualquer página -->
 <script src="js/plan.js"></script>
+<script defer src="js/content-search.js"></script>
 <script src="paths/guides.js"></script>
 <script>
 /* CATALOG, ORI e oriSvg vêm de js/catalog.js; IC e CAREERS de paths/guides.js */
@@ -1774,103 +1578,19 @@ if(heroPlanBtn) heroPlanBtn.addEventListener('click',function(){
     }
   });
 
-  /* ----- busca em modal (resultados em blocos) ----- */
-  var sOverlay=document.getElementById('searchOverlay');
-  var sModal=document.getElementById('searchModal');
-  var sInput=document.getElementById('searchInput');
-  var sResults=document.getElementById('searchResults');
-  var sMeta=document.getElementById('searchMeta');
-  var SPAL=['#B800E7','#1E5FC0','#0F766E','#8B2FC9','#D60A52','#C2410C','#0891B2','#3949AB','#D97706','#0078D4','#4D7C0F','#A21CAF','#15803D','#0E7490'];
-  var MENT=(function(){ var s={}; CAREERS.forEach(function(c){ c.steps.forEach(function(st){ if(st.s==='ment'&&st.r) s[st.r]=1; }); }); return s; })();
-  var PROJ=(function(){ var s={}; CAREERS.forEach(function(c){ c.steps.forEach(function(st){ if(st.s==='proj'&&st.r) s[st.r]=1; }); }); return s; })();
-  var IDS=Object.keys(CATALOG).map(function(k){ return parseInt(k,10); });
-  function norm(x){ return String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
-  function hl(name,q){
-    var i=norm(name).indexOf(q);
-    if(q&&i>=0) return esc(name.slice(0,i))+'<mark>'+esc(name.slice(i,i+q.length))+'</mark>'+esc(name.slice(i+q.length));
-    return esc(name);
-  }
-  var sSelected=-1;
-  function updateSelection(){
-    var blocks=sResults.querySelectorAll('.sr-block');
-    Array.prototype.forEach.call(blocks,function(b,i){ b.classList.toggle('active',i===sSelected); });
-    if(sSelected>=0&&blocks[sSelected]) blocks[sSelected].scrollIntoView({block:'nearest'});
-  }
-  function runSearch(){
-    var raw=sInput.value.trim(), q=norm(raw);
-    sSelected=-1;
-    if(!q){
-      sMeta.textContent='';
-      sResults.innerHTML='<div class="search-empty"><span class="se-ic">🔎</span>O que você quer aprender hoje?</div>';
-      return;
-    }
-    var hits=IDS.filter(function(id){ return norm(CATALOG[id].t).indexOf(q)>=0; });
-    sMeta.textContent=hits.length+(hits.length===1?' resultado':' resultados');
-    if(!hits.length){
-      sResults.innerHTML='<div class="search-empty"><span class="se-ic">🫥</span>Nada encontrado para “'+esc(raw)+'”.</div>';
-      return;
-    }
-    var html='';
-    hits.forEach(function(id,i){
-      var tk=CATALOG[id], isM=!!MENT[id], isP=!!PROJ[id];
-      var hue=isM?'#EDA486':(isP?'#2FD98A':SPAL[i%SPAL.length]);
-      var tipo=isM?'Mentoria':(isP?'Projeto':({certificacao:'Certificação',artigo:'Artigo',curso:'Curso'}[tipoDe(id)]||'Formação'));
-      html+='<div class="sr-block'+(isM?' ment':(isP?' proj':''))+'" style="--hue:'+hue+'">'
-        +'<span class="sr-type">'+tipo+'</span>'
-        +'<div class="sr-name">'+hl(tk.t,q)+'</div>'
-        +'<div class="sr-foot">'
-          +'<button class="add-brick" type="button" data-id="'+id+'" aria-label="Adicionar ao plano" title="Adicionar ao plano">'+PLUS+CHECK+'</button>'
-          +'<a class="sr-open" href="'+tk.u+'" target="_blank" rel="noopener">Abrir'+EXT+'</a>'
-        +'</div></div>';
-    });
-    sResults.innerHTML=html;
-    syncButtons();
-  }
-  function openSearch(){ sOverlay.hidden=false; sModal.hidden=false;
-    requestAnimationFrame(function(){ sOverlay.classList.add('show'); sModal.classList.add('show'); });
-    document.body.classList.add('plan-open'); runSearch();
-    setTimeout(function(){ sInput.focus(); },60); }
-  function closeSearch(){ sOverlay.classList.remove('show'); sModal.classList.remove('show');
-    document.body.classList.remove('plan-open');
-    setTimeout(function(){ sOverlay.hidden=true; sModal.hidden=true; },350); }
-  document.getElementById('searchBtn').addEventListener('click',openSearch);
-  document.getElementById('searchClose').addEventListener('click',closeSearch);
-  sOverlay.addEventListener('click',closeSearch);
-  sInput.addEventListener('input',runSearch);
-  /* atalho global Ctrl/Cmd+K (como a busca do macOS) + navegação por setas + Enter nos resultados */
-  var isMac=/Mac|iPhone|iPad|iPod/.test(navigator.platform||navigator.userAgent||'');
-  var searchKbd=document.getElementById('searchKbd');
-  if(searchKbd) searchKbd.textContent=isMac?'⌘K':'Ctrl K';
-  document.addEventListener('keydown',function(e){
-    if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')){
-      e.preventDefault();
-      if(sModal.classList.contains('show')) closeSearch(); else openSearch();
-      return;
-    }
-    if(!sModal.classList.contains('show')) return;
-    if(e.key==='Escape'){ closeSearch(); return; }
-    var blocks=sResults.querySelectorAll('.sr-block');
-    if(!blocks.length) return;
-    if(e.key==='ArrowDown'){ e.preventDefault(); sSelected=Math.min(blocks.length-1,sSelected+1); updateSelection(); }
-    else if(e.key==='ArrowUp'){ e.preventDefault(); sSelected=Math.max(0,sSelected-1); updateSelection(); }
-    else if(e.key==='Enter'&&sSelected>=0&&blocks[sSelected]){
-      var link=blocks[sSelected].querySelector('.sr-open');
-      if(link) link.click();
-    }
-  });
-
   syncButtons();
 })();
 
 /* ---------- teste de aptidão de carreira ---------- */
 (function(){
-  var qOverlay=document.getElementById('quizOverlay');
   var qModal=document.getElementById('quizModal');
   var qClose=document.getElementById('quizClose');
   var qTrigger=document.getElementById('quizTrigger');
-  var qDialogue=document.getElementById('quizDialogue');
   var qBody=document.getElementById('quizBody');
-  if(!qOverlay||!qModal||!qTrigger||!qBody) return;
+  var qActions=document.getElementById('quizActions');
+  var qBack=document.getElementById('quizBack');
+  var qNext=document.getElementById('quizNext');
+  if(!qModal||!qTrigger||!qBody) return;
 
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -1943,7 +1663,7 @@ if(heroPlanBtn) heroPlanBtn.addEventListener('click',function(){
   /* 12 perguntas × 6 opções, balanceadas: cada tipo aparece em exatamente 8 perguntas e
      cada par de tipos disputa a mesma pergunta exatamente 5 vezes (os 3 tipos que ficam
      de fora de cada pergunta formam uma linha de um plano afim 3×3). As opções são
-     embaralhadas a cada exibição para a posição não influenciar a escolha. */
+     embaralhadas na primeira exibição de cada pergunta. */
   var QUESTIONS=[
     {q:'Quando você imagina seu primeiro grande projeto, o que mais te energiza?',opts:[
       {l:'Automatizar uma tarefa chata até ela rodar sozinha',t:'INV'},
@@ -2200,7 +1920,7 @@ if(heroPlanBtn) heroPlanBtn.addEventListener('click',function(){
     var m=CREST_META[key]||CREST_META.VIS, e=CRESTS[key]||CRESTS.VIS, id='qc'+(++crestUid);
     var still=crestStill||opts.still;
     function an(s){ return still?'':s; }
-    var label=esc(m.label), long=m.label.length>11, DK='#0c0718';
+    var label=esc(m.label), long=m.label.length>11, DK='#090714';
     return '<svg viewBox="0 0 120 150" aria-hidden="true">'
       +'<defs>'
         +'<linearGradient id="'+id+'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+m.c1+'"/><stop offset=".5" stop-color="'+m.c2+'"/><stop offset="1" stop-color="'+m.c1+'"/>'
@@ -2217,13 +1937,16 @@ if(heroPlanBtn) heroPlanBtn.addEventListener('click',function(){
       +'<g clip-path="url(#'+id+'c)">'
         +'<rect width="120" height="150" fill="url(#'+id+'g)" opacity=".34"/>'
         +'<rect class="cl-fine" width="120" height="150" fill="url(#'+id+'p)"/>'
-        +'<circle cx="60" cy="66" r="44" fill="'+DK+'" opacity=".5"/>'
+        +'<path d="M0 18L60 51 120 18V45L60 78 0 45Z" fill="#fff" opacity=".09"/>'
+        +'<circle cx="60" cy="65" r="40" fill="'+DK+'" opacity=".66" stroke="'+m.c1+'" stroke-opacity=".45"/>'
+        +'<path d="M60 21L97 43V87L60 109 23 87V43Z" fill="none" stroke="'+m.c2+'" stroke-opacity=".38"/>'
+        +'<path d="M60 19l3 4-3 4-3-4zM60 104l3 4-3 4-3-4z" fill="'+m.c3+'" opacity=".9"/>'
         /* feixe de luz que varre o escudo */
         +'<rect x="-60" y="-20" width="26" height="200" fill="#fff" opacity=".16" transform="skewX(-20)">'
           +an('<animate attributeName="x" values="-60;190;190" keyTimes="0;.45;1" dur="4.5s" repeatCount="indefinite"/>')+'</rect>'
       +'</g>'
       /* moldura néon + luz correndo pela borda */
-      +'<path d="'+m.shape+'" fill="none" stroke="url(#'+id+'g)" stroke-width="4.5" stroke-linejoin="round"/>'
+      +'<path d="'+m.shape+'" fill="none" stroke="url(#'+id+'g)" stroke-width="3.2" stroke-linejoin="round"/>'
       +'<path class="cl-fine" d="'+m.shape+'" transform="translate(60 68) scale(.86) translate(-60 -68)" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1" stroke-dasharray="2 4"/>'
       +'<path d="'+m.shape+'" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" pathLength="100" stroke-dasharray="12 88">'
         +an('<animate attributeName="stroke-dashoffset" from="100" to="0" dur="3s" repeatCount="indefinite"/>')+'</path>'
@@ -2232,7 +1955,7 @@ if(heroPlanBtn) heroPlanBtn.addEventListener('click',function(){
         +(e.spin?'<g fill="none" stroke="'+m.c3+'" stroke-width="2.4">'+e.spin
           +an('<animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="14s" repeatCount="indefinite"/>')+'</g>':'')
         +(e.neon?'<g fill="none" stroke="'+m.c3+'" stroke-width="1.8" color="'+m.c3+'">'+e.neon+'</g>':'')
-        +'<g fill="url(#'+id+'e)" stroke="#fff" stroke-width="1.2">'+e.body+'</g>'
+        +'<g fill="url(#'+id+'e)" stroke="#fff" stroke-width="1.7">'+e.body+'</g>'
         +'<g fill="'+DK+'" stroke="'+DK+'" stroke-width="0">'+e.dark+'</g>'
         +'<g fill="'+m.c3+'" stroke="'+DK+'" stroke-width="1.6" paint-order="stroke">'+e.glow+an('<animate attributeName="opacity" values="1;.35;1;1" keyTimes="0;.12;.24;1" dur="2.6s" repeatCount="indefinite"/>')+'</g>'
       +'</g>'
@@ -2261,44 +1984,28 @@ if(heroPlanBtn) heroPlanBtn.addEventListener('click',function(){
     st.style.setProperty('--rx',(Math.max(-1,Math.min(1,dy))*-16).toFixed(1));
   });
 
-  /* símbolos das opções, desenhados com traço que "ferve" */
-  var Q_SYMBOLS=[
-    {color:'#2ED47A',d:'<path d="M24 7 L42 39 H6 Z"/>'},
-    {color:'#FF5C7A',d:'<circle cx="24" cy="24" r="16"/>'},
-    {color:'#5AA9F0',d:'<path d="M10 10 L38 38 M38 10 L10 38"/>'},
-    {color:'#C86BFF',d:'<rect x="9" y="9" width="30" height="30" rx="3"/>'},
-    {color:'#F2CF7A',d:'<path d="M24 5 L43 24 L24 43 L5 24Z"/>'},
-    {color:'#FF8A3D',d:'<path d="M24 5 L40.5 14.5 V33.5 L24 43 L7.5 33.5 V14.5Z"/>'}
+  var scores={}, answers=[], questionOptions=[], backgroundIndex=null;
+  var revealPending=false;
+  var QUESTION_VIEWS=[
+    {style:'project',glyph:'◇'},
+    {style:'agenda',glyph:'◷'},
+    {style:'library',glyph:'▤'},
+    {style:'signal',glyph:'!'},
+    {style:'arcade',glyph:'✦'},
+    {style:'voice',glyph:'“'},
+    {style:'roles',glyph:'✧',hint:'Deslize para comparar os cartões ou navegue pelas opções com as setas do teclado.'},
+    {style:'workshop',glyph:'⌁'},
+    {style:'portfolio'},
+    {style:'team'},
+    {style:'milestone',glyph:'✶'},
+    {style:'toolbox'}
   ];
-  var TILTS=[-1.2,1,-.6,1.4,-1,.8];
-  var STAR_SVG='<svg viewBox="0 0 24 24"><path d="'+'M12 2.5l2.6 6.2 6.7.6-5.1 4.4 1.6 6.6L12 16.8l-5.8 3.5 1.6-6.6-5.1-4.4 6.7-.6Z'+'" fill="currentColor"/></svg>';
-
-  var GREETING=['Oi! Vi que você não sabe bem por onde começar…','Vou te fazer algumas perguntas rápidas. No fim, o brasão certo escolhe você! ✨'];
-  var ASKS=['E aí, qual dessas te representa mais?','Hmm, e nessa aqui?','Beleza, próxima!','Vamos bem!','Só mais um pouco!','Metade do caminho!','Continuando…','Quase lá!','Falta pouco!','Reta final!','Penúltima!','Última pergunta!'];
-
-  var character=null;
-  var qIndex=-1, scores={}, answerOrder=[], bgChoice=null;
-  var typeTimer=0;
 
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   /* timers do fluxo (roleta, transições) são cancelados ao fechar/reiniciar o quiz */
   function later(fn,ms){ var t=setTimeout(function(){ flowTimers.splice(flowTimers.indexOf(t),1); fn(); },ms); flowTimers.push(t); return t; }
   var flowTimers=[];
   function cancelFlow(){ flowTimers.forEach(clearTimeout); flowTimers=[]; }
-
-  /* digita a fala do personagem letra a letra, estilo visual novel; onDone dispara
-     quando o texto termina de aparecer, pra encadear a próxima etapa sem cortar a fala */
-  function say(text,onDone){
-    if(typeTimer){ clearInterval(typeTimer); typeTimer=0; }
-    if(reduce){ qDialogue.textContent=text; if(onDone) onDone(); return; }
-    qDialogue.textContent='';
-    var i=0;
-    typeTimer=setInterval(function(){
-      i++;
-      qDialogue.textContent=text.slice(0,i);
-      if(i>=text.length){ clearInterval(typeTimer); typeTimer=0; if(onDone) onDone(); }
-    },16);
-  }
 
   /* puff de estrelinhas desenhadas saindo do centro de um elemento */
   function puff(el,color,n){
@@ -2322,187 +2029,135 @@ if(heroPlanBtn) heroPlanBtn.addEventListener('click',function(){
     }
   }
 
-  function progressHtml(){
-    var dots='';
-    for(var i=0;i<QUESTIONS.length;i++) dots+='<span class="'+(i<qIndex?'done':(i===qIndex?'done now':''))+'">'+STAR_SVG+'</span>';
-    return '<div class="quiz-progress-label">Pergunta '+(qIndex+1)+' de '+QUESTIONS.length+'</div><div class="quiz-progress" aria-hidden="true">'+dots+'</div>';
+  function focusScreen(resetScroll){
+    if(resetScroll) qBody.scrollTop=0;
+    var title=qBody.querySelector('h3');
+    title.tabIndex=-1;
+    title.focus({preventScroll:true});
   }
 
   function renderIntro(){
     cancelFlow();
-    qIndex=-1; scores={}; answerOrder=[]; bgChoice=null;
-    say(GREETING[0]);
-    var deckKeys=Object.keys(TYPES);
-    var crestRow=deckKeys.map(function(k){
-      var m=CREST_META[k];
-      return '<div class="qdeck-card" style="--cg:'+m.c1+';--cg2:'+m.c2+'">'+crestHtml(k,'','',{ribbon:true})
-        +'<b class="qdeck-name">'+esc(TYPES[k].name)+'</b>'
-        +'<span class="qdeck-punch">'+esc((TYPE_EXTRA[k]||{}).punch||'')+'</span></div>';
-    }).join('');
-    qBody.innerHTML='<div class="quiz-intro">'
+    qActions.hidden=true;
+    var crests=['ARQ','VIS','SIN'].map(function(key){ return crestHtml(key,'','',{ribbon:true,still:true}); }).join('');
+    qBody.innerHTML='<div class="quiz-intro quiz-intro--start">'
+      +'<div class="quiz-crest-preview" aria-hidden="true">'+crests+'</div>'
       +'<h3 class="quiz-intro-title">Que tipo de builder é você?</h3>'
-      +'<button class="quiz-btn q-gold" id="quizStart" type="button">Realizar teste agora ✦</button>'
-      +'<div class="qdeck" id="qDeck">'+crestRow+'</div>'
-      +'<div class="qdeck-dots" id="qDeckDots">'+deckKeys.map(function(){ return '<i></i>'; }).join('')+'</div></div>';
-    /* baralho: o próximo card entra por cima do atual, sozinho, em loop */
-    (function(){
-      var deck=document.getElementById('qDeck'), cards=deck.children, dots=document.getElementById('qDeckDots').children, n=cards.length, cur=0;
-      function paint(){
-        for(var i=0;i<n;i++){
-          var d=(i-cur+n)%n;
-          cards[i].className='qdeck-card'+(d===0?' is-cur':d===1?' is-next':d===n-1?' is-prev':d===n-2?' is-gone':'');
-          dots[i].className=i===cur?'on':'';
-        }
-      }
-      function step(){ if(!deck.isConnected) return; cur=(cur+1)%n; paint(); later(step,2600); }
-      cur=Math.floor(Math.random()*n); paint(); later(step,2600);
-    })();
-    var quizStartBtn=document.getElementById('quizStart');
-    quizStartBtn.addEventListener('click',function(){
-      if(quizStartBtn.disabled) return;
-      quizStartBtn.disabled=true;
-      puff(quizStartBtn,'#F2CF7A',12);
-      quizStartBtn.style.display='none';
-      say(GREETING[1],function(){
-        later(renderBackground,reduce?0:450);
-      });
-    });
+      +'<p class="quiz-intro-sub">Conte um pouco sobre você e responda a '+QUESTIONS.length+' perguntas para descobrir seu perfil e as trilhas da DIO que combinam com ele.</p>'
+      +'<button class="quiz-btn quiz-primary" id="quizStart" type="button">'+(backgroundIndex===null?'Começar teste':'Continuar teste')+'</button></div>';
+    document.getElementById('quizStart').addEventListener('click',renderBackground);
+    focusScreen(true);
   }
 
-  /* escolha de origem: carrossel de cartas grandes; a escolhida soma pontos e abre as perguntas */
-  function renderBackground(){
-    cancelFlow();
-    say('Antes das perguntas: de onde você vem?');
-    var cards=BACKGROUNDS.map(function(b,i){
-      return '<button type="button" class="qbg-card" data-i="'+i+'" style="--c:'+b.c+';--d:'+(i*70)+'ms">'
-        +'<span class="qbg-n">0'+(i+1)+'</span><span class="qbg-ic" aria-hidden="true">'+b.ic+'</span>'
-        +'<b>'+esc(b.t)+'</b><span class="qbg-d">'+esc(b.d)+'</span><span class="qbg-go">Essa é a minha origem →</span></button>';
-    }).join('');
-    qBody.innerHTML='<div class="quiz-intro">'
-      +'<div class="quiz-progress-label">Sua origem</div>'
-      +'<h3 class="quiz-intro-title">Qual dessas histórias é mais a sua?</h3>'
-      +'<p class="quiz-intro-sub">Escolha a que mais lembra você antes da tecnologia. Ela ajuda a calibrar o seu resultado.</p>'
-      +'<div class="qbg-wrap"><button type="button" class="qbg-nav prev" aria-label="Anterior">‹</button>'
-      +'<div class="qbg" id="qBg">'+cards+'</div>'
-      +'<button type="button" class="qbg-nav next" aria-label="Próxima">›</button></div></div>';
-    qBody.scrollTop=0;
-    var strip=document.getElementById('qBg');
-    function move(dir){ strip.scrollBy({left:dir*strip.clientWidth*.7,behavior:reduce?'auto':'smooth'}); }
-    qBody.querySelector('.qbg-nav.prev').addEventListener('click',function(){ move(-1); });
-    qBody.querySelector('.qbg-nav.next').addEventListener('click',function(){ move(1); });
-    Array.prototype.forEach.call(strip.children,function(btn){
-      btn.addEventListener('click',function(){
-        if(strip.classList.contains('locked')) return;
-        strip.classList.add('locked');
-        bgChoice=BACKGROUNDS[+btn.getAttribute('data-i')];
-        bgChoice.w.forEach(function(t){ scores[t]=(scores[t]||0)+1; });
-        btn.classList.add('picked');
-        if(reduce){ renderQuestion(0); return; }
-        puff(btn,bgChoice.c,16);
-        later(function(){ renderQuestion(0); },420);
+  function optionHtml(value,text,selected,detail,icon,glyph){
+    return '<label class="quiz-option">'
+      +'<input type="radio" name="quiz-answer" value="'+esc(value)+'" required'+(selected?' checked':'')+'>'
+      +'<span class="quiz-option-card">'+(icon?'<span class="quiz-option-icon" aria-hidden="true">'+icon+'</span>':'')
+      +(glyph?'<span class="quiz-option-glyph" aria-hidden="true">'+glyph+'</span>':'')
+      +'<span class="quiz-option-copy">'+text+(detail?'<span class="quiz-option-detail">'+esc(detail)+'</span>':'')+'</span></span></label>';
+  }
+
+  function renderStep(config){
+    qActions.hidden=false;
+    qNext.textContent=config.nextLabel;
+    qNext.disabled=!config.hasAnswer;
+    qBack.onclick=config.back;
+    qBody.innerHTML='<form class="quiz-step quiz-theme-'+(config.style||'origin')+'" id="quizStepForm">'
+      +'<div class="quiz-progress"><span id="quizStepText">'+config.step+'</span>'
+      +'<progress aria-hidden="true" max="'+QUESTIONS.length+'" value="'+config.progress+'"></progress></div>'
+      +'<h3 class="quiz-question" id="quizQuestion" aria-describedby="quizStepText">'+esc(config.title)+'</h3>'
+      +'<p class="quiz-step-hint">'+esc(config.hint)+'</p>'
+      +(config.style==='roles'?'<div class="quiz-carousel-controls">'
+        +'<button type="button" data-slide="-1" aria-label="Ver cartões anteriores">←</button>'
+        +'<button type="button" data-slide="1" aria-label="Ver próximos cartões">→</button></div>':'')
+      +'<div class="quiz-cards quiz-format-'+(config.style||'origin')+'" role="radiogroup" aria-labelledby="quizQuestion">'+config.options+'</div>'
+      +'</form>';
+    var form=document.getElementById('quizStepForm');
+    form.addEventListener('change',function(e){
+      config.select(e.target.value);
+      qNext.disabled=false;
+    });
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var selected=new FormData(form).get('quiz-answer');
+      if(!selected) return;
+      config.select(selected);
+      config.next();
+    });
+    focusScreen(true);
+    if(config.style==='roles'){
+      var carousel=form.querySelector('.quiz-format-roles');
+      form.querySelectorAll('[data-slide]').forEach(function(button){
+        button.addEventListener('click',function(){
+          carousel.scrollBy({left:Number(button.dataset.slide)*carousel.clientWidth*.75,behavior:reduce?'instant':'smooth'});
+        });
       });
+      var selected=form.querySelector('input:checked');
+      if(selected) selected.closest('label').scrollIntoView({behavior:'instant',block:'nearest',inline:'nearest'});
+    }
+  }
+
+  function renderBackground(){
+    var options=BACKGROUNDS.map(function(b,i){
+      return optionHtml(i,'<strong>'+esc(b.t)+'</strong>',i===backgroundIndex,b.d,b.ic);
+    }).join('');
+    renderStep({
+      step:'Sua origem',progress:0,title:'Qual dessas histórias é mais a sua?',
+      hint:'Escolha a história que mais combina com você.',options:options,
+      hasAnswer:backgroundIndex!==null,nextLabel:'Continuar',
+      select:function(value){ backgroundIndex=Number(value); },
+      back:renderIntro,
+      next:function(){ renderQuestion(0); }
     });
   }
 
   function renderQuestion(i){
-    qIndex=i;
     var item=QUESTIONS[i];
-    say(ASKS[i]||'Continue…');
-    var cardsHtml='';
-    /* embaralha as opções: a posição na tela não pode favorecer nenhum tipo */
-    var opts=item.opts.slice();
-    for(var si=opts.length-1;si>0;si--){ var sj=Math.floor(Math.random()*(si+1)),st=opts[si]; opts[si]=opts[sj]; opts[sj]=st; }
-    opts.forEach(function(o,oi){
-      var sym=Q_SYMBOLS[oi%Q_SYMBOLS.length];
-      cardsHtml+='<button type="button" class="qopt" data-type="'+o.t+'" style="--c:'+sym.color+';--d:'+(60+oi*50)+'ms;--tilt:'+TILTS[oi%TILTS.length]+'deg;--bob:'+(3+oi*.35).toFixed(2)+'s">'
-        +'<span class="qopt-bob"><span class="qopt-card">'
-        +'<span class="qopt-sym"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="crest-boil" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">'+sym.d+'</g></svg></span>'
-        +'<span class="qopt-txt">'+esc(o.l)+'</span></span></span></button>';
-    });
-    qBody.innerHTML=progressHtml()+'<div class="quiz-question">'+esc(item.q)+'</div><div class="quiz-cards" id="quizCards">'+cardsHtml+'</div>';
-    qBody.scrollTop=0;
-    var cardsEl=document.getElementById('quizCards');
-    Array.prototype.forEach.call(cardsEl.children,function(btn){
-      btn.addEventListener('click',function(){ selectAnswer(btn,cardsEl); });
-    });
-  }
-
-  /* a escolhida agacha, salta e some num puff; as outras despencam com gravidade */
-  function selectAnswer(btn,cardsEl){
-    if(cardsEl.classList.contains('locked')) return;
-    cardsEl.classList.add('locked');
-    var type=btn.getAttribute('data-type');
-    scores[type]=(scores[type]||0)+1;
-    answerOrder.push(type);
-    var next=qIndex+1;
-    function advance(){ if(next>=QUESTIONS.length) renderThinking(); else renderQuestion(next); }
-    if(reduce){ advance(); return; }
-    btn.classList.add('chosen');
-    Array.prototype.forEach.call(cardsEl.children,function(other){
-      if(other===btn) return;
-      var dir=Math.random()<.5?-1:1;
-      other.style.setProperty('--fd',Math.round(Math.random()*60)+'ms');
-      other.style.setProperty('--fr',(dir*(12+Math.random()*22)).toFixed(0)+'deg');
-      other.classList.add('dropped');
-    });
-    later(function(){ puff(btn,getComputedStyle(btn).getPropertyValue('--c').trim()||'#fff',14); },90);
-    later(advance,340);
-  }
-
-  /* som da revelação: fanfarra curta em 8 bits ("item encontrado"), feita na hora com
-     ondas quadradas do Web Audio, sem arquivo de áudio. Melodia própria: quatro notas
-     subindo e um acorde final sustentado. */
-  var audioCtx=null;
-  function playRevealJingle(){
-    try{
-      var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
-      if(!audioCtx) audioCtx=new AC();
-      if(audioCtx.state==='suspended') audioCtx.resume();
-      var t0=audioCtx.currentTime+.02, master=audioCtx.createGain();
-      master.gain.value=.12; master.connect(audioCtx.destination);
-      function note(freq,start,dur,type,vol){
-        var o=audioCtx.createOscillator(), g=audioCtx.createGain();
-        o.type=type||'square'; o.frequency.setValueAtTime(freq,t0+start);
-        g.gain.setValueAtTime(0,t0+start);
-        g.gain.linearRampToValueAtTime(vol||1,t0+start+.012);
-        g.gain.setValueAtTime(vol||1,t0+start+dur*.7);
-        g.gain.exponentialRampToValueAtTime(.001,t0+start+dur);
-        o.connect(g); g.connect(master); o.start(t0+start); o.stop(t0+start+dur+.02);
+    var opts=questionOptions[i];
+    if(!opts){
+      opts=item.opts.slice();
+      for(var pos=opts.length-1;pos>0;pos--){
+        var other=Math.floor(Math.random()*(pos+1)), option=opts[pos];
+        opts[pos]=opts[other]; opts[other]=option;
       }
-      /* subida: Sol4, Si4, Ré5, Fá#5 → acorde final de Sol maior */
-      [392,493.88,587.33,739.99].forEach(function(f,i){ note(f,i*.13,.15,'square',.9); note(f/2,i*.13,.15,'triangle',.6); });
-      [783.99,987.77,1174.66].forEach(function(f){ note(f,.56,.95,'square',.55); });
-      note(196,.56,.95,'triangle',.9);
-    }catch(e){}
+      questionOptions[i]=opts;
+    }
+    var isLast=i===QUESTIONS.length-1, view=QUESTION_VIEWS[i], answer=answers[i];
+    var options=opts.map(function(o){ return optionHtml(o.t,esc(o.l),o.t===answer,null,null,view.glyph); }).join('');
+    renderStep({
+      step:'Pergunta '+(i+1)+' de '+QUESTIONS.length,progress:i+1,title:item.q,
+      hint:view.hint||'Selecione a opção que mais combina com você.',
+      style:view.style,options:options,
+      hasAnswer:!!answers[i],nextLabel:isLast?'Ver meu resultado':'Continuar',
+      select:function(value){ answers[i]=value; },
+      back:function(){ if(i===0) renderBackground(); else renderQuestion(i-1); },
+      next:function(){ if(isLast) renderThinking(); else renderQuestion(i+1); }
+    });
   }
 
-  /* suspense: uma carta grande de costas flutua, treme e vira revelando o builder com brilho holográfico */
   function renderThinking(){
-    qIndex=QUESTIONS.length;
-    var key=pickType(), m=CREST_META[key];
-    qBody.innerHTML='<div class="quiz-intro"><h3 class="quiz-intro-title" id="qMystTitle">Hmm… deixa eu ver…</h3>'
-      +'<div class="qmyst" id="qMyst" style="--cg:'+m.c1+';--cg2:'+m.c2+'"><div class="qmyst-flash"></div>'
-      +'<div class="qmyst-float"><div class="qmyst-card">'
-        +'<div class="qmyst-face qmyst-back"><b>?</b></div>'
-        +'<div class="qmyst-face qmyst-front">'+crestHtml(key,'','',{ribbon:true})+'<strong>'+esc(TYPES[key].name)+'</strong>'
-          +'<span class="qmyst-holo"></span><span class="qmyst-spark"></span></div>'
-      +'</div></div></div></div>';
-    qBody.scrollTop=0;
-    var box=document.getElementById('qMyst');
-    say('Analisando suas respostas…');
+    qActions.hidden=true;
+    scores={};
+    BACKGROUNDS[backgroundIndex].w.concat(answers).forEach(function(type){
+      scores[type]=(scores[type]||0)+1;
+    });
     if(reduce){ renderResult(); return; }
-    later(function(){ box.classList.add('charge'); },2100);
-    later(function(){
-      box.classList.remove('charge'); box.classList.add('revealed');
-      playRevealJingle();
-      document.getElementById('qMystTitle').textContent='Já sei!';
-      say('Já sei!');
-      later(function(){ puff(box,m.c1,22); },320);
-      later(function(){ puff(box,'#fff',14); },520);
-      later(renderResult,2700);
-    },2750);
+    revealPending=true;
+    var key=pickType(), m=CREST_META[key];
+    qBody.innerHTML='<div class="quiz-intro"><h3 class="quiz-intro-title">Seu perfil está pronto</h3>'
+      +'<button class="quiz-btn ghost" id="quizSkipReveal" type="button">Pular animação</button>'
+      +'<div class="qmyst" id="qMyst" style="--cg:'+m.c1+';--cg2:'+m.c2+'" aria-hidden="true"><div class="qmyst-flash"></div>'
+      +'<div class="qmyst-float"><div class="qmyst-card">'
+      +'<div class="qmyst-face qmyst-back"><b>?</b></div>'
+      +'<div class="qmyst-face qmyst-front">'+crestHtml(key,'','',{ribbon:true})+'<strong>'+esc(TYPES[key].name)+'</strong>'
+      +'<span class="qmyst-holo"></span><span class="qmyst-spark"></span></div>'
+      +'</div></div></div></div>';
+    document.getElementById('quizSkipReveal').addEventListener('click',renderResult);
+    var box=document.getElementById('qMyst');
+    later(function(){ box.classList.add('revealed'); },240);
+    later(renderResult,1500);
+    focusScreen(true);
   }
-
 
   function pickType(){
     var bestScore=-1,tied=[];
@@ -2513,9 +2168,11 @@ if(heroPlanBtn) heroPlanBtn.addEventListener('click',function(){
     });
     if(tied.length<=1) return tied[0]||'VIS';
     /* empate: primeiro a origem escolhida, depois o arquétipo respondido mais recentemente */
-    if(bgChoice){ var pref=tied.filter(function(k){ return bgChoice.w.indexOf(k)>=0; }); if(pref.length===1) return pref[0]; if(pref.length>1) tied=pref; }
-    for(var i=answerOrder.length-1;i>=0;i--){
-      if(tied.indexOf(answerOrder[i])>=0) return answerOrder[i];
+    var pref=tied.filter(function(k){ return BACKGROUNDS[backgroundIndex].w.indexOf(k)>=0; });
+    if(pref.length===1) return pref[0];
+    if(pref.length>1) tied=pref;
+    for(var i=answers.length-1;i>=0;i--){
+      if(tied.indexOf(answers[i])>=0) return answers[i];
     }
     return tied[0];
   }
@@ -2581,42 +2238,95 @@ if(heroPlanBtn) heroPlanBtn.addEventListener('click',function(){
     var n=list.length, lines='', nodes='';
     list.forEach(function(c,i){
       var x=n===1?50:(100/(n*2))*(i*2+1);
-      lines+='<path class="t-l on" d="M50 17 C50 34 '+x.toFixed(2)+' 24 '+x.toFixed(2)+' 43" style="--d:'+(i*140)+'ms"/>';
-      nodes+='<div class="qt-node t0" style="left:'+x.toFixed(2)+'%;top:66%;--d:'+(300+i*160)+'ms;--hue:'+c.hue+'">'
+      var path='M50 17 C50 34 '+x.toFixed(2)+' 24 '+x.toFixed(2)+' 51';
+      lines+='<path class="t-l on" d="'+path+'" style="--d:'+(i*140)+'ms"/>'
+        +'<path class="qt-pulse" pathLength="100" d="'+path+'" style="--pulse-delay:'+(1200+i*240)+'ms"/>';
+      nodes+='<div class="qt-node t0" style="--qt-x:'+x.toFixed(2)+'%;--d:'+(300+i*160)+'ms;--hue:'+c.hue+'">'
         +(i===0?'<span class="qt-match">Melhor match</span>':'')
         +'<span class="qt-gem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(c.icon||'')+'</svg></span>'
         +'<b>'+esc(c.name)+'</b><span class="qt-tag">'+esc(c.tag)+'</span>'
-        +'<button type="button" class="qt-go" data-goto="'+c.id+'">Ver trilha →</button></div>';
+        +'<a class="qt-go" href="pages/roadmap.html#'+encodeURIComponent(c.id)+'" aria-label="Ver roadmap de '+esc(c.name)+'">Ver roadmap →</a></div>';
     });
-    return '<h4 class="qr-sec-t">Árvore de habilidades: trilhas recomendadas pra '+(mine?'você':'esse perfil')+'</h4>'
+    return '<h4 class="qr-sec-t" id="quizCareers" tabindex="-1">Árvore de habilidades: trilhas recomendadas pra '+(mine?'você':'esse perfil')+'</h4>'
       +'<div class="qr-tree"><svg class="qt-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+lines+'</svg>'
       +'<div class="qt-root">'+crestHtml(key)+'</div>'+nodes+'</div>';
   }
   var TYPE_EXTRA={
     VIS:{punch:'Você não desenha telas. Você decide como o mundo vai se sentir ao usá-las.',
-      icons:[['Edna Moda','Os Incríveis','filme'],['Remy','Ratatouille','filme'],['Max Caulfield','Life is Strange','jogo'],['Ted Mosby','How I Met Your Mother','série']]},
+      icons:[
+        ["Remy", "Ratatouille", "filme", "Cria experiências pensando em sabor, apresentação e memória."],
+        ["Max Caulfield", "Life is Strange", "jogo", "Usa a fotografia para enxergar detalhes e outras perspectivas."],
+        ["Alegria", "Divertida Mente", "filme", "Percebe como as emoções mudam a experiência da Riley."],
+        ["Amélie Poulain", "O Fabuloso Destino de Amélie Poulain", "filme", "Transforma detalhes do cotidiano em experiências marcantes."]
+      ]},
     ARQ:{punch:'Enquanto todo mundo admira o prédio, você é o motivo de ele não cair.',
-      icons:[['Dom Cobb','A Origem','filme'],['Galen Erso','Rogue One','filme'],['Isaac Clarke','Dead Space','jogo'],['Richard Hendricks','Silicon Valley','série']]},
+      icons:[
+        ["Dom Cobb", "A Origem", "filme", "Planeja operações em camadas e antecipa como cada parte afeta as demais."],
+        ["Isaac Clarke", "Dead Space", "jogo", "Entende sistemas da nave e usa engenharia para fazê-los funcionar."],
+        ["Richard Hendricks", "Silicon Valley", "série", "Constrói o algoritmo e a plataforma por trás do produto."],
+        ["Michael Scofield", "Prison Break", "série", "Lê plantas, entende a estrutura e planeja cada etapa da fuga."]
+      ]},
     ANA:{punch:'Os números mentem pra todo mundo. Menos pra você.',
-      icons:[['Spock','Star Trek','filme'],['Peter Brand','Moneyball','filme'],['Will Hunting','Gênio Indomável','filme'],['Spencer Reid','Criminal Minds','série']]},
+      icons:[
+        ["Beth Harmon", "O Gambito da Rainha", "série", "Reconhece padrões no tabuleiro e avalia cenários antes de agir."],
+        ["Will Hunting", "Gênio Indomável", "filme", "Enxerga relações matemáticas que passam despercebidas."],
+        ["Sherlock Holmes", "Sherlock", "série", "Conecta pistas pequenas para testar uma hipótese."],
+        ["Mark Watney", "Perdido em Marte", "filme", "Mede recursos e usa evidências para resolver problemas de sobrevivência."]
+      ]},
     INV:{punch:'Se você fez a mesma coisa duas vezes na mão, já perdeu pra você mesmo.',
-      icons:[['Tony Stark','Homem de Ferro','filme'],['Doc Brown','De Volta para o Futuro','filme'],['Bruce Banner','Os Vingadores','filme'],['Rick Sanchez','Rick and Morty','série']]},
+      icons:[
+        ["Tony Stark", "Homem de Ferro", "filme", "Constrói protótipos e testa versões das próprias invenções."],
+        ["Hiro Hamada", "Operação Big Hero", "filme", "Cria robôs e adapta protótipos para resolver problemas."],
+        ["Rick Sanchez", "Rick and Morty", "série", "Improvisa dispositivos quando as ferramentas existentes não dão conta."],
+        ["Ratchet", "Ratchet & Clank: Em Uma Outra Dimensão", "jogo", "Combina ferramentas e dispositivos para superar obstáculos."]
+      ]},
     GUA:{punch:'Você encontra o bug antes mesmo de ele nascer.',
-      icons:[['Hermione Granger','Harry Potter','filme'],['Batman','O Cavaleiro das Trevas','filme'],['Phoenix Wright','Ace Attorney','jogo'],['Sherlock Holmes','Sherlock','série']]},
+      icons:[
+        ["Batman", "O Cavaleiro das Trevas", "filme", "Investiga ameaças e se prepara para cenários de risco."],
+        ["Phoenix Wright", "Phoenix Wright: Ace Attorney", "jogo", "Encontra contradições conferindo depoimentos e evidências."],
+        ["Lara Croft", "Tomb Raider", "jogo", "Observa perigos, testa caminhos e resolve armadilhas."],
+        ["Geralt de Rívia", "The Witcher 3: Wild Hunt", "jogo", "Investiga cada ameaça e se prepara antes de enfrentá-la."]
+      ]},
     EST:{punch:'Você não joga o jogo. Você decide quem joga, onde e quando.',
-      icons:[['Nick Fury','Os Vingadores','filme'],['Commander Shepard','Mass Effect','jogo'],['O Professor','La Casa de Papel','série'],['Tyrion Lannister','Game of Thrones','série']]},
+      icons:[
+        ["Commander Shepard", "Mass Effect", "jogo", "Reúne especialistas e equilibra prioridades em missões decisivas."],
+        ["Steve Rogers", "Capitão América: O Primeiro Vingador", "filme", "Coordena a equipe e toma decisões quando o plano muda."],
+        ["Assane Diop", "Lupin", "série", "Prevê reações e organiza operações em várias etapas."],
+        ["Jin Sakai", "Ghost of Tsushima", "jogo", "Mobiliza aliados e adapta a estratégia à situação."]
+      ]},
     MUN:{punch:'Os outros constroem produtos. Você constrói universos inteiros.',
-      icons:[['James Halliday','Jogador Nº 1','filme'],['Willy Wonka','A Fantástica Fábrica de Chocolate','filme'],['Steve','Minecraft','jogo'],['Mestre dos Magos','Caverna do Dragão','série']]},
+      icons:[
+        ["Wade Watts", "Jogador Nº 1", "filme", "Explora mundos virtuais e decifra desafios escondidos nas suas regras."],
+        ["Emmet", "Uma Aventura Lego", "filme", "Descobre que pode criar novas soluções com as mesmas peças."],
+        ["Mario", "Super Mario Odyssey", "jogo", "Explora reinos diferentes e aprende as mecânicas de cada um."],
+        ["Jesse", "Minecraft: Story Mode", "jogo", "Constrói e improvisa soluções num mundo feito de blocos."]
+      ]},
     SIN:{punch:'Enquanto o mundo tem medo da IA, você está ensinando ela a pensar.',
-      icons:[['Shuri','Pantera Negra','filme'],['Dr. Alfred Lanning','Eu, Robô','filme'],['Otacon','Metal Gear Solid','jogo'],['Harold Finch','Person of Interest','série']]},
+      icons:[
+        ["Shuri", "Pantera Negra: Wakanda Para Sempre", "filme", "Experimenta com tecnologia avançada para enfrentar problemas novos."],
+        ["Aloy", "Horizon Forbidden West", "jogo", "Aprende a lidar com máquinas e investiga a inteligência que as governa."],
+        ["WALL·E", "WALL·E", "filme", "Adapta o próprio comportamento ao descobrir um mundo além da tarefa original."],
+        ["David Martinez", "Cyberpunk: Edgerunners", "série", "Explora interfaces entre corpo e máquina e enfrenta suas consequências."]
+      ]},
     ORB:{punch:'Milhões de pessoas dependem do que você mantém de pé, e nem sabem o seu nome.',
-      icons:[['Michael Scofield','Prison Break','série'],['Cid','Final Fantasy','jogo'],['Scotty','Star Trek','série'],['Elliot Alderson','Mr. Robot','série']]}
+      icons:[
+        ["Elliot Alderson", "Mr. Robot", "série", "Enxerga as dependências de redes e infraestrutura que passam despercebidas."],
+        ["Sam Porter Bridges", "Death Stranding", "jogo", "Reconecta uma rede e mantém rotas de entrega operando."],
+        ["Cooper", "Interestelar", "filme", "Opera sistemas complexos onde disponibilidade e precisão são decisivas."],
+        ["Chell", "Portal 2", "jogo", "Encontra rotas viáveis enquanto as instalações ao redor falham."]
+      ]}
   };
   var MEDIA_IC={filme:'🎬',jogo:'🎮',série:'📺'};
   function careerById(id){ for(var i=0;i<CAREERS.length;i++){ if(CAREERS[i].id===id) return CAREERS[i]; } return null; }
   function initials(n){ var p=n.replace(/[^A-Za-zÀ-ÿ0-9 ]/g,'').split(' ').filter(Boolean); return (p.length>1?p[0][0]+p[p.length-1][0]:p[0].slice(0,2)).toUpperCase(); }
   /* fotos dos personagens de referência: assets/characters/<slug>.<ext> (sem foto → iniciais) */
-  var CHAR_IMG={'batman':'jpg','cid':'png','commander-shepard':'png','doc-brown':'jpg','dom-cobb':'jpg','dr-alfred-lanning':'jpg','edna-moda':'png','galen-erso':'png','hermione-granger':'jpg','isaac-clarke':'png','james-halliday':'png','max-caulfield':'png','mestre-dos-magos':'jpg','nick-fury':'jpg','o-professor':'jpg','otacon':'png','peter-brand':'jpg','phoenix-wright':'png','michael-scofield':'jpg','elliot-alderson':'jpg','remy':'jpg','richard-hendricks':'jpg','rick-sanchez':'png','scotty':'jpg','sherlock-holmes':'jpg','shuri':'jpg','spock':'jpg','steve':'png','bruce-banner':'jpg','ted-mosby':'jpg','tony-stark':'jpg','tyrion-lannister':'jpg','willy-wonka':'jpg'};
+  var CHAR_IMG={'batman':'jpg','commander-shepard':'png','dom-cobb':'jpg','isaac-clarke':'png','max-caulfield':'png',
+    'phoenix-wright':'png','michael-scofield':'jpg','elliot-alderson':'jpg','remy':'jpg','richard-hendricks':'jpg',
+    'rick-sanchez':'png','sherlock-holmes':'jpg','shuri':'jpg','tony-stark':'jpg',
+    'alegria':'webp','aloy':'webp','amelie-poulain':'webp','assane-diop':'webp','beth-harmon':'webp','chell':'webp',
+    'cooper':'webp','david-martinez':'webp','emmet':'webp','geralt-de-rivia':'webp','hiro-hamada':'webp','jesse':'webp',
+    'jin-sakai':'webp','lara-croft':'webp','mario':'webp','mark-watney':'webp','ratchet':'webp','sam-porter-bridges':'webp',
+    'steve-rogers':'webp','wade-watts':'webp','wall-e':'webp','will-hunting':'webp'};
   function charSlug(n){ return n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
   function charPhoto(n){ var s=charSlug(n), e=CHAR_IMG[s]; return e?'<img src="assets/characters/'+s+'.'+e+'" alt="" loading="lazy" onerror="this.remove()">':''; }
 
@@ -2647,8 +2357,9 @@ if(heroPlanBtn) heroPlanBtn.addEventListener('click',function(){
     var strongHtml=(t.strong||[]).map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('');
     var tipsHtml=(t.tips||[]).map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('');
     var iconsHtml=x.icons.map(function(f,i){
-      return '<div class="qr-icon" style="--d:'+(i*90)+'ms"><span class="qr-ava">'+esc(initials(f[0]))+charPhoto(f[0])+'<em>'+(MEDIA_IC[f[2]]||'✦')+'</em></span>'
-        +'<b>'+esc(f[0])+'</b><span class="qr-src">'+esc(f[1])+'</span><i>'+esc(f[2])+'</i></div>';
+      return '<div class="qr-icon" style="--d:'+(i*90)+'ms"><span class="qr-ava" aria-hidden="true">'+esc(initials(f[0]))+charPhoto(f[0])+'<em>'+(MEDIA_IC[f[2]]||'✦')+'</em></span>'
+        +'<b>'+esc(f[0])+'</b><span class="qr-src">'+esc(f[1])+'</span><i>'+esc(f[2])+'</i>'
+        +'<p class="qr-character-fit">'+esc(f[3])+'</p></div>';
     }).join('');
     var mixHtml='';
     if(mine){
@@ -2663,6 +2374,7 @@ if(heroPlanBtn) heroPlanBtn.addEventListener('click',function(){
         +'<p class="qr-eyebrow">'+(mine?'Seu resultado · tipo de builder':'Perfil de builder')+'</p>'
         +'<h3 class="quiz-result-type">'+esc(t.name)+'</h3>'
         +'<p class="qr-punch">'+esc(x.punch||'')+'</p>'
+        +'<button class="quiz-btn quiz-primary" id="quizJumpToCareers" type="button">Ver trilhas recomendadas</button>'
         +'<div class="qr-badges">'+badgesHtml+'</div>'
       +'</section>'
       +'<div class="qr-dna"'+(mixHtml?'':' style="grid-template-columns:1fr"')+'>'
@@ -2678,14 +2390,16 @@ if(heroPlanBtn) heroPlanBtn.addEventListener('click',function(){
       +treeHtml(key,mine);
   }
 
-  function wireGotoButtons(container){
-    Array.prototype.forEach.call(container.querySelectorAll('[data-goto]'),function(btn){
-      btn.addEventListener('click',function(){
-        var id=btn.getAttribute('data-goto');
-        closeQuiz();
-        setTimeout(function(){ filterTo(id); },reduce?0:360);
+  function wireResultNavigation(){
+    var careers=qBody.querySelector('#quizCareers');
+    var jump=qBody.querySelector('#quizJumpToCareers');
+    if(!careers) jump.remove();
+    if(careers){
+      jump.addEventListener('click',function(){
+        careers.focus({preventScroll:true});
+        careers.scrollIntoView({behavior:reduce?'instant':'smooth',block:'start'});
       });
-    });
+    }
   }
 
   /* ---------- compartilhamento ---------- */
@@ -2805,77 +2519,97 @@ if(heroPlanBtn) heroPlanBtn.addEventListener('click',function(){
   }
 
   function renderResult(){
+    cancelFlow();
+    revealPending=false;
     var key=pickType();
     saveResult(key);
-    say('Pronto! Esse é o seu tipo de builder — e as trilhas que mais combinam com você.');
     qBody.innerHTML='<div class="qr" style="--cc:'+CREST_META[key].c1+'">'+typeDetailHtml(key,true)
       +shareHtml(key)
       +'<div class="quiz-result-actions">'
       +'<button class="quiz-btn ghost" id="quizSeeOthers" type="button">Ver outros perfis</button>'
       +'<button class="quiz-btn ghost" id="quizRetake" type="button">Refazer teste</button>'
       +'</div></div>';
-    qBody.scrollTop=0;
-    wireGotoButtons(qBody);
+    focusScreen(true);
+    wireResultNavigation();
     Array.prototype.forEach.call(qBody.querySelectorAll('[data-share]'),function(b){
       b.addEventListener('click',function(){ doShare(b.getAttribute('data-share'),key,b); });
     });
     document.getElementById('quizSeeOthers').addEventListener('click',function(){ renderProfileList(key); });
-    document.getElementById('quizRetake').addEventListener('click',renderIntro);
+    document.getElementById('quizRetake').addEventListener('click',function(){
+      scores={}; answers=[]; questionOptions=[]; backgroundIndex=null;
+      renderIntro();
+    });
     landPuff(key);
   }
 
   /* lista com os 9 tipos de Builder, pra explorar definições e carreiras de qualquer perfil */
   function renderProfileList(mineKey){
-    say('Esses são todos os 9 tipos de builder — toca em um pra conhecer!');
+    cancelFlow();
     var itemsHtml=Object.keys(TYPES).map(function(k,i){
       var t=TYPES[k],mine=(k===mineKey);
       return '<button type="button" class="quiz-profile-item'+(mine?' is-mine':'')+'" data-key="'+k+'" style="--d:'+(i*55)+'ms">'
         +crestHtml(k)
-        +'<span class="quiz-profile-name">'+esc(t.name)+(mine?' <em>· seu perfil</em>':'')+'</span></button>';
+        +'<span class="quiz-profile-name">'+esc(t.name)+(mine?' <em>Seu perfil</em>':'')+'</span></button>';
     }).join('');
-    qBody.innerHTML='<div class="quiz-profiles"><div class="quiz-profile-list">'+itemsHtml+'</div>'
+    qBody.innerHTML='<div class="quiz-profiles"><h3 class="quiz-intro-title">Perfis de builder</h3><div class="quiz-profile-list">'+itemsHtml+'</div>'
       +'<button class="quiz-btn ghost" id="quizBackToResult" type="button">← Voltar ao meu resultado</button></div>';
     Array.prototype.forEach.call(qBody.querySelectorAll('.quiz-profile-item'),function(btn){
       btn.addEventListener('click',function(){ renderProfileDetail(btn.getAttribute('data-key'),mineKey); });
     });
     document.getElementById('quizBackToResult').addEventListener('click',renderResult);
+    focusScreen(true);
   }
 
   function renderProfileDetail(key,mineKey){
-    say('Esse é o perfil "'+TYPES[key].name+'".');
+    cancelFlow();
     qBody.innerHTML='<div class="qr" style="--cc:'+CREST_META[key].c1+'">'+typeDetailHtml(key,false)
       +'<div class="quiz-result-actions"><button class="quiz-btn ghost" id="quizBackToList" type="button">← Ver outros perfis</button></div></div>';
-    qBody.scrollTop=0;
-    wireGotoButtons(qBody);
+    focusScreen(true);
+    wireResultNavigation();
     document.getElementById('quizBackToList').addEventListener('click',function(){ renderProfileList(mineKey); });
     landPuff(key);
   }
 
-  function openQuiz(){
-    qOverlay.hidden=false; qModal.hidden=false;
-    requestAnimationFrame(function(){ qOverlay.classList.add('show'); qModal.classList.add('show'); });
-    document.body.classList.add('plan-open');
-    if(!character){
-      character=AnimatedHeroCharacter(document.getElementById('quizCharacter'),{size:160,src:'assets/hero/character-transparent.png'});
+  function syncQuizViewport(){
+    var viewport=window.visualViewport;
+    if(!viewport||!qModal.open) return;
+    if(Math.abs(viewport.scale-1)<.01){
+      qModal.style.setProperty('--quiz-viewport-height',Math.floor(viewport.height)+'px');
+      qModal.style.setProperty('--quiz-viewport-top',Math.max(0,Math.round(viewport.offsetTop))+'px');
     }else{
-      character.setPaused(false);
+      qModal.style.removeProperty('--quiz-viewport-height');
+      qModal.style.removeProperty('--quiz-viewport-top');
     }
-    renderIntro();
-    setTimeout(function(){ qClose.focus(); },60);
+  }
+
+  function openQuiz(){
+    if(qModal.open) return;
+    qModal.showModal();
+    document.body.classList.add('quiz-open');
+    syncQuizViewport();
+    if(revealPending) renderResult();
+    else if(!qBody.firstElementChild) renderIntro();
+    else if(qBody.scrollTop) qClose.focus();
+    else focusScreen(false);
   }
   function closeQuiz(){
     cancelFlow();
-    qOverlay.classList.remove('show'); qModal.classList.remove('show');
-    document.body.classList.remove('plan-open');
-    if(character) character.setPaused(true);
-    qTrigger.focus();
-    setTimeout(function(){ qOverlay.hidden=true; qModal.hidden=true; },350);
+    qModal.querySelectorAll('.qpuff').forEach(function(particle){ particle.remove(); });
+    qModal.close();
+    document.body.classList.remove('quiz-open');
+    qTrigger.focus({preventScroll:true});
   }
 
   qTrigger.addEventListener('click',openQuiz);
   qClose.addEventListener('click',closeQuiz);
-  qOverlay.addEventListener('click',closeQuiz);
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&qModal.classList.contains('show')) closeQuiz(); });
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize',syncQuizViewport);
+    window.visualViewport.addEventListener('scroll',syncQuizViewport);
+  }
+  qModal.addEventListener('cancel',function(e){
+    e.preventDefault();
+    closeQuiz();
+  });
 })();
 
 /* ---------- reveal suave ao rolar ---------- */
@@ -3075,6 +2809,7 @@ function AnimatedHeroCharacter(root,opts){
   var frameSequence=(opts.frameSequence&&opts.frameSequence.length)?opts.frameSequence:DEFAULT_FRAME_SEQUENCE;
   var frameOffsets=opts.frameOffsets||null; /* [{x,y}, ...] por índice de frame, opcional */
   var paused=!!opts.paused;
+  var spriteMotion=matchMedia('(prefers-reduced-motion:reduce)'),spriteVisible=true;
 
   root.classList.add('animated-hero-character');
   if(opts.className) opts.className.split(/\s+/).forEach(function(c){ if(c) root.classList.add(c); });
@@ -3214,7 +2949,7 @@ function AnimatedHeroCharacter(root,opts){
     raf=requestAnimationFrame(tick);
   }
 
-  function play(){ if(!raf&&!destroyed){ lastFrameTime=0; raf=requestAnimationFrame(tick); } }
+  function play(){ if(!raf&&!destroyed&&!paused&&spriteVisible&&!spriteMotion.matches&&!document.hidden){ lastFrameTime=0; raf=requestAnimationFrame(tick); } }
   function stop(){ if(raf){ cancelAnimationFrame(raf); raf=0; } }
 
   function onResize(){ clearTimeout(resizeTimer); resizeTimer=setTimeout(function(){ sizeCanvas(); drawFrame(); },150); }
@@ -3249,6 +2984,13 @@ function AnimatedHeroCharacter(root,opts){
 
   window.addEventListener('resize',onResize);
   document.addEventListener('visibilitychange',onVisibility);
+  var spriteObserver=new IntersectionObserver(function(entries){
+    spriteVisible=entries[0].isIntersecting;
+    if(spriteVisible)play();else stop();
+  });
+  spriteObserver.observe(root);
+  function syncSpriteMotion(){if(spriteMotion.matches)stop();else play();}
+  spriteMotion.addEventListener('change',syncSpriteMotion);
 
   return {
     destroy:function(){
@@ -3257,6 +2999,8 @@ function AnimatedHeroCharacter(root,opts){
       clearTimeout(resizeTimer);
       window.removeEventListener('resize',onResize);
       document.removeEventListener('visibilitychange',onVisibility);
+      spriteObserver.disconnect();
+      spriteMotion.removeEventListener('change',syncSpriteMotion);
     },
     setPaused:function(v){
       paused=!!v;
@@ -3309,7 +3053,8 @@ function AnimatedHeroCharacter(root,opts){
   if(!canvas||!hero) return;
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   var ctx=canvas.getContext('2d');
-  var W=0,H=0,stars=[],raf=0,last=0,resizeT=0;
+  var W=0,H=0,stars=[],raf=0,last=0,resizeT=0,starsVisible=true;
+  var starsMotion=matchMedia('(prefers-reduced-motion:reduce)');
   function rand(a,b){ return a+Math.random()*(b-a); }
   function starColor(){
     var r=Math.random();
@@ -3356,10 +3101,15 @@ function AnimatedHeroCharacter(root,opts){
     }
     raf=requestAnimationFrame(frame);
   }
-  function play(){ if(!raf){ last=performance.now(); raf=requestAnimationFrame(frame); } }
+  function play(){ if(!raf&&starsVisible&&!starsMotion.matches&&!document.hidden){ last=performance.now(); raf=requestAnimationFrame(frame); } }
   function stop(){ if(raf){ cancelAnimationFrame(raf); raf=0; } }
   window.addEventListener('resize',function(){ clearTimeout(resizeT); resizeT=setTimeout(size,150); });
   document.addEventListener('visibilitychange',function(){ document.hidden?stop():play(); });
+  new IntersectionObserver(function(entries){
+    starsVisible=entries[0].isIntersecting;
+    if(starsVisible)play();else stop();
+  }).observe(hero);
+  starsMotion.addEventListener('change',function(){if(starsMotion.matches)stop();else play();});
   size(); play();
 })();
 
@@ -3400,7 +3150,8 @@ async function loadModel(){
 async function init(){
   if(!target||window.__heroSpriteStarted) return;
   window.__hero3d='loading';
-  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const robotMotion=matchMedia('(prefers-reduced-motion:reduce)');
+  let reduce=robotMotion.matches;
 
   /* mesmo "palco" do sprite: brilho neon atrás, sombra embaixo e a flutuação suave (CSS) */
   target.replaceChildren();
@@ -3488,6 +3239,10 @@ async function init(){
   /* só anima enquanto o hero está na tela e a aba está visível */
   new IntersectionObserver(([e])=>{ onScreen=e.isIntersecting; (onScreen&&!document.hidden)?start():stop(); }).observe(target);
   document.addEventListener('visibilitychange',()=>{ document.hidden?stop():(onScreen&&start()); });
+  robotMotion.addEventListener('change',()=>{
+    reduce=robotMotion.matches;
+    if(reduce)stop();else if(onScreen&&!document.hidden)start();
+  });
 
   if(reduce) mixer.update(1.5); /* movimento reduzido: um quadro parado, já no meio da brincadeira */
   resize();

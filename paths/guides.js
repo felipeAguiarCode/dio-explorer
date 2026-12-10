@@ -7,6 +7,7 @@
             {r:id, s:'opt'}      opcional
             {r:id, s:'proj'}     projeto     |  {r:id, s:'ment'}  mentoria
             {fork:"rótulo", opts:[{l:"Python", n:[18,17]}, ...]}  escolha 1 entre rotas
+                                 opt:[id] adiciona extensões opcionais ao roadmap da rota
                                  (cada rota vira um roadmap skill-based em paths/roadmaps-skill.js)
             {d:"Projetos"}       divisória com título
    ===================================================================== */
@@ -32,17 +33,17 @@ var IC={
 var CAREERS=[
   {id:"frontend",name:"Frontend",hue:"#1E5FC0",icon:IC.frontend,
    tag:"Eu quero criar as telas e a parte visual dos sites e aplicativos que as pessoas usam.",
-   steps:[{r:28,s:'base'},{r:47},{r:48},{r:64},{r:21},
+   steps:[{r:28,s:'base'},{r:21},{r:47},{r:48},{r:64},
      {fork:"Escolha um framework",opts:[{l:"React",n:[62]},{l:"Angular",n:[46]}]},
-     {r:44},{r:9,s:'opt'},
-     {d:"Projetos"},{r:82,s:'proj'},{r:85,s:'proj'}]},
+     {r:44,s:'opt'},{r:9,s:'opt'},
+     {d:"Projetos"},{r:82,s:'proj'}]},
 
   {id:"backend",name:"Backend",hue:"#0F766E",icon:IC.backend,
    tag:"Quero trabalhar fazendo o que funciona por trás do sistema: banco de dados, regras e servidores.",
    steps:[{r:28,s:'base'},{r:21},
      {fork:"Escolha uma linguagem",opts:[
        {l:"Python",n:[18,17]},
-       {l:"Java",n:[14,67,45]},
+       {l:"Java",n:[14,67],opt:[45]},
        {l:"JavaScript / Node",n:[64,20]},
        {l:"C# / .NET",n:[66]},
        {l:"Go",n:[42]},
@@ -56,16 +57,17 @@ var CAREERS=[
 
   {id:"fullstack",name:"Full Stack",hue:"#8B2FC9",icon:IC.fullstack,
    tag:"Eu quero aprender a criar um sistema completo, da tela até o banco de dados.",
-   steps:[{r:28,s:'base'},{r:47},{r:48},{r:64},{r:21},{r:20},{r:44},{r:62},{r:58},{r:49},{r:95,s:'opt'}]},
+   steps:[{r:28,s:'base'},{r:21},{r:47},{r:48},{r:64},{r:20},{r:62},{r:58},{r:44},{r:49},{r:95,s:'opt'},
+     {d:"Projetos"},{r:85,s:'proj'}]},
 
   {id:"mobile",name:"Mobile",hue:"#D60A52",icon:IC.mobile,
    tag:"Quero criar aplicativos de celular para Android, iPhone ou os dois.",
    steps:[{r:28,s:'base'},{r:21},
      {fork:"Escolha a plataforma",opts:[
-       {l:"Android (Kotlin)",n:[25,41]},
+       {l:"Android (Kotlin)",n:[41]},
        {l:"iOS (Swift)",n:[57,60]},
        {l:"Flutter",n:[56]},
-       {l:"React Native",n:[39]}
+       {l:"React Native",n:[64,62,39]}
      ]}]},
 
   {id:"dados-ia",name:"Dados & IA",hue:"#C2410C",icon:IC.data,
@@ -77,7 +79,8 @@ var CAREERS=[
 
   {id:"ai-builder",name:"AI Builder / GenAI",hue:"#B800E7",icon:IC.ai,
    tag:"Quero criar produtos e automações com inteligência artificial, mesmo sem saber programar.",
-   steps:[{r:26,s:'base'},{r:93},{r:29},{r:5},{r:1},{r:4},{r:2},{r:94},{r:96,s:'opt'},{r:8,s:'opt'},
+   steps:[{r:26,s:'base'},{r:93},{r:1},{r:4},{r:94},
+     {d:"Amplie com código (opcional)"},{r:18,s:'opt'},{r:29,s:'opt'},{r:5,s:'opt'},{r:2,s:'opt'},{r:96,s:'opt'},{r:8,s:'opt'},
      {d:"Projetos"},{r:74,s:'proj'},{r:81,s:'proj'},{r:83,s:'proj'},{r:92,s:'proj'}]},
 
   {id:"ia-non-devs",name:"AI & Low Code",hue:"#15803D",icon:IC.wand,
@@ -87,7 +90,7 @@ var CAREERS=[
 
   {id:"ia-developer",name:"IA Developer",hue:"#0891B2",icon:IC.iadev,
    tag:"Quero programar usando inteligência artificial como parceira, do básico ao código assistido por IA.",
-   steps:[{r:26,s:'base'},{r:29},{r:5},{r:95},
+   steps:[{r:28,s:'base'},{r:21},{r:26},{r:29},{r:5},{r:95},
      {d:"Mentorias · Claude Code"},
      {r:68,s:'ment'},{r:69,s:'ment'},{r:70,s:'ment'},{r:71,s:'ment'},{r:72,s:'ment'},
      {d:"Nível avançado"},{r:96},
@@ -95,7 +98,7 @@ var CAREERS=[
 
   {id:"devops-cloud",name:"DevOps & Cloud",hue:"#3949AB",icon:IC.devops,
    tag:"Eu quero trabalhar automatizando a entrega de sistemas e cuidando da infraestrutura na nuvem.",
-   steps:[{r:54,s:'base'},{r:21},{r:49},{r:43},{r:40},{r:27},
+   steps:[{r:54,s:'base'},{r:21},{r:27},{r:49},{r:40},{r:43},
      {fork:"Escolha uma nuvem",opts:[
        {l:"AWS",n:[3,15,32]},
        {l:"Azure",n:[22,10]},
@@ -105,9 +108,9 @@ var CAREERS=[
 
   {id:"aws",name:"AWS Cloud",hue:"#D97706",icon:IC.aws,
    tag:"Quero me especializar na nuvem da Amazon, do zero até a certificação de fundamentos.",
-   steps:[{r:3,s:'base'},{r:32},{r:15},
+   steps:[{r:3,s:'base'},{r:15},
      {d:"Bases que reforçam seus estudos (opcional)"},
-     {r:54,s:'opt'},{r:49,s:'opt'},{r:43,s:'opt'},{r:27,s:'opt'}]},
+     {r:32,s:'opt'},{r:54,s:'opt'},{r:49,s:'opt'},{r:43,s:'opt'},{r:27,s:'opt'}]},
 
   {id:"azure",name:"Microsoft Azure",hue:"#0078D4",icon:IC.azure,
    tag:"Eu quero me especializar na nuvem da Microsoft, do zero até certificações em inteligência artificial e dados.",
@@ -122,12 +125,13 @@ var CAREERS=[
 
   {id:"qa",name:"QA & Testes",hue:"#4D7C0F",icon:IC.qa,
    tag:"Quero garantir que tudo funcione bem, testando os sistemas antes de chegarem ao usuário.",
-   steps:[{r:28,s:'base'},{r:21},{r:65},{r:24},
+   steps:[{r:28,s:'base'},{r:21},{r:65},{r:64},{r:24},
      {d:"Projetos"},{r:78,s:'proj'},{r:89,s:'proj'}]},
 
   {id:"game",name:"Game Dev",hue:"#CC0000",icon:IC.game,
    tag:"Eu quero criar jogos e experiências interativas em 2D, 3D ou no metaverso.",
-   steps:[{r:28,s:'base'},{r:21},{r:35},{r:59},{r:31,s:'opt'}]},
+   steps:[{r:28,s:'base'},{r:21},
+     {fork:"Escolha uma plataforma de jogos",opts:[{l:"Unity (C#)",n:[35]},{l:"Roblox (Luau)",n:[59],opt:[31]}]}]},
 
   {id:"uiux",name:"UI/UX Design",hue:"#A21CAF",icon:IC.uiux,
    tag:"Quero projetar telas e experiências pensando em como as pessoas vão usar o produto.",

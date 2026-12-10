@@ -1,0 +1,124 @@
+/* Acabamento compartilhado entre Guias, Blog, Mentorias e Planos. */
+:root{
+  scrollbar-gutter:stable;
+  --ui-fast:150ms;
+  --ui-medium:240ms;
+  --ui-slow:420ms;
+  --ui-ease:cubic-bezier(.22,1,.36,1);
+  --ui-settle:cubic-bezier(.2,.75,.25,1);
+}
+@view-transition{navigation:auto}
+::view-transition{pointer-events:none}
+::view-transition-old(root){animation:ui-page-out 130ms ease-out both}
+::view-transition-new(root){animation:ui-page-in 240ms var(--ui-ease) both}
+@keyframes ui-page-out{to{opacity:0}}
+@keyframes ui-page-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+.topbar{transition:box-shadow var(--ui-medium) ease,border-color var(--ui-medium) ease}
+.topbar[data-scrolled]{box-shadow:0 8px 26px -18px #0009}
+.topbar .tab::before{content:"";position:absolute;left:12px;right:12px;bottom:-2px;height:2px;
+  border-radius:2px;background:currentColor;opacity:.35;transform:scaleX(0);transform-origin:left;
+  transition:transform var(--ui-medium) var(--ui-ease)}
+.topbar .tab[aria-current]::before{display:none}
+.content-search-trigger{transition:border-color var(--ui-medium),background-color var(--ui-medium),box-shadow var(--ui-medium)}
+.content-search-trigger:is(:hover,:focus-visible){border-color:#ffffff50;box-shadow:inset 0 1px 0 #ffffff0a}
+
+:is(.tbtn,.hero-btn,.quiz-btn,.sd-btn,.sd-pick,.sim-btn,.copy,.dp-btn,.dp-x,.tl-add,.mode,.carousel-controls button,.pagination button,.concept-story button){
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  transition:scale var(--ui-fast) var(--ui-settle),background-color var(--ui-medium),border-color var(--ui-medium),
+    color var(--ui-medium),box-shadow var(--ui-medium),transform var(--ui-medium) var(--ui-ease);
+}
+:is(.tbtn,.hero-btn,.quiz-btn,.sd-btn,.sd-pick,.sim-btn,.copy,.dp-btn,.dp-x,.tl-add,.mode,.carousel-controls button,.pagination button,.concept-story button):active:not(:disabled){scale:.975}
+:is(.tbtn,.hero-btn,.quiz-btn,.sd-btn,.sd-pick,.sim-btn,.copy,.carousel-controls button,.pagination button):disabled{cursor:default}
+:is(input:not([type=checkbox],[type=radio]),textarea,select){transition:border-color var(--ui-fast),box-shadow var(--ui-fast),background-color var(--ui-medium)}
+:is(input:not([type=checkbox],[type=radio]),textarea,select):focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#BF5AF2) 14%,transparent)}
+input:is([type=checkbox],[type=radio]){accent-color:var(--accent,#BF5AF2)}
+
+/* Entradas curtas e conteúdo visível ao terminar cada movimento. */
+.card{transition:transform 360ms var(--ui-ease),box-shadow 360ms var(--ui-ease),border-color var(--ui-medium),background-color var(--ui-medium)}
+.card .ic{transition:transform 400ms var(--ui-ease),box-shadow var(--ui-medium)}
+.card .go svg,.hero-btn .hb-arrow{transition:transform 300ms var(--ui-ease),opacity var(--ui-medium)}
+.card::after{opacity:0}
+.quiz-option-card{animation:none;transition:transform var(--ui-medium) var(--ui-ease),border-color var(--ui-medium),background-color var(--ui-medium),box-shadow var(--ui-medium)}
+.quiz-option input:checked+.quiz-option-card{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--step-accent,var(--accent)) 32%,transparent),0 6px 22px -17px #0009}
+.quiz-progress progress{transition:filter var(--ui-medium)}
+.quiz-actions{box-shadow:0 -10px 24px -22px #000b}
+.quiz-body{scrollbar-gutter:stable;scroll-padding-block:20px}
+.quiz-modal .qr-badge::after{animation-duration:6s}
+
+.blog-shell{transition:grid-template-columns var(--ui-slow) var(--ui-ease)}
+.blog-side{scrollbar-gutter:stable;overscroll-behavior:contain}
+:root[data-blog-sidebar=compact] .blog-side{scrollbar-gutter:auto}
+.blog-nav-group a{transition:background-color var(--ui-medium),color var(--ui-medium),gap var(--ui-slow) var(--ui-ease),padding var(--ui-slow) var(--ui-ease)}
+.blog-nav-group a svg{transition:color var(--ui-medium),transform var(--ui-medium) var(--ui-ease)}
+.blog-nav-group a::before{transition:opacity var(--ui-medium),transform 320ms var(--ui-ease)}
+.blog-side-toggle-label,.blog-nav-label{transition:max-inline-size var(--ui-slow) var(--ui-ease),opacity 180ms ease}
+#blogSidebarToggle svg{transition:transform var(--ui-slow) var(--ui-ease)}
+.b-thumb :is(img,svg),.feature-art :is(img,svg){transition:transform 650ms var(--ui-ease)}
+.b-item,.playlist-card,.sd-tool-card{transition:translate var(--ui-medium) var(--ui-ease),border-color var(--ui-medium),box-shadow 360ms var(--ui-ease)}
+.article-carousel{overscroll-behavior-inline:contain;scroll-behavior:smooth;scroll-snap-type:x proximity}
+.side-list button{position:relative;transition:color var(--ui-medium),translate var(--ui-medium)}
+.side-list button[aria-current=location]{color:var(--accent-text);translate:3px 0;font-weight:750}
+.sd-toc a{transition:background-color var(--ui-medium),color var(--ui-medium)}
+.concept-steps button[aria-pressed=true],.sd-pick[aria-pressed=true]{box-shadow:0 2px 6px -4px currentColor}
+
+.tl-item.in .tl-card{transition-timing-function:var(--ui-ease)}
+.tl-cover img{transition:transform 650ms var(--ui-ease)}
+.topics{scrollbar-gutter:stable}
+.planet{transition:box-shadow 360ms var(--ui-ease),scale 360ms var(--ui-ease)}
+.space:has(.planet:focus-visible) :is(.orbit,.planet){animation-play-state:paused}
+
+/* A abertura e o fechamento acompanham o estado nativo dos overlays. */
+dialog.content-search{opacity:0;translate:0 10px;
+  transition:opacity 180ms ease,translate 240ms var(--ui-ease),display 240ms allow-discrete,overlay 240ms allow-discrete}
+dialog.content-search[open]{opacity:1;translate:0 0}
+dialog.content-search::backdrop{opacity:0;transition:opacity 200ms ease,display 240ms allow-discrete,overlay 240ms allow-discrete}
+dialog.content-search[open]::backdrop{opacity:1}
+nav.mm-panel{max-height:calc(100dvh - 54px);overflow:auto;overscroll-behavior:contain;animation:none;opacity:1;translate:0 0;
+  transition:opacity 180ms ease,translate 240ms var(--ui-ease),display 240ms allow-discrete}
+nav.mm-panel[hidden]{opacity:0;translate:0 -8px}
+body .dp-panel{transition:transform 280ms var(--ui-ease),visibility 0s linear 280ms}
+body .dp-panel.show{transition-delay:0s}
+body .dp-ov{transition:opacity 280ms ease}
+@starting-style{
+  dialog.content-search[open]{opacity:0;translate:0 10px}
+  dialog.content-search[open]::backdrop{opacity:0}
+  nav.mm-panel:not([hidden]){opacity:0;translate:0 -8px}
+}
+
+/* Cenas decorativas pausam fora da tela e em abas ocultas. */
+.ui-ambient-paused,.ui-ambient-paused::before,.ui-ambient-paused::after,
+.ui-ambient-paused *,.ui-ambient-paused *::before,.ui-ambient-paused *::after,
+html[data-ui-hidden] body *,html[data-ui-hidden] body *::before,html[data-ui-hidden] body *::after{animation-play-state:paused!important}
+
+@media(hover:hover) and (pointer:fine){
+  .topbar .tab:hover::before{transform:scaleX(1)}
+  .card:is(:hover,:focus-visible){transform:translateY(-5px) scale(1.008)}
+  .card:is(:hover,:focus-visible) .ic{transform:translateY(-2px) rotate(-4deg) scale(1.07)}
+  .card:hover::after{animation:cardSheen 1100ms var(--ui-ease) both;opacity:.65}
+  .card:hover .go svg{transform:translateX(4px)}
+  .b-item:hover .b-thumb :is(img,svg),.feature-story:hover .feature-art :is(img,svg){transform:scale(1.035)}
+  .b-item:hover{border-color:var(--line-strong)}
+  .playlist-card:hover,.sd-tool-card:hover{translate:0 -3px;border-color:var(--line-strong);box-shadow:0 10px 28px -20px #0005}
+  .blog-nav-group a:hover svg{transform:translateX(1px)}
+  .tl-item.in .tl-card:hover{transform:translateY(-3px)}
+  .space:has(.planet:hover) :is(.orbit,.planet){animation-play-state:paused}
+}
+@media(hover:none){
+  .card:hover{transform:none}
+  .card:hover .ic{transform:none}
+  .card:hover::after{animation:none;opacity:0}
+}
+@media(pointer:coarse){
+  :is(.carousel-controls button,.pagination button,.blog-sidebar-actions button,.sim-btn,.sd-btn,.sd-pick){min-height:44px;min-width:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  :root{--ui-fast:0ms;--ui-medium:0ms;--ui-slow:0ms}
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important}
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+  .card:is(:hover,:focus-visible),.card:is(:hover,:focus-visible) .ic{transform:none}
+  .playlist-card:hover,.sd-tool-card:hover{translate:none}
+  .article-carousel{scroll-behavior:auto}
+}

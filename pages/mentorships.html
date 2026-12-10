@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="../assets/scrollbars.css">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-dio-32.png">
 <title>DIO | Mapa do AI Builder</title>
 <!-- menu hambúrguer do celular (no head para não piscar as abas) -->
@@ -36,9 +37,6 @@
   .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
 
   /* ---------- top bar (igual ao index) ---------- */
-  .topbar{position:sticky;top:0;z-index:30;width:100%;
-    background:rgba(22,22,23,.72);border-bottom:1px solid var(--line);
-    backdrop-filter:var(--material-blur);-webkit-backdrop-filter:var(--material-blur)}
   .topbar-in{max-width:1080px;margin:0 auto;min-height:52px;padding:8px 22px;display:flex;align-items:center;gap:14px}
   .brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none}
   .brand .pin{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:8px;background:var(--brand);color:#fff}
@@ -83,10 +81,9 @@
   .t-search input{all:unset;flex:1;min-width:0;font-size:.85rem;color:var(--ink)}
   .t-search input::placeholder{color:var(--ink-faint)}
   .t-strip{position:relative;flex:1;min-width:0}
-  .t-scroll{display:flex;gap:6px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding:2px;
+  .t-scroll{display:flex;gap:6px;overflow-x:auto;scroll-behavior:smooth;padding:2px;
     -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 28px),transparent);
             mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 28px),transparent)}
-  .t-scroll::-webkit-scrollbar{display:none}
   .pill{flex:none;font:inherit;font-size:.82rem;font-weight:500;letter-spacing:-.01em;cursor:pointer;
     display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:var(--radius-pill);
     color:var(--ink);background:var(--surface);border:1px solid var(--line);
@@ -231,6 +228,8 @@
     .t-scroll{scroll-behavior:auto}
   }
 </style>
+<link rel="stylesheet" href="../assets/interface-polish.css">
+<script defer src="../js/interface-polish.js"></script>
 </head>
 <body>
 
@@ -300,6 +299,7 @@
 <script src="../data/mentorships.js"></script>
 <!-- "Meu plano": componente que abre em qualquer página (cria o botão no topo) -->
 <script src="../js/plan.js"></script>
+<script defer src="../js/content-search.js"></script>
 <script>
 (function(){
   /* sem d = data a confirmar (date null); sem i = sem capa (fica o ícone de microfone) */
