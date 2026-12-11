@@ -3,7 +3,7 @@
   'use strict';
   const scope=document.querySelector('.blog-stage');
   if(!scope)return;
-  const selector='h1,h2,.b-txt h3,.playlist-card h3,.reference-item h3,.prompt-topic h3,.cyber-chapter h3';
+  const selector='h1,h2,.b-txt h3,.playlist-card h3,.reference-item h3,.p-body h3,.sd-read h3';
   const pending=new Set();let frame=0;
   function paint(){
     frame=0;

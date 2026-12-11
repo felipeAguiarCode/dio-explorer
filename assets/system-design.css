@@ -37,8 +37,7 @@
 .sd-read li{margin:4px 0}
 .sd-figure{margin:14px 0 22px}
 .sd-figure figcaption{color:var(--ink-soft);font-size:.88rem}
-.sd-section-title{padding:14px 16px;margin:0 0 16px;border-radius:8px;border-left:4px solid var(--accent);
-  background:linear-gradient(105deg,color-mix(in srgb,var(--accent) 15%,var(--card)),var(--soft));}
+.sd-section-title{margin:0 0 16px}
 .sd-toc{position:sticky;top:calc(var(--head-h) + 20px);max-height:calc(100dvh - var(--head-h) - 34px);overflow:auto;
   padding:8px;border-left:1px solid var(--line);font-size:.85rem}
 .sd-toc summary{font-weight:750;cursor:pointer;padding:5px}

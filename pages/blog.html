@@ -384,12 +384,7 @@
   .prompt-reference-list small{margin-left:8px;color:var(--code-dim)}
   .prompt-reference-list p{margin-top:3px;font-size:.9rem}
   .p-body :is(h2,h3){font-family:var(--sans);scroll-margin-top:calc(var(--head-h) + 22px)}
-  .p-body h2.install-stage{position:relative;isolation:isolate;overflow:hidden;padding:13px 16px;margin-top:38px;
-    border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;background:var(--soft)}
-  .install-stage::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;
-    background:linear-gradient(105deg,transparent 32%,color-mix(in srgb,var(--accent) 14%,transparent) 49%,transparent 66%)}
-  .install-stage.is-visible::after{animation:install-sweep .65s ease-out both}
-  @keyframes install-sweep{from{transform:translateX(-65%);opacity:.9}to{transform:translateX(65%);opacity:0}}
+  .p-body h2.install-stage{margin-top:38px}
   .install-contents{display:none;padding:12px 14px;margin:0 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--soft);font-family:var(--sans)}
   .install-contents summary{font-size:.9rem;font-weight:750;cursor:pointer}
   .install-contents ol{margin:6px 0 0;font-size:.86rem}

@@ -39,6 +39,7 @@
 .cyber-labs{padding-block:20px;margin:32px 0;border-top:1px solid var(--line)}
 .cyber-labs>h2{font:750 1.5rem/1.35 var(--sans)}
 :root{--title-marker:#ffe399;--title-marker-ink:#292416}
+.blog-stage :is(.p-body,.sd-read) :is(h1,h2,h3) code{background:none;border:0;border-radius:0;padding:0}
 .title-highlight{color:var(--title-marker-ink)!important;background:linear-gradient(178deg,transparent 3%,var(--title-marker) 5%,var(--title-marker) 94%,transparent 97%);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.01em .1em .04em;border-radius:2px;text-shadow:none;-webkit-text-fill-color:var(--title-marker-ink)}
 .sd-hero h1:has(.title-highlight){line-height:1.24}
 .p-head h1:has(.title-highlight),.feature-copy h2:has(.title-highlight){line-height:1.24}
