@@ -935,8 +935,8 @@
   @media (prefers-reduced-motion:reduce){.qr-aff{animation:none !important}}
 
   /* ============ botões do hero: pílula em degradê (igual ao título) + pílula de vidro ============ */
-  .hero-cta-row{gap:12px;margin-top:6px}
-  .hero-cta-row .hero-btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 22px 0 20px;
+  .hero-cta-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:600px;align-items:stretch;gap:12px;margin-top:6px}
+  .hero-cta-row .hero-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:0 22px;
     font-size:1.02rem;font-weight:600;letter-spacing:-.015em;border-radius:var(--radius-pill);
     transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s var(--ease),border-color .25s var(--ease)}
   .hero-btn .hb-ic{width:19px;height:19px;flex:none}
@@ -953,7 +953,10 @@
     backdrop-filter:var(--material-blur);-webkit-backdrop-filter:var(--material-blur)}
   .hero-cta-row .hero-btn--alt .hb-ic{color:var(--ment)}
   .hero-cta-row .hero-btn--alt:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.4)}
-  @media (max-width:560px){.hero-cta-row .hero-btn{width:100%;justify-content:center;font-size:.95rem;padding:0 16px}}
+  @media (max-width:640px){
+    .hero-cta-row{grid-template-columns:minmax(0,1fr);max-width:380px}
+    .hero-cta-row .hero-btn{font-size:.95rem;padding:0 16px}
+  }
 
   /* Resultado: tipografia e superfícies da home com acentos do perfil. */
   .hero-cta-row .quiz-btn.hero-btn--main{color:#1d1d1f;font-weight:700;
@@ -1237,12 +1240,12 @@
     <div class="hero-cta-row">
       <button class="quiz-btn quiz-btn--gold hero-btn hero-btn--main" id="quizTrigger" type="button">
         <svg class="hb-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l1.9 5.6a3 3 0 0 0 1.9 1.9l5.7 2-5.7 1.9a3 3 0 0 0-1.9 1.9L12 21.5l-1.9-5.7a3 3 0 0 0-1.9-1.9L2.5 12l5.7-2a3 3 0 0 0 1.9-1.9L12 2.5Z"/></svg>
-        <span>Não sei por onde começar</span>
+        <span>Descobrir meu perfil</span>
         <svg class="hb-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
       <button class="quiz-btn ghost hero-btn hero-btn--alt" id="heroPlanBtn" type="button">
         <svg class="hb-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3.5 6.5v13L9 17l6 2.5 5.500-2.5v-13L15 6.500 9 4ZM9 4v13M15 6.500v13"/></svg>
-        <span>Sei por onde começar, montar meu plano</span>
+        <span>Escolher minha trilha</span>
         <svg class="hb-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
     </div>
