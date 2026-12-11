@@ -23,28 +23,7 @@ var ROADMAPS_ROLE=[
    ori:["Canguru","d 9,17 1,21.5 3,22 10.6,19.2|b 9,8.5 13,8 15.6,12 15,17.6 12.6,19.6 8.6,18.6 7.4,13|a 11,12.5 15,12.4 14.6,17 12,18.2|a 12,4.6 14.6,4 18.4,6.2 16.6,8.2 13.2,8.6|c 12.6,4.8 12.4,1 14.2,4.2|l 14.6,10.6 17,12.6|c 10,19 18,20.6 18,22 9.6,21.6|k 15,5.6 .55"]},
   {id:'devops-cloud', temas:['devops','cloud','linux'],
    ori:["Águia","a 11,10 1,4 2.4,8 .8,8.6 3.4,11 2,12 6,13|b 13,10 23,4 21.6,8 23.2,8.6 20.6,11 22,12 18,13|c 10.6,9 13.4,9 14,15 12,19 10,15|d 10.4,17 13.6,17 15,21.5 12,20.4 9,21.5|a 10.6,9.4 11.2,6.2 12.6,5.6 13.6,7 13.4,9.4|d 12.6,6.6 14.8,7.4 13.4,8.2|k 12.4,7 .45"]},
-  {id:'ciberseguranca', name:'Cibersegurança', hue:'#0E7490',
-   tag:'Quero proteger sistemas, aplicações e dados: aprender Linux e redes, analisar vulnerabilidades, controlar acessos e investigar incidentes. Depois, aprofundar em segurança de aplicações ou infraestrutura e cloud.',
-   steps:[
-     /* Base de sistemas antes das ferramentas e da análise de vulnerabilidades. */
-     {r:54,s:'base'},
-     {r:28,s:'opt'},
-     {r:302},
-     {r:310,s:'art'},
-     {r:21,s:'opt'},
-     {r:375},{r:377},{r:378},
-     {r:18},
-     {r:36},
-     /* Identidade e modelagem de ameaças precedem os projetos de especialização. */
-     {r:408},{r:409},
-     {r:362,s:'art'},
-     {fork:'Escolha seu aprofundamento',opts:[
-       {l:'Segurança de aplicações (AppSec)',n:[17,58,88]},
-       {l:'Infraestrutura e cloud',n:[3,49,412]}
-     ]},
-     /* Recuperação, telemetria e resposta completam a visão defensiva. */
-     {r:407},{r:410},{r:411}
-   ],
+  {id:'ciberseguranca',
    temas:['cibersegurança','linux'],
    ori:['Escudo sentinela','a 12,1.5 21,5 19.5,14 12,22.5 12,12|b 12,1.5 3,5 4.5,14 12,22.5 12,12|c 3,5 12,8 21,5 12,12|d 6.5,12 9.5,10 12,12 9.5,16|a 12,12 16.5,8.5 18,11 12,18 9.5,16']},
   {id:'dados-ia', temas:['dados','machine learning','power bi','excel'],

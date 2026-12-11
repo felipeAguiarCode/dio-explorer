@@ -21,6 +21,7 @@ var IC={
   iadev:'<rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9.5 3v2.5M14.5 3v2.5M9.5 18.5V21M14.5 18.5V21M3 9.5h2.5M3 14.5h2.5M18.5 9.5H21M18.5 14.5H21"/>',
   wand:'<path d="M14.4 3.4l1.15 2.85L18.4 7.4l-2.85 1.15L14.4 11.4l-1.15-2.85L10.4 7.4l2.85-1.15L14.4 3.4Z"/><path d="M12.6 9.6 4.6 17.6"/><path d="M6 5v2.4M4.8 6.2h2.4"/><path d="M18.2 14.6v2M17.2 15.6h2"/>',
   devops:'<path d="M7 18a4 4 0 0 1-.5-7.97A5 5 0 0 1 16 8.5a3.5 3.5 0 0 1 1 6.9"/><path d="M12 12v7"/><path d="M9.5 16.5 12 19l2.5-2.5"/>',
+  security:'<path d="M12 2 3 5.5v6.2c0 4.8 5.6 8.4 9 10.3 3.4-1.9 9-5.5 9-10.3V5.5Z"/><path d="m8 12 2.5 2.5L16 9"/>',
   qa:'<circle cx="12" cy="12" r="9"/><path d="M8 12.2l2.6 2.6L16 9"/>',
   game:'<rect x="2" y="7.5" width="20" height="9" rx="4.5"/><path d="M6.5 11v3M5 12.5h3"/><path d="M15.5 12h.01M18 13.5h.01"/>',
   uiux:'<path d="M4.5 19.5 8 18.5 18.5 8l-3-3L5 15.5l-.5 4Z"/><path d="M14 6.5l3 3"/>',
@@ -105,6 +106,17 @@ var CAREERS=[
        {l:"Google Cloud",n:[53]}
      ]},
      {d:"Projetos"},{r:77,s:'proj'}]},
+
+  {id:"ciberseguranca",name:"Cibersegurança",hue:"#0E7490",icon:IC.security,
+   tag:"Quero proteger sistemas, aplicações e dados: aprender Linux e redes, analisar vulnerabilidades, controlar acessos e investigar incidentes. Depois, aprofundar em segurança de aplicações ou infraestrutura e cloud.",
+   steps:[
+     {r:54,s:'base'},{r:28,s:'opt'},{r:302},{r:310,s:'art'},{r:21,s:'opt'},
+     {r:375},{r:377},{r:378},{r:18},{r:36},{r:408},{r:409},{r:362,s:'art'},
+     {fork:'Escolha seu aprofundamento',opts:[
+       {l:'Segurança de aplicações (AppSec)',n:[17,58,88]},
+       {l:'Infraestrutura e cloud',n:[3,49,412]}
+     ]},
+     {r:407},{r:410},{r:411}]},
 
   {id:"aws",name:"AWS Cloud",hue:"#D97706",icon:IC.aws,
    tag:"Quero me especializar na nuvem da Amazon, do zero até a certificação de fundamentos.",

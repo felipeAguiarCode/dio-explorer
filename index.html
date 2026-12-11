@@ -212,6 +212,12 @@
     background:linear-gradient(180deg,color-mix(in srgb,var(--hue) 82%,#fff),var(--hue));
     box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18)}
   .card .ic svg{width:22px;height:22px}
+  .card .ic.guide-ori svg{width:30px;height:30px}
+  .guide-ori{--ori-k:color-mix(in srgb,var(--hue) 60%,#10151d)}
+  .guide-ori svg{overflow:visible;filter:drop-shadow(0 1px 0 #0003)}
+  .guide-ori .ol{fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+  .guide-ori .ok{fill:var(--ori-k)}
+  .guide-ori .om{stroke:var(--ori-k)}
   .card h3{margin:0;font-size:1.2rem;font-weight:600;letter-spacing:-.022em;line-height:1.2}
   .card .cnt{font-size:.8rem;color:var(--ink-faint);font-weight:500}
   .card p{margin:0;font-size:.92rem;color:var(--ink-soft);line-height:1.42;flex:1}
@@ -999,6 +1005,8 @@
     clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,#fff,var(--cc));
     filter:drop-shadow(0 0 10px var(--cc));transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
   .qt-gem svg{width:18px;height:18px}
+  .qt-gem.guide-ori{--ori-k:color-mix(in srgb,var(--cc,#b8a3d1) 30%,#fff)}
+  .qt-gem.guide-ori svg{width:27px;height:27px}
   .qt-node:hover .qt-gem{transform:scale(1.18) rotate(8deg)}
   .qt-node b{font-size:.84rem;font-weight:700;line-height:1.15;color:#fff;text-wrap:balance}
   .qt-node i{font-style:normal;font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cc)}
@@ -1254,7 +1262,7 @@
         <span class="gdiv-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l6 6 6-6M6 13l6 6 6-6"/></svg></span>
         <span class="gdiv-label">FASE 01 <em>//</em> SELECIONE SUA CLASSE</span>
       </span>
-      <span class="gdiv-side r"><b id="gdivTrails">16</b> ROTAS <em>·</em> <b id="gdivItems">96</b> CONTEÚDOS<i></i></span>
+      <span class="gdiv-side r"><b id="gdivTrails">17</b> ROTAS <em>·</em> <b id="gdivItems">96</b> CONTEÚDOS<i></i></span>
     </div>
   </div>
 
@@ -1332,6 +1340,7 @@
 <script src="js/plan.js"></script>
 <script defer src="js/content-search.js"></script>
 <script src="paths/guides.js"></script>
+<script src="paths/guide-origamis.js"></script>
 <script>
 /* CATALOG, ORI e oriSvg vêm de js/catalog.js; IC e CAREERS de paths/guides.js */
 
@@ -1350,19 +1359,24 @@ function careerIds(c){
   return order;
 }
 function careerCounts(c){
-  var set={}, f=0, m=0, p=0;
-  c.steps.forEach(function(st){
-    if(st.r&&!set[st.r]){ set[st.r]=1; if(st.s==='ment') m++; else if(st.s==='proj') p++; else f++; }
-    if(st.fork) st.opts.forEach(function(o){o.n.forEach(function(r){ if(!set[r]){ set[r]=1; f++; } });});
+  var counts={formacao:0,certificacao:0,artigo:0,projeto:0,mentoria:0,curso:0};
+  careerIds(c).forEach(function(id){
+    var kind=CATALOG[id]&&CATALOG[id].k;
+    if(Object.prototype.hasOwnProperty.call(counts,kind))counts[kind]++;
   });
-  return {f:f,m:m,p:p};
+  return counts;
 }
 function countLabel(c){
   var cc=careerCounts(c), parts=[];
-  if(cc.f) parts.push(cc.f+(cc.f>1?' formações':' formação'));
-  if(cc.m) parts.push(cc.m+(cc.m>1?' mentorias':' mentoria'));
-  if(cc.p) parts.push(cc.p+(cc.p>1?' projetos':' projeto'));
+  [['formacao','formação','formações'],['certificacao','certificação','certificações'],['artigo','artigo','artigos'],
+    ['projeto','projeto','projetos'],['mentoria','mentoria','mentorias'],['curso','curso','cursos']].forEach(function(labels){
+    var total=cc[labels[0]];if(total)parts.push(total+' '+labels[total===1?1:2]);
+  });
   return parts.join(' · ');
+}
+function guideIcon(c){
+  var origami=GUIDE_ORIGAMIS[c.id];
+  return origami?oriRender(origami[1]):'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'+c.icon+'</svg>';
 }
 
 function studs(count){
@@ -1373,16 +1387,17 @@ function studs(count){
 
 function brick(id,variant,num,badge){
   var tk=CATALOG[id];
+  if(tk.k==='projeto'&&variant.indexOf('proj')<0)variant+=' proj';
   var cls='brick'+(variant?(' '+variant):'');
   var sc=(variant.indexOf('sub')>=0)?2:3;
   var lead;
   if(variant.indexOf('base')>=0){ lead='<span class="brick-num flag">'+FLAG+'</span>'; }
   else if(num!=null){ lead='<span class="brick-num">'+num+'</span>'; }
   else { lead=''; }
-  var tagWord=variant.indexOf('ment')>=0?'mentoria':(variant.indexOf('proj')>=0?'projeto':'trilha');
+  var tagWord=({formacao:'trilha',certificacao:'certificação',artigo:'artigo',projeto:'projeto',mentoria:'mentoria',curso:'curso'})[tk.k]||'conteúdo';
   var bh=(badge?('<span class="brick-badge">'+badge+'</span>'):'')+'<span class="brick-badge trilha">'+tagWord+'</span>';
   var add='<button class="add-brick" type="button" data-id="'+id+'" aria-label="Adicionar ao plano de estudos" title="Adicionar ao plano de estudos">'+PLUS+CHECK+'</button>';
-  /* só as formações têm origami (mentorias e projetos não) */
+  /* Conteúdos com origami registrado mantêm a ilustração nas peças. */
   var ori=ORI[id]?'<span class="brick-ori" aria-hidden="true" title="Origami: '+ORI[id][0]+'">'+oriSvg(id)+'</span>':'';
   return '<a class="'+cls+'" href="'+tk.u+'" target="_blank" rel="noopener">'
     +studs(sc)+lead+ori
@@ -1397,7 +1412,7 @@ CAREERS.forEach(function(c){
   b.className='card';b.type='button';b.setAttribute('aria-pressed','false');
   b.setAttribute('data-target',c.id);b.style.setProperty('--hue',c.hue);
   b.innerHTML=
-    '<div class="card-top"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+c.icon+'</svg></span>'
+    '<div class="card-top"><span class="ic guide-ori" aria-hidden="true">'+guideIcon(c)+'</span>'
     +'<div><h3>'+c.name+'</h3><div class="cnt">'+countLabel(c)+'</div></div></div>'
     +'<p>'+c.tag+'</p>'
     +'<div class="go">Ver trilha '+GO+'</div>';
@@ -1424,10 +1439,10 @@ CAREERS.forEach(function(c){
   sec.className='trail';sec.id='trail-'+c.id;sec.style.setProperty('--hue',c.hue);
   var forks=c.steps.filter(function(s){return s.fork;}).length;
   var pill = '<span class="pill">'+countLabel(c)+(forks?' · com ramificação':'')+'</span>';
-  var allBtn='<button class="add-all" type="button" aria-pressed="false" data-ids="'+careerIds(c).join(',')+'" data-hue="'+c.hue+'" title="Adicionar todas as formações desta trilha ao Meu plano">'
+  var allBtn='<button class="add-all" type="button" aria-pressed="false" data-ids="'+careerIds(c).join(',')+'" data-hue="'+c.hue+'" title="Adicionar todos os conteúdos desta trilha ao Meu plano">'
     +PLUS+CHECK
     +'<span class="lbl-add">Adicionar roadmap todo</span><span class="lbl-done">Roadmap no plano</span></button>';
-  var head='<div class="trail-head"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+c.icon+'</svg></span>'
+  var head='<div class="trail-head"><span class="ic guide-ori" aria-hidden="true">'+guideIcon(c)+'</span>'
     +'<div><h2>'+c.name+'</h2><p class="tag">'+c.tag+'</p><div class="trail-meta">'+pill+allBtn+mapLink(c.id)+'</div></div></div>';
 
   var n=0, rows='';
@@ -1559,7 +1574,7 @@ if(heroPlanBtn) heroPlanBtn.addEventListener('click',function(){
     }
   });
 
-  /* "adicionar conteúdo todo": adiciona todas as formações da trilha (toggle) */
+  /* "Adicionar roadmap todo" inclui todos os tipos de conteúdo da trilha. */
   function idsOf(btn){
     return (btn.getAttribute('data-ids')||'').split(',').filter(Boolean).map(function(s){return parseInt(s,10);});
   }
@@ -2243,7 +2258,7 @@ if(heroPlanBtn) heroPlanBtn.addEventListener('click',function(){
         +'<path class="qt-pulse" pathLength="100" d="'+path+'" style="--pulse-delay:'+(1200+i*240)+'ms"/>';
       nodes+='<div class="qt-node t0" style="--qt-x:'+x.toFixed(2)+'%;--d:'+(300+i*160)+'ms;--hue:'+c.hue+'">'
         +(i===0?'<span class="qt-match">Melhor match</span>':'')
-        +'<span class="qt-gem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(c.icon||'')+'</svg></span>'
+        +'<span class="qt-gem guide-ori" aria-hidden="true">'+guideIcon(c)+'</span>'
         +'<b>'+esc(c.name)+'</b><span class="qt-tag">'+esc(c.tag)+'</span>'
         +'<a class="qt-go" href="pages/roadmap.html#'+encodeURIComponent(c.id)+'" aria-label="Ver roadmap de '+esc(c.name)+'">Ver roadmap →</a></div>';
     });

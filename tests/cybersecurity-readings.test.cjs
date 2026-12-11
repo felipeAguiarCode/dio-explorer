@@ -5,8 +5,8 @@ const path=require('node:path');
 const vm=require('node:vm');
 const read=file=>fs.readFileSync(path.join(__dirname,'..',file),'utf8');
 const context=vm.createContext({window:{}});
-vm.runInContext(read('data/articles.js')+read('paths/roadmaps-role.js')+read('data/cybersecurity-readings.js'),context);
-const {catalog,role,systems}=vm.runInContext('({catalog:ARTICLES,role:ROADMAPS_ROLE.find(item=>item.id==="ciberseguranca"),systems:SYSTEM_DESIGN_ARTICLES})',context);
+vm.runInContext(read('data/articles.js')+read('paths/guides.js')+read('paths/roadmaps-role.js')+read('data/cybersecurity-readings.js'),context);
+const {catalog,role,systems}=vm.runInContext('({catalog:ARTICLES,role:CAREERS.find(item=>item.id==="ciberseguranca"),systems:SYSTEM_DESIGN_ARTICLES})',context);
 const readings=context.window.CYBER_READINGS;
 
 test('cobre todas as leituras do caminho e dos painéis de especialização',()=>{
