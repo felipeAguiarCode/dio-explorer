@@ -1,10 +1,12 @@
 import * as THREE from '../assets/vendor/three/three.module.min.js';
 import { GLTFLoader } from '../assets/vendor/three/GLTFLoader.js';
 import { RoomEnvironment } from '../assets/vendor/three/RoomEnvironment.js';
+import { createEvePerformance } from './hero-robot-performance.js';
 
 // The poster stays visible until the first successful frame, including without WebGL.
 const target = document.getElementById('heroCharacter');
 const stage = target?.querySelector('.ahc-stage');
+export let heroPerformance = null;
 
 async function init() {
   if (!stage) return;
@@ -55,17 +57,16 @@ async function init() {
   pivot.add(model);
   pivot.rotation.y = -0.2;
   scene.add(pivot);
-  const eyes = [];
-  model.traverse(node => {
-    if (node.name.startsWith('Eve_Eye_')) eyes.push({ node, scale: node.scale.y });
-  });
+  const seed = crypto.getRandomValues(new Uint32Array(1))[0];
+  heroPerformance = createEvePerformance(model, pivot, seed);
+  heroPerformance.reset();
   // The baked model is 3.6 units tall. Leave room for the floating CSS animation.
   const camera = new THREE.OrthographicCamera(-2.275, 2.275, 2.275, -2.275, 0.1, 30);
   camera.position.set(0, 0.28, 9);
   camera.lookAt(0, 0, 0);
 
   let raf = 0, visible = true, disposed = false, contextLost = false;
-  let desiredX = 0, desiredY = 0, virtualTime = 0, lastTime = 0;
+  let desiredX = 0, desiredY = 0, pointerX = 0, pointerY = 0, lastTime = 0;
   function render() { renderer.render(scene, camera); }
   function stop() { cancelAnimationFrame(raf); raf = 0; lastTime = 0; }
   function canAnimate() { return !disposed && !contextLost && visible && !document.hidden && !motion.matches; }
@@ -74,14 +75,10 @@ async function init() {
     if (!canAnimate()) return;
     const delta = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0;
     lastTime = now;
-    virtualTime += delta;
     const ease = 1 - Math.exp(-5 * delta);
-    pivot.rotation.y += (-0.2 + desiredX + Math.sin(virtualTime * 0.7) * 0.055 - pivot.rotation.y) * ease;
-    pivot.rotation.x += (desiredY - pivot.rotation.x) * ease;
-    // A short blink every 4.8 virtual seconds; the clock pauses offscreen.
-    const blinkTime = virtualTime % 4.8;
-    const blink = blinkTime > 4.55 ? Math.max(0.08, Math.abs((blinkTime - 4.675) / 0.125)) : 1;
-    for (const eye of eyes) eye.node.scale.y = eye.scale * blink;
+    pointerX += (desiredX - pointerX) * ease;
+    pointerY += (desiredY - pointerY) * ease;
+    heroPerformance.update(delta, pointerX, pointerY);
     render();
     raf = requestAnimationFrame(frame);
   }
@@ -89,8 +86,8 @@ async function init() {
     stop();
     target.classList.toggle('is-paused', !canAnimate());
     if (motion.matches) {
-      pivot.rotation.set(0, -0.2, 0);
-      for (const eye of eyes) eye.node.scale.y = eye.scale;
+      desiredX = desiredY = pointerX = pointerY = 0;
+      heroPerformance.reset();
       if (!disposed && !contextLost) render();
     }
     if (canAnimate()) raf = requestAnimationFrame(frame);
