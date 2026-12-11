@@ -71,6 +71,86 @@
       +'</ol><aside class="one"><strong>Para aplicar no seu projeto</strong><p>'+esc(workshop.takeaway)+'</p></aside></section>';
   }
 
+  function investigationFigure([slug,alt,caption]){
+    const src='../assets/blog/prompts/diagramas/'+esc(slug)+'.webp';
+    return '<figure class="prompt-plate"><img src="'+src+'"'
+      +' width="1200" height="800" loading="lazy" decoding="async" alt="'+esc(alt)+'">'
+      +'<figcaption>'+esc(caption)+' <a href="'+src+'" target="_blank" rel="noopener">Ampliar imagem</a></figcaption></figure>';
+  }
+
+  function createExperiment(slug,experiment){
+    const panel=document.createElement('section');
+    panel.className='prompt-experiment';
+    const id='prompt-'+slug+'-range';
+    panel.innerHTML='<h3>'+esc(experiment.title)+'</h3><p>'+esc(experiment.setup)+'</p>'
+      +'<label for="'+id+'">'+esc(experiment.label)+' <b aria-hidden="true"></b></label>'
+      +'<input id="'+id+'" type="range" min="'+experiment.min+'" max="'+experiment.max+'" step="'+experiment.step+'" value="'+experiment.initial+'">'
+      +'<output for="'+id+'" aria-live="polite"></output>';
+    const range=panel.querySelector('input'), value=panel.querySelector('b'), result=panel.querySelector('output');
+    function update(){
+      value.textContent=range.valueAsNumber.toLocaleString('pt-BR');
+      result.textContent=experiment.result(range.valueAsNumber);
+    }
+    range.addEventListener('input',update);
+    update();
+    return panel;
+  }
+
+  function createInvestigation(slug,study){
+    const section=document.createElement('section');
+    section.className='prompt-investigation';
+    const reading=study.paragraphs.map(function(paragraph,i){
+      return '<p>'+esc(paragraph)+'</p>'+(study.figures[i]?investigationFigure(study.figures[i]):'');
+    }).join('');
+    const choices=study.claims.map(function([claim],i){
+      const noteId='prompt-'+slug+'-evidence-'+i;
+      return '<div class="prompt-claim"><label><input type="checkbox" aria-describedby="'+noteId+'">'
+        +'<span>'+esc(claim)+'</span></label><p id="'+noteId+'" hidden></p></div>';
+    }).join('');
+    section.innerHTML='<h2>'+esc(study.title)+'</h2>'+reading
+      +'<form class="prompt-evidence"><div class="prompt-source"><h3>'+esc(study.source)+'</h3><p>'+esc(study.evidence)+'</p></div>'
+      +'<fieldset><legend>'+esc(study.question)+'</legend><p>Marque todas as afirmações sustentadas pelo caso.</p>'
+      +choices+'</fieldset><div class="prompt-evidence-actions"><button type="submit">Conferir análise</button>'
+      +'<button type="reset">Recomeçar</button></div><output aria-live="polite" aria-atomic="true"></output></form>';
+    const form=section.querySelector('form'), output=form.querySelector('output');
+    const rows=Array.from(form.querySelectorAll('.prompt-claim'));
+    function clearReview(){
+      rows.forEach(function(row){
+        delete row.dataset.match;
+        const note=row.querySelector('p');
+        note.hidden=true;
+        note.textContent='';
+      });
+      output.textContent='';
+    }
+    form.addEventListener('change',clearReview);
+    form.addEventListener('reset',function(){
+      clearReview();
+      rows[0].querySelector('input').focus();
+    });
+    form.addEventListener('submit',function(event){
+      event.preventDefault();
+      if(!form.querySelector('input:checked')){
+        output.textContent='Selecione pelo menos uma afirmação para conferir sua análise.';
+        return;
+      }
+      let matches=0;
+      rows.forEach(function(row,i){
+        const [,supported,explanation]=study.claims[i];
+        const match=row.querySelector('input').checked===supported;
+        if(match) matches++;
+        row.dataset.match=String(match);
+        const note=row.querySelector('p');
+        note.textContent=(match?'Decisão correta. ':'Reveja sua escolha. ')+explanation;
+        note.hidden=false;
+      });
+      output.textContent=matches+' de '+rows.length+' decisões corretas. '
+        +(matches===rows.length?'Sua análise corresponde às evidências.':'Confira os comentários junto de cada afirmação e tente novamente.');
+    });
+    if(study.experiment) section.append(createExperiment(slug,study.experiment));
+    return section;
+  }
+
   var statusHtml='<output class="prompt-practice-result" aria-live="polite"></output>';
 
   function composeExercise(root,exercise){
@@ -279,6 +359,7 @@
         return '<li><a href="'+esc(reference[1])+'" target="_blank" rel="noopener">'+esc(reference[0])+'</a></li>';
       }).join('')+'</ul><p class="p-next"><a href="#playlist/prompts">Ver a sequência de 20 artigos</a></p></div>';
     article.querySelector('[data-concept-story]').replaceWith(createConceptStory(PROMPT_CONCEPTS[slug]));
+    article.querySelector('.prompt-chapter').after(createInvestigation(slug,PROMPT_INVESTIGATIONS[slug]));
     setupLab(article,lesson.lab);
     exerciseRenderers[workshop.exercise.kind](article.querySelector('.prompt-practice'),workshop.exercise);
     if(slug==='funcionamento') setupBudget(article);

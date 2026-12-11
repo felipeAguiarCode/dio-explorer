@@ -20,8 +20,10 @@
       if(reference.childElementCount)retained.push(reference);
     }
     const previousStory=body.querySelector('.concept-story');
+    const investigation=body.querySelector('.prompt-investigation');
     const reading=CyberReading.create(record,{includeLead:false,includeStory:!previousStory});
     if(previousStory)reading.querySelectorAll('.cyber-chapter')[1].after(previousStory);
+    if(investigation)reading.querySelector('.cyber-check').before(investigation);
     body.replaceChildren(reading);
     if(retained.length){
       const labs=document.createElement('section');labs.className='cyber-labs';

@@ -43,10 +43,10 @@ const ARTICLES={
   /* série "Fundamentos": artigos curtos e interativos (simulador + teste rápido) */
   316:{t:"Lógica de programação: pensar em passos",u:"pages/blog.html#logica-de-programacao",tag:"Fundamentos",min:4,
      sub:"Programar é quebrar um problema em passos pequenos e sem ambiguidade. Execute um algoritmo linha a linha e veja as variáveis mudarem.",ancora:[28]},
-  317:{t:"HTML: a estrutura de toda página",u:"pages/blog.html#html",tag:"Fundamentos",min:4,
-     sub:"Tags dizem o que cada pedaço da página é. Edite um HTML de verdade e veja o resultado na hora.",ancora:[47]},
-  318:{t:"CSS: o box model na prática",u:"pages/blog.html#css",tag:"Fundamentos",min:4,
-     sub:"Todo elemento é uma caixa. Mexa em width, padding, border e margin e veja quanto espaço ela ocupa de verdade.",ancora:[48]},
+  317:{t:"HTML: a estrutura de toda página",u:"pages/blog.html#html",tag:"Fundamentos",min:10,
+     sub:"Edite uma página, siga seus elementos no DOM e inspecione os dados que um formulário de inscrição entrega.",ancora:[47]},
+  318:{t:"CSS: o box model na prática",u:"pages/blog.html#css",tag:"Fundamentos",min:12,
+     sub:"Meça cartões e margens no navegador e descubra qual declaração CSS determina a borda de um aviso.",ancora:[48]},
   319:{t:"JavaScript: map, filter e reduce sem medo",u:"pages/blog.html#javascript",tag:"Fundamentos",min:5,
      sub:"Três métodos resolvem a maior parte do trabalho com listas. Escolha a operação e veja o código e o resultado.",ancora:[64,20]},
   320:{t:"APIs e HTTP: como sistemas conversam",u:"pages/blog.html#apis-http",tag:"Fundamentos",min:16,
@@ -111,8 +111,8 @@ const ARTICLES={
      sub:"Instale o Editor pela versão do projeto, selecione os módulos e valide o modo Play.",ancora:[35]},
   350:{t:"Como instalar Roblox Studio",u:"pages/blog.html#instalar-roblox-studio",tag:"Ferramentas",min:10,
      sub:"Instale o Studio e teste uma cena com um script Luau local antes de publicar.",ancora:[59]},
-  351:{t:"Cheatsheet de HTML e CSS",u:"pages/blog.html#cheatsheet-html-css",tag:"Cheatsheet",min:8,
-     sub:"Consulte estrutura semântica, formulários, layouts responsivos, seletores e estados de interação.",ancora:[47,48,9]},
+  351:{t:"Cheatsheet de HTML e CSS",u:"pages/blog.html#cheatsheet-html-css",tag:"Cheatsheet",min:12,
+     sub:"Consulte trechos de HTML e CSS, teste seletores em um cartão e descubra quando uma grade muda de linha.",ancora:[47,48,9]},
 };
 
 /* A ordem é usada no painel dos roadmaps e na playlist da série. */
@@ -160,7 +160,7 @@ const PROMPT_ARTICLES=[
 ];
 
 PROMPT_ARTICLES.forEach(function([id,slug,t,sub,min,ori]){
-  ARTICLES[id]={t:t,u:'pages/blog.html#prompt-'+slug,tag:'Prompt',min:id===362?17:min+4,sub:sub,ori:ori};
+  ARTICLES[id]={t:t,u:'pages/blog.html#prompt-'+slug,tag:'Prompt',min:id===362?19:min+6,sub:sub,ori:ori};
 });
 
 const SYSTEM_DESIGN_MODULES=[

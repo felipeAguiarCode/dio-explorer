@@ -150,6 +150,9 @@
   .hero-3d .ahc-stage canvas{position:absolute;inset:0;opacity:0;transition:opacity .6s var(--ease)}
   .hero-3d.is-ready canvas{opacity:1}
   .hero-3d.is-ready .hero-robot-poster{opacity:0}
+  .eve-sprites{display:none;position:absolute;inset:0;background-repeat:no-repeat;background-size:800% 1200%}
+  .hero-3d.is-sprite .eve-sprites{display:block}
+  .hero-3d.is-sprite .hero-robot-poster{opacity:0}
   .hero-3d::after{bottom:2%}
   .hero-robot-interact{position:absolute;inset:0;border:0;padding:0;border-radius:50%;background:transparent;cursor:pointer;pointer-events:auto;
     appearance:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -158,6 +161,7 @@
   .hero-robot-motion:hover{background:#293851cc;border-color:#a8dfff88}
   .hero-robot-motion{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .hero-robot-motion svg{width:13px;height:13px}
+  .hero-robot-motion[hidden],.hero-robot-interact[hidden]{display:none}
   .hero-robot-motion[aria-pressed="true"] .eve-play,.hero-robot-motion[aria-pressed="false"] .eve-pause{display:none}
   .hero-3d.is-paused::before,.hero-3d.is-paused::after,.hero-3d.is-paused .ahc-stage{animation-play-state:paused}
   @media(prefers-reduced-motion:reduce){.hero-3d::before,.hero-3d::after,.hero-3d .ahc-stage{animation:none!important}.hero-3d .hero-robot-poster,.hero-3d .ahc-stage canvas{transition:none}}
@@ -3118,6 +3122,6 @@ function AnimatedHeroCharacter(root,opts){
 </script>
 
 <!-- EVA por ARNAW: modelo local, pôster transparente e animação progressiva. -->
-<script type="module" src="js/hero-robot.js?v=eve-reactive-2"></script>
+<script src="js/hero-robot-player.js?v=eve-player-3"></script>
 </body>
 </html>

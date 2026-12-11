@@ -382,6 +382,34 @@
   .prompt-reference-list a{color:var(--code-focus)}
   .prompt-reference-list small{margin-left:8px;color:var(--code-dim)}
   .prompt-reference-list p{margin-top:3px;font-size:.9rem}
+  .prompt-investigation>p{max-width:76ch}
+  :is(.prompt-plate,.web-plate){max-width:760px;margin:24px 0 28px;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:var(--card)}
+  :is(.prompt-plate,.web-plate) img{display:block;width:100%;height:auto}
+  :is(.prompt-plate,.web-plate) figcaption{padding:12px 16px;border-top:1px solid var(--line);font:500 .9rem/1.55 var(--sans);color:var(--ink-soft)}
+  :is(.prompt-plate,.web-plate) figcaption a{white-space:nowrap;color:var(--accent-text)}
+  .prompt-experiment{display:grid;gap:9px;max-width:760px;padding:clamp(14px,3vw,24px);margin:24px 0;border:1px solid var(--line);border-radius:10px;background:var(--soft);font:400 1rem/1.6 var(--sans)}
+  .p-body .prompt-experiment :is(h3,p){margin:0}
+  .prompt-experiment label{display:flex;justify-content:space-between;font-weight:650}
+  .prompt-experiment input{width:100%;min-height:28px;margin:0;accent-color:var(--accent)}
+  .prompt-experiment output{font-variant-numeric:tabular-nums}
+  .prompt-evidence{max-width:760px;margin:26px 0;padding:clamp(14px,3vw,24px);border:1px solid var(--line-strong);border-radius:10px;color:var(--ink);background:var(--card);font:400 1rem/1.6 var(--sans)}
+  .prompt-source{padding:2px 0 2px 16px;border-left:3px solid var(--accent);margin-bottom:20px}
+  .p-body .prompt-source h3{font:750 1rem/1.45 var(--sans);margin:0 0 5px}
+  .p-body .prompt-source p,.p-body .prompt-claim p{margin:0}
+  .prompt-evidence fieldset{min-width:0;margin:0;padding:0;border:0}
+  .prompt-evidence legend{padding:0;font-weight:720}
+  .p-body .prompt-evidence fieldset>p{margin:3px 0 12px;color:var(--ink-soft);font-size:.9rem}
+  .prompt-claim{border:1px solid var(--line);border-radius:6px;margin-top:7px;background:var(--soft)}
+  .prompt-claim label{display:flex;align-items:baseline;gap:10px;min-height:44px;padding:10px 12px;cursor:pointer}
+  .prompt-claim input{flex:none;accent-color:var(--accent)}
+  .prompt-claim:has(input:checked){border-color:var(--accent)}
+  .prompt-claim[data-match="false"]{border-style:dashed}
+  .prompt-claim p{border-top:1px solid var(--line);padding:9px 12px;font-size:.91rem}
+  .prompt-evidence-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .prompt-evidence button{padding:9px 14px;min-height:44px;background:var(--card);color:var(--ink);border:1px solid var(--line-strong);border-radius:6px;font:650 .9rem var(--sans);cursor:pointer}
+  .prompt-evidence button[type="submit"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+  .prompt-evidence :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .prompt-evidence output:not(:empty){display:block;margin-top:12px;font-weight:650}
   .p-body :is(h2,h3){font-family:var(--sans);scroll-margin-top:calc(var(--head-h) + 22px)}
   .p-body h2.install-stage{margin-top:38px}
   .install-contents{display:none;padding:12px 14px;margin:0 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--soft);font-family:var(--sans)}
@@ -497,6 +525,16 @@
   .sim .is-bad{color:var(--bad);font-weight:700}
   .sim .sim-out .is-ok{color:var(--code-ok)}
   .sim .sim-out .is-bad{color:var(--code-bad)}
+  .web-lab{max-width:760px}
+  .web-lab form{display:grid;gap:10px;justify-items:start}
+  .web-lab input[type=email]{min-height:40px;width:min(100%,28rem);padding:8px 10px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+  .web-lab .sim-out{display:block;color:var(--code-ink);overflow-wrap:anywhere}
+  .web-lab .sim-row label{flex-wrap:wrap;min-width:0;max-width:100%}
+  .web-notices{flex-direction:column;padding:12px;border:1px dashed var(--line-strong);border-radius:7px}
+  .web-notices>div,.web-gallery>div{padding:10px 12px;border:1px solid var(--line-strong);border-radius:5px;background:var(--card);color:var(--ink);font-weight:650}
+  .web-gallery{display:grid;max-width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--card-min)),1fr));gap:12px}
+  .web-gallery>div{min-width:0;overflow-wrap:anywhere;border-top:3px solid var(--accent)}
+  .web-lab :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .sim table{margin:0}
   .sim .tbl{margin:0}
   /* código sem ligaduras: em algumas fontes => vira ⇒ e === vira ≡, o que confunde quem está começando */
@@ -1007,9 +1045,9 @@
 <div class="post-wrap" id="postWrap" hidden>
 <main class="post-main">
 
-<article class="post" id="cheatsheet-html-css" hidden data-tag="Cheatsheet" data-min="8"
+<article class="post" id="cheatsheet-html-css" hidden data-tag="Cheatsheet" data-min="12"
   data-title="Cheatsheet de HTML e CSS"
-  data-sub="Consulte estrutura semântica, formulários, layouts responsivos, seletores e estados de interação.">
+  data-sub="Consulte trechos de HTML e CSS, teste seletores em um cartão e descubra quando uma grade muda de linha.">
   <div class="p-cover"><svg viewBox="0 0 800 360" aria-hidden="true"><rect width="800" height="360" fill="#121827"/><path d="M500 42h214v262H500zM534 91h145M534 122h107M534 153h131M534 184h86" fill="none" stroke="#cf775b" stroke-width="2" opacity=".5"/><path d="m586 220-26 22 26 22m62-44 26 22-26 22m-28-48-12 52" fill="none" stroke="#cf775b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 241H408" stroke="#cf775b" stroke-width="4"/><circle cx="408" cy="241" r="8" fill="#cf775b"/><text x="60" y="144" font-family="ui-monospace,monospace" font-size="17" fill="#cf775b">CONSULTA RÁPIDA</text><text x="60" y="210" font-family="system-ui,sans-serif" font-weight="750" font-size="42" fill="#fff">HTML e CSS</text></svg></div>
   <div class="p-body">
     <div data-command-reference>
@@ -1030,6 +1068,8 @@
 <tr><td><code>&lt;label for=&quot;email&quot;&gt;E-mail&lt;/label&gt;</code></td><td>Associa um rótulo visível ao campo de mesmo id.</td></tr>
 <tr><td><code>&lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; required&gt;</code></td><td>Coleta um e-mail com validação básica no navegador.</td></tr>
 <tr><td><code>&lt;fieldset&gt;&lt;legend&gt;Preferências&lt;/legend&gt;…&lt;/fieldset&gt;</code></td><td>Agrupa campos que compartilham uma pergunta ou contexto.</td></tr>
+<tr><td><code>autocomplete="email"</code></td><td>Identifica a finalidade do campo para o preenchimento automático. Combine com um rótulo visível e type="email".</td></tr>
+<tr><td><code>aria-describedby="ajuda"</code></td><td>Associa o campo ao texto complementar do elemento com id="ajuda", como uma orientação sobre o formato aceito.</td></tr>
 <tr><td><code>&lt;button type=&quot;submit&quot;&gt;Enviar&lt;/button&gt;</code></td><td>Envia o formulário e aciona a validação nativa.</td></tr>
 <tr><td><code>&lt;output aria-live=&quot;polite&quot;&gt;&lt;/output&gt;</code></td><td>Expõe um resultado atualizado sem deslocar o foco.</td></tr>
 </tbody></table></section>
@@ -1040,6 +1080,8 @@
 <tr><td><code>display: flex; gap: 1rem;</code></td><td>Organiza uma fila ou coluna com espaçamento.</td></tr>
 <tr><td><code>display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));</code></td><td>Cria uma grade que reduz o número de colunas quando falta espaço.</td></tr>
 <tr><td><code>max-width: 100%; height: auto;</code></td><td>Mantém imagens dentro do contêiner sem distorção.</td></tr>
+<tr><td><code>min-width: 0;</code></td><td>Permite a um item flex ou grid encolher quando seu mínimo automático é imposto pelo conteúdo. Verifique também como o texto longo pode quebrar.</td></tr>
+<tr><td><code>overflow-wrap: anywhere;</code></td><td>Permite quebrar uma palavra longa ou URL quando ela ultrapassaria a linha.</td></tr>
 <tr><td><code>padding-inline: clamp(1rem, 4vw, 3rem);</code></td><td>Faz o espaçamento variar com a viewport dentro de limites.</td></tr>
 <tr><td><code>@media (max-width: 40rem) { ... }</code></td><td>Aplica regras a telas de até 40 rem.</td></tr>
 </tbody></table></section>
@@ -1047,6 +1089,8 @@
     <h2>Seletores, estados e acessibilidade</h2>
     <table><thead><tr><th scope="col">Comando ou código</th><th scope="col">Quando usar</th></tr></thead><tbody>
 <tr><td><code>.card &gt; h2</code></td><td>Seleciona títulos diretamente dentro de .card.</td></tr>
+<tr><td><code>.card h2</code></td><td>Seleciona títulos em qualquer nível de descendência do cartão.</td></tr>
+<tr><td><code>h2 + p</code></td><td>Seleciona o parágrafo que vem imediatamente depois do título, dentro do mesmo pai.</td></tr>
 <tr><td><code>.card a:hover</code></td><td>Aplica estilo quando o ponteiro está sobre um link do card.</td></tr>
 <tr><td><code>button:focus-visible</code></td><td>Mostra um indicador de foco quando o navegador o considera necessário.</td></tr>
 <tr><td><code>input:checked + label</code></td><td>Seleciona o rótulo imediatamente após um campo marcado.</td></tr>
@@ -1054,8 +1098,23 @@
 <tr><td><code>@media (prefers-reduced-motion: reduce) { ... }</code></td><td>Adapta a interface à preferência por menos movimento.</td></tr>
 </tbody></table></section>
 </div>
-    <h2>Exemplo completo</h2>
-    <p>O exemplo monta uma grade que passa de várias colunas para uma sem depender de uma largura fixa.</p>
+    <h2>Qual parte do cartão o seletor alcança?</h2>
+    <p>Um cartão de projeto tem um título e uma seção de detalhes com seu próprio título. Quando ambos ganham o mesmo estilo por acidente, examine a relação entre os elementos. O espaço em <code>article h2</code> permite atravessar vários níveis. O sinal <code>&gt;</code> em <code>article &gt; h2</code> exige que o pai do título seja o próprio artigo. Os dois seletores têm a mesma especificidade e alcançam conjuntos diferentes.</p>
+    <figure class="web-plate"><img src="../assets/blog/html-css/referencia-seletores.webp" width="1200" height="800" loading="lazy" alt="Em duas árvores iguais, o seletor de descendentes alcança os dois títulos. O seletor de filho direto alcança só o título do artigo."><figcaption>Siga o caminho entre article e cada h2. No título interno existe uma section no meio do caminho. <a href="../assets/blog/html-css/referencia-seletores.webp" target="_blank" rel="noopener">Ampliar diagrama</a></figcaption></figure>
+    <pre><code>&lt;article class="card"&gt;
+  &lt;h2&gt;Mapa do bairro&lt;/h2&gt;
+  &lt;section&gt;&lt;h2&gt;Detalhes&lt;/h2&gt;&lt;p&gt;Três percursos a pé.&lt;/p&gt;&lt;/section&gt;
+&lt;/article&gt;</code></pre>
+    <div class="sim web-lab" data-sim="web-selectors">
+      <div class="sim-h">Teste um seletor no cartão</div>
+      <div class="sim-row"><label>Seletor CSS <input type="text" name="selector" value="article h2" spellcheck="false" autocapitalize="off"></label></div>
+      <div class="sim-row" role="group" aria-label="Exemplos de seletores"><button type="button" class="sim-btn ghost" data-selector="article h2">article h2</button><button type="button" class="sim-btn ghost" data-selector="article > h2">article &gt; h2</button><button type="button" class="sim-btn ghost" data-selector="h2 + p">h2 + p</button></div>
+      <div data-selector-preview></div><output class="sim-out" aria-live="polite"></output>
+    </div>
+    <p>Experimente <code>.card &gt; p</code>. Um seletor válido pode encontrar zero elementos. Aqui o parágrafo pertence à seção. Troque por <code>.card p</code> para alcançá-lo. A busca na tabela acima continua disponível para copiar o trecho adequado ao seu caso.</p>
+    <h2>Uma grade que responde ao espaço disponível</h2>
+    <p>O mesmo catálogo pode ocupar toda a tela ou apenas uma coluna lateral. Uma regra baseada só na largura da janela trataria os dois espaços do mesmo jeito. O Grid consegue decidir quantas colunas cabem usando a largura que o próprio catálogo recebeu. <code>auto-fit</code> ajusta a repetição das colunas e recolhe as que ficam vazias. <code>1fr</code> distribui o espaço livre entre as colunas ocupadas.</p>
+    <figure class="web-plate"><img src="../assets/blog/html-css/referencia-grade.webp" width="1200" height="800" loading="lazy" alt="Três cartões aparecem lado a lado no contêiner largo e empilhados na mesma ordem no contêiner estreito."><figcaption>A sequência do HTML continua a mesma quando os cartões passam de uma linha para três. <a href="../assets/blog/html-css/referencia-grade.webp" target="_blank" rel="noopener">Ampliar diagrama</a></figcaption></figure>
     <pre><code>&lt;main class=&quot;projetos&quot;&gt;
   &lt;article&gt;&lt;h2&gt;Projeto A&lt;/h2&gt;&lt;a href=&quot;a.html&quot;&gt;Abrir projeto A&lt;/a&gt;&lt;/article&gt;
   &lt;article&gt;&lt;h2&gt;Projeto B&lt;/h2&gt;&lt;a href=&quot;b.html&quot;&gt;Abrir projeto B&lt;/a&gt;&lt;/article&gt;
@@ -1069,6 +1128,14 @@
   }
   a:focus-visible { outline: 2px solid currentColor; }
 &lt;/style&gt;</code></pre>
+    <p>Na receita, <code>min(100%, 16rem)</code> deixa o mínimo acompanhar um contêiner mais estreito que 16 rem. Sem esse limite, até uma única coluna poderia transbordar. Para prever a primeira quebra, some os mínimos de duas colunas e um intervalo. Com mínimo de 140 px e intervalo de 12 px, duas colunas precisam de 292 px. Em 291 px, a segunda desce de linha.</p>
+    <div class="sim web-lab" data-sim="web-grid">
+      <div class="sim-h">Encontre a largura da quebra</div>
+      <div class="sim-row"><label>Largura desejada (px) <input type="range" name="width" min="180" max="700" step="1" value="340"></label><label>Mínimo por cartão (px) <input type="range" name="minimum" min="80" max="220" step="1" value="140"></label></div>
+      <div class="web-gallery"><div>Mapa</div><div>Agenda</div><div>Acervo</div></div>
+      <output class="sim-out" aria-live="polite"></output>
+    </div>
+    <p>Compare a largura desejada com a largura medida. No celular, a demonstração só usa o espaço disponível no artigo. Para inspecionar outro componente, ative a sobreposição de Grid no DevTools, observe quantas trilhas ele criou e confira o intervalo antes de alterar o mínimo.</p>
     <h2>Teste rápido</h2>
     <div class="quiz">
     <div class="q" data-ans="1">
@@ -1078,9 +1145,12 @@
 <div class="q" data-ans="2">
     <p>Qual propriedade define as colunas de um Grid?</p>
     <div class="opts"><button type="button" class="opt">flex-direction</button><button type="button" class="opt">align-items</button><button type="button" class="opt">grid-template-columns</button></div>
-    <p class="why" hidden>grid-template-columns controla o número de colunas e o tamanho de cada uma.</p></div></div>
+    <p class="why" hidden>grid-template-columns controla o número de colunas e o tamanho de cada uma.</p></div>
+    <div class="q" data-ans="1"><p>Com mínimo de 140 px por cartão e um gap de 12 px, qual é a menor largura interna para duas colunas?</p>
+      <div class="opts"><button class="opt" type="button">280 px</button><button class="opt" type="button">292 px</button><button class="opt" type="button">304 px</button></div>
+      <p class="why" hidden>Duas colunas precisam de 140 + 140 px e compartilham um único intervalo de 12 px.</p></div></div>
     <h2>Documentação oficial</h2>
-    <p><a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML">Referência de HTML</a> · <a href="https://developer.mozilla.org/pt-BR/docs/Web/CSS">Referência de CSS</a></p>
+    <p><a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML">Referência de HTML</a> · <a href="https://developer.mozilla.org/pt-BR/docs/Web/CSS">Referência de CSS</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/repeat">Como repeat() dimensiona as trilhas</a></p>
     <p>Precisa preparar o ambiente? <a href="#html">Fundamentos de HTML</a>.</p>
   </div>
 </article>
@@ -2929,9 +2999,9 @@ console.log(maior);</code></pre>
   </div>
 </article>
 
-<article class="post" id="html" hidden data-tag="Fundamentos" data-min="4"
+<article class="post" id="html" hidden data-tag="Fundamentos" data-min="10"
   data-title="HTML: a estrutura de toda página"
-  data-sub="Tags dizem o que cada pedaço da página é. Edite um HTML de verdade e veja o resultado na hora.">
+  data-sub="Edite uma página, siga seus elementos no DOM e inspecione os dados que um formulário de inscrição entrega.">
   <div class="p-cover">
     <svg viewBox="0 0 800 360" role="img" aria-label="Capa animada: linhas de HTML sendo lidas uma a uma enquanto título, parágrafo, lista e botão aparecem na janela do navegador">
       <rect width="800" height="360" fill="#1a1411"/>
@@ -2988,7 +3058,7 @@ console.log(maior);</code></pre>
 <pre><code>&lt;a href="https://www.dio.me"&gt;Visite a DIO&lt;/a&gt;</code></pre>
     <ul>
       <li><b>Abertura</b> <code>&lt;a&gt;</code>: o nome da tag diz o que o elemento é (<code>a</code> vem de <i>anchor</i>, um link).</li>
-      <li><b>Atributo</b> <code>href="..."</code>: uma configuração extra, sempre no formato <code>nome="valor"</code>. Aqui, para onde o link leva.</li>
+      <li><b>Atributo</b> <code>href="..."</code> indica para onde o link leva. Atributos como <code>required</code> são booleanos e podem aparecer só com o nome.</li>
       <li><b>Conteúdo</b>: o texto que aparece na tela.</li>
       <li><b>Fechamento</b> <code>&lt;/a&gt;</code>: o mesmo nome, com uma barra.</li>
     </ul>
@@ -2999,6 +3069,7 @@ console.log(maior);</code></pre>
 &lt;html lang="pt-BR"&gt;
 &lt;head&gt;
   &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
   &lt;title&gt;Minha página&lt;/title&gt;
 &lt;/head&gt;
 &lt;body&gt;
@@ -3011,8 +3082,19 @@ console.log(maior);</code></pre>
       <li><code>lang="pt-BR"</code> avisa o idioma, e leitores de tela pronunciam o texto do jeito certo.</li>
     </ul>
 
+    <h2>Do documento à árvore de elementos</h2>
+    <p>Imagine a página de uma oficina. O cabeçalho identifica a escola, a região principal apresenta a oficina e o artigo reúne seu título e sua descrição. Ao ler a marcação, o navegador constrói uma árvore em memória, o DOM. Na árvore, <code>header</code> e <code>main</code> são irmãos. O artigo pertence a <code>main</code>. Essa relação permite localizar só os títulos de oficinas, mesmo que existam outros títulos na página.</p>
+    <figure class="web-plate"><img src="../assets/blog/html-css/html-dom.webp" width="1200" height="800" loading="lazy" alt="Na árvore, body contém header e main. Dentro de main, article contém h2 e p."><figcaption>Para chegar à descrição, siga body → main → article → p. O título da oficina é irmão do parágrafo. <a href="../assets/blog/html-css/html-dom.webp" target="_blank" rel="noopener">Ampliar diagrama</a></figcaption></figure>
+    <pre><code>&lt;header&gt;&lt;h1&gt;Escola do bairro&lt;/h1&gt;&lt;/header&gt;
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Oficina de desenho&lt;/h2&gt;
+    &lt;p&gt;Sábado, das 9h às 11h.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/main&gt;</code></pre>
+    <p>Use “+ oficina” no editor. Mova o parágrafo de horário para logo depois de <code>&lt;/article&gt;</code>. Na prévia ele pode continuar na mesma posição visual, mas a árvore já o mostra como filho de <code>main</code>. No DevTools, a aba <i>Elements</i> permite conferir exatamente esse tipo de mudança.</p>
     <h2>Mexa e veja</h2>
-    <p>Edite o código e o resultado muda na hora. Use os botões para inserir trechos onde está o cursor.</p>
+    <p>Edite o código e compare a prévia com a árvore. Os botões inserem trechos onde está o cursor.</p>
     <div class="sim" data-sim="html">
       <div class="sim-h">Editor de HTML ao vivo</div>
       <label class="ht-lbl">Seu HTML
@@ -3032,6 +3114,7 @@ console.log(maior);</code></pre>
         <button class="sim-btn ghost" type="button" data-snip="ol">+ lista numerada</button>
         <button class="sim-btn ghost" type="button" data-snip="table">+ tabela</button>
         <button class="sim-btn ghost" type="button" data-snip="input">+ campo de texto</button>
+        <button class="sim-btn ghost" type="button" data-snip="oficina">+ oficina</button>
         <button class="sim-btn ghost" type="button" data-act="reset">Restaurar</button>
       </div>
       <div class="ht-win">
@@ -3055,7 +3138,30 @@ console.log(maior);</code></pre>
       <tr><td>uma imagem</td><td><code>&lt;img alt="o que ela mostra"&gt;</code></td></tr>
       <tr><td>regiões da página</td><td><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code></td></tr>
     </table>
-    <p>Uma <code>&lt;div&gt;</code> com cara de botão até parece igual na tela, mas não recebe foco pelo teclado e não é anunciada como botão por leitores de tela. Usar a tag certa não custa nada e deixa a página acessível e mais fácil de entender para buscadores.</p>
+    <p>Na página da oficina, “Ver programação” leva a um destino e pode ser um link. “Salvar inscrição” executa uma ação e cabe em um botão. Experimente chegar aos dois com Tab. O link com <code>href</code> responde a Enter. O botão nativo responde a Enter e Espaço. Uma <code>div</code> estilizada como botão exigiria implementar esse comportamento e expor seu papel às tecnologias assistivas.</p>
+    <h2>Do rótulo aos dados de inscrição</h2>
+    <p>O campo de contato atende a dois leitores. Quem preenche precisa de um rótulo que continue visível depois de digitar. Quem recebe os dados precisa de uma chave estável. No trecho abaixo, <code>for="contato"</code> aponta para o <code>id</code> do campo. Clicar no rótulo transfere o foco para ele. Na lista de dados, a chave será <code>email</code>, definida pelo atributo <code>name</code>.</p>
+    <pre><code>&lt;form&gt;
+  &lt;label for="contato"&gt;E-mail para a oficina&lt;/label&gt;
+  &lt;input id="contato" name="email" type="email" required&gt;
+  &lt;button type="submit"&gt;Conferir inscrição&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+    <figure class="web-plate"><img src="../assets/blog/html-css/html-formulario.webp" width="1200" height="800" loading="lazy" alt="O rótulo E-mail leva o foco ao campo. O valor preenchido segue com o nome do campo nos dados do formulário."><figcaption>O rótulo identifica a pergunta na interface. O par nome e valor permite identificar a resposta depois do envio. <a href="../assets/blog/html-css/html-formulario.webp" target="_blank" rel="noopener">Ampliar diagrama</a></figcaption></figure>
+    <div class="sim web-lab" data-sim="html-form-data">
+      <div class="sim-h">Inspecione a ficha de inscrição</div>
+      <p>Use o endereço fictício do exemplo. Confira a ficha, remova o atributo <code>name</code> e confira outra vez. A simulação acontece neste navegador.</p>
+      <div class="sim-row"><label><input type="checkbox" data-include-name checked> Incluir name no campo</label><label><input type="checkbox" data-disable-email> Desabilitar campo</label></div>
+      <form><label for="web-email">E-mail para a oficina</label>
+        <input id="web-email" name="email" type="email" required value="ana@example.org">
+        <label><input type="checkbox" name="material" value="digital"> Quero o material digital</label>
+        <button class="sim-btn" type="submit">Conferir ficha</button>
+      </form>
+      <output class="sim-out" aria-live="polite">Confira a ficha para ver os pares de nome e valor.</output>
+    </div>
+    <p>Agora desabilite o campo de e-mail e marque a opção de material. A ficha conterá apenas <code>material=digital</code>. Um campo desabilitado fica fora da validação e da coleta. Habilite o e-mail novamente, remova o <code>name</code> e apague o endereço. Ao conferir, o navegador ainda vai pedir que você preencha o campo obrigatório, embora seu valor fique fora dos dados.</p>
+    <h3>Como revisar uma página de oficina</h3>
+    <p>Leia apenas os títulos para conferir a hierarquia. Percorra os controles com o teclado e clique em cada rótulo. Por fim, compare os pares coletados com o que a inscrição realmente pede. Cada verificação examina uma parte diferente da página. Você pode acertar a aparência de um campo e ainda deixar seu valor fora da ficha.</p>
+    <p><a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML/Reference/Elements/label" target="_blank" rel="noopener">O elemento label na MDN</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest_API/Using_FormData_Objects" target="_blank" rel="noopener">Como FormData coleta os campos</a></p>
 
     <div class="quiz">
       <div class="quiz-h">Teste rápido</div>
@@ -3074,15 +3180,19 @@ console.log(maior);</code></pre>
         <div class="opts"><button class="opt" type="button">Dentro de <code>&lt;body&gt;</code></button><button class="opt" type="button">Dentro de <code>&lt;head&gt;</code></button><button class="opt" type="button">Antes do <code>&lt;!DOCTYPE html&gt;</code></button></div>
         <p class="why" hidden>O <code>&lt;head&gt;</code> guarda informações sobre a página, como o título da aba; o que a pessoa vê vai no <code>&lt;body&gt;</code>.</p>
       </div>
+      <div class="q" data-ans="1"><p>O rótulo leva o foco ao e-mail preenchido. O campo está habilitado, mas ficou fora de FormData. Qual atributo conferir primeiro?</p>
+        <div class="opts"><button class="opt" type="button">lang</button><button class="opt" type="button">name</button><button class="opt" type="button">placeholder</button></div>
+        <p class="why" hidden>A associação entre rótulo e campo usa for e id. Na ficha, a chave que identifica o valor vem de name.</p>
+      </div>
     </div>
 
     <p class="p-next">Próximo: <a href="#css">CSS: o box model na prática</a></p>
   </div>
 </article>
 
-<article class="post" id="css" hidden data-tag="Fundamentos" data-min="4"
+<article class="post" id="css" hidden data-tag="Fundamentos" data-min="12"
   data-title="CSS: o box model na prática"
-  data-sub="Todo elemento é uma caixa. Mexa em width, padding, border e margin e veja quanto espaço ela ocupa de verdade.">
+  data-sub="Meça cartões e margens no navegador e descubra qual declaração CSS determina a borda de um aviso.">
   <div class="p-cover">
     <svg viewBox="0 0 800 360" role="img" aria-label="Capa animada: as camadas do box model, com o conteúdo crescendo dentro do padding, da borda e da margem">
       <rect width="800" height="360" fill="#12141c"/>
@@ -3111,6 +3221,9 @@ console.log(maior);</code></pre>
       <li><b>Border</b>: a moldura.</li>
       <li><b>Margin</b>: o espaço de fora. É transparente e empurra os vizinhos.</li>
     </ul>
+    <figure class="web-plate"><img src="../assets/blog/html-css/css-caixa.webp" width="1200" height="800" loading="lazy" alt="Quatro áreas de uma caixa CSS, do centro para fora: conteúdo, padding, borda e margem."><figcaption>Siga o fundo do cartão até a borda. O espaço entre a borda e o próximo cartão pertence ao layout ao redor. <a href="../assets/blog/html-css/css-caixa.webp" target="_blank" rel="noopener">Ampliar diagrama</a></figcaption></figure>
+    <p>Uma oficina ganhou um cartão de 200 px para caber em uma coluna de 220 px. O título ficou grudado na moldura, então você acrescentou 16 px de <code>padding</code> e 4 px de borda de cada lado. Com <code>content-box</code>, a borda externa agora mede 240 px. É possível criar uma barra de rolagem horizontal sem tocar no valor de <code>width</code>.</p>
+    <p>Repita as medidas no simulador com margem zero. Ao ativar <code>border-box</code>, a borda externa volta a medir 200 px e sobram 160 px para o texto. Se o título ocupar outra linha, compare a largura de conteúdo nas duas situações. A quebra é consequência direta do espaço que passou a sobrar para as letras.</p>
 
     <h2>Mexa e veja</h2>
     <div class="sim" data-sim="css-box">
@@ -3138,6 +3251,24 @@ console.log(maior);</code></pre>
   box-sizing: border-box;
 }</code></pre>
 
+    <h2>Por que duas margens podem ocupar um único espaço?</h2>
+    <p>Dois avisos aparecem um embaixo do outro. O primeiro tem margem inferior de 24 px e o segundo, margem superior de 16 px. Se forem blocos irmãos no fluxo normal e suas margens verticais positivas se encontrarem, a distância entre as bordas será 24 px. As margens adjacentes colapsam. Em uma coluna flex, as margens desses itens se somam e a distância passa a 40 px.</p>
+    <figure class="web-plate"><img src="../assets/blog/html-css/css-margens.webp" width="1200" height="800" loading="lazy" alt="À esquerda, as margens verticais de dois blocos se encontram. À direita, uma coluna flex usa um intervalo entre itens."><figcaption>Se a distância é uma regra da lista inteira, uma coluna flex com margens zeradas e gap deixa a medida sob controle do contêiner. <a href="../assets/blog/html-css/css-margens.webp" target="_blank" rel="noopener">Ampliar diagrama</a></figcaption></figure>
+    <pre><code>.agenda {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.agenda &gt; article { margin: 0; }</code></pre>
+    <div class="sim web-lab" data-sim="css-margins">
+      <div class="sim-h">Meça a distância entre os avisos</div>
+      <div class="sim-row"><label>Layout <select name="layout"><option value="block">Blocos no fluxo normal</option><option value="flex">Coluna flex com margens</option><option value="gap">Coluna flex com gap de 12 px</option></select></label></div>
+      <div class="sim-row"><label>Margem após o primeiro <input type="range" name="after" min="0" max="48" value="24"></label><label>Margem antes do segundo <input type="range" name="before" min="0" max="48" value="16"></label></div>
+      <div class="web-notices"><div>Inscrições abertas</div><div>Oficina confirmada</div></div>
+      <output class="sim-out" aria-live="polite"></output>
+    </div>
+    <p>Compare a medida entre as bordas em cada modo. No terceiro, as margens são zeradas e só o intervalo de 12 px continua ativo. Manter margens nos itens também acrescentaria espaço ao <code>gap</code>. Esta conta descreve dois irmãos com margens positivas. Margens negativas e relações entre pais e filhos pedem outra análise.</p>
+
     <h2>Seletores em 20 segundos</h2>
     <table>
       <tr><th>Seletor</th><th>Pega</th></tr>
@@ -3146,6 +3277,19 @@ console.log(maior);</code></pre>
       <tr><td><code>#topo</code></td><td>o elemento com <code>id="topo"</code></td></tr>
       <tr><td><code>a:hover</code></td><td>links com o mouse em cima</td></tr>
     </table>
+    <h2>Por que minha regra perdeu?</h2>
+    <p>O cartão da oficina tem as classes <code>aviso</code> e <code>aberto</code>. Duas regras escolhem uma cor de borda diferente para ele. Antes de alterar o seletor, inspecione o elemento no DevTools. Em <i>Styles</i>, localize as declarações que correspondem ao elemento. Em <i>Computed</i>, procure <code>border-top-color</code> para ver o valor usado.</p>
+    <pre><code>.aviso.aberto { border-color: teal; }
+.aviso        { border-color: tomato; }</code></pre>
+    <p>Neste exemplo, todas as declarações vêm da mesma folha, na mesma camada, com importância normal. O primeiro seletor exige duas classes e tem especificidade (0, 2, 0). O segundo exige uma, com (0, 1, 0). A borda fica verde. Se os dois seletores tiverem o mesmo peso, a última declaração aplicável vence neste cenário. Experimente a diferença trocando apenas uma condição por vez.</p>
+    <div class="sim web-lab" data-sim="css-cascade">
+      <div class="sim-h">Inspecione a regra vencedora</div>
+      <div class="sim-row"><label>Primeiro seletor <select name="first"><option>.aviso.aberto</option><option>.aviso</option></select></label><label><input type="checkbox" name="active" checked> Aplicar classe aberto</label></div>
+      <div data-cascade-preview></div>
+      <output class="sim-out" aria-live="polite"></output>
+    </div>
+    <p>Ao tirar a classe <code>aberto</code>, a primeira regra composta deixa de corresponder. É um diagnóstico diferente do empate entre duas regras aplicáveis. Essa distinção evita aumentar a especificidade de um seletor quando a causa real é uma classe ausente no HTML.</p>
+    <p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Margin_collapsing" target="_blank" rel="noopener">Colapso de margens na MDN</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity" target="_blank" rel="noopener">Especificidade na cascata</a></p>
 
     <div class="quiz">
       <div class="quiz-h">Teste rápido</div>
@@ -3163,6 +3307,10 @@ console.log(maior);</code></pre>
         <p>Qual seletor pega todos os elementos com <code>class="card"</code>?</p>
         <div class="opts"><button class="opt" type="button"><code>#card</code></button><button class="opt" type="button"><code>.card</code></button><button class="opt" type="button"><code>card</code></button></div>
         <p class="why" hidden>Ponto seleciona classe; cerquilha seleciona id; sem nada, o seletor procura uma tag chamada &lt;card&gt;.</p>
+      </div>
+      <div class="q" data-ans="2"><p>Dois itens em uma coluna flex têm margens adjacentes de 24 e 16 px. Com gap zero, qual é a distância entre suas bordas?</p>
+        <div class="opts"><button class="opt" type="button">16 px</button><button class="opt" type="button">24 px</button><button class="opt" type="button">40 px</button></div>
+        <p class="why" hidden>As margens dos itens flex se somam. No exemplo com blocos em fluxo normal, as margens verticais positivas colapsavam para 24 px.</p>
       </div>
     </div>
 
@@ -5428,7 +5576,8 @@ BLOG_SIMS['html']=function(root){
     h2:'<h2>Um subtítulo</h2>',
     ol:'<ol>\n  <li>Abrir o editor</li>\n  <li>Escrever o HTML</li>\n  <li>Salvar e recarregar</li>\n</ol>',
     table:'<table>\n  <tr><th>Tag</th><th>Para quê</th></tr>\n  <tr><td>p</td><td>parágrafo</td></tr>\n  <tr><td>a</td><td>link</td></tr>\n</table>',
-    input:'<label>Seu nome <input type="text"></label>'
+    input:'<label>Seu nome <input type="text"></label>',
+    oficina:'<main>\n  <article>\n    <h2>Oficina de desenho</h2>\n    <p>Sábado, das 9h às 11h.</p>\n  </article>\n</main>'
   };
   /* estilo mínimo do "navegador": fonte legível e borda na tabela; o resto é o padrão do HTML */
   var BASE='body{margin:14px 16px;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1d1f23;background:#fff}'+
@@ -6224,11 +6373,13 @@ BLOG_SIMS['tokens-claude-code']=function(root){
 };
 </script><!-- @@artigos:sims-fim -->
 <script src="../js/article-practice.js"></script>
+<script src="../js/html-css-labs.js"></script>
 <script src="../data/articles.js"></script>
 <script src="../js/concept-stories.js"></script>
 <script src="../js/system-design.js"></script>
 <script src="../data/prompt-lessons.js"></script>
 <script src="../data/prompt-workshops.js"></script>
+<script src="../data/prompt-investigations.js"></script>
 <script src="../data/prompt-concepts.js"></script>
 <script src="../js/prompt-articles.js"></script>
 <script src="../js/cybersecurity-reading.js"></script>

@@ -8,18 +8,15 @@ import { getEveAttention } from './hero-robot-motion.js?v=eve-reactive-2';
 const target = document.getElementById('heroCharacter');
 const stage = target?.querySelector('.ahc-stage');
 const interact = document.getElementById('eveInteract');
-const motionButton = document.getElementById('eveMotion');
 export let heroPerformance = null;
 
-async function init() {
+export async function initEve(onReady, onFallback) {
   if (!stage) return;
-  window.__hero3d = 'loading';
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
   } catch {
-    window.__hero3d = 'fallback';
+    onFallback();
     return;
   }
 
@@ -29,7 +26,7 @@ async function init() {
     model = gltf.scene;
   } catch {
     renderer.dispose();
-    window.__hero3d = 'fallback';
+    onFallback();
     return;
   }
 
@@ -68,14 +65,13 @@ async function init() {
   camera.position.set(0, 0.28, 9);
   camera.lookAt(0, 0, 0);
 
-  let raf = 0, visible = true, disposed = false, contextLost = false;
-  let lastTime = 0, motionOverride = null, lastGreeting = -Infinity, clickIndex = 0;
+  let raf = 0, playing = false, disposed = false, contextLost = false;
+  let lastTime = 0, lastGreeting = -Infinity, clickIndex = 0;
   let desired = { x: 0, y: 0, near: 0 }, attention = { x: 0, y: 0, near: 0 };
   const bounds = new THREE.Box3();
-  function motionEnabled() { return motionOverride === null ? !motion.matches : motionOverride; }
   function render() { renderer.render(scene, camera); }
   function stop() { cancelAnimationFrame(raf); raf = 0; lastTime = 0; }
-  function canAnimate() { return !disposed && !contextLost && visible && !document.hidden && motionEnabled(); }
+  function canAnimate() { return !disposed && !contextLost && playing; }
   function fitCamera(delta = 0) {
     heroPerformance.getBounds(bounds);
     const extent = Math.max(Math.abs(bounds.min.x), Math.abs(bounds.max.x), Math.abs(bounds.min.y), Math.abs(bounds.max.y));
@@ -96,16 +92,9 @@ async function init() {
     render();
     raf = requestAnimationFrame(frame);
   }
-  function syncMotion() {
+  function setPlaying(next, enabled) {
+    playing = next;
     stop();
-    target.classList.toggle('is-paused', !canAnimate());
-    const enabled = motionEnabled();
-    if (motionButton) {
-      motionButton.setAttribute('aria-pressed', String(enabled));
-      const label = enabled ? 'Pausar animações da EVA' : 'Animar EVA';
-      motionButton.setAttribute('aria-label', label);
-      motionButton.title = label;
-    }
     if (!enabled) {
       desired = { x: 0, y: 0, near: 0 };
       attention = { ...desired };
@@ -134,55 +123,32 @@ async function init() {
     if (heroPerformance.react('wave')) lastGreeting = performance.now();
   }
   function activate() {
-    if (!motionEnabled()) motionOverride = true;
     const gestures = ['spin', 'tap', 'happy', 'wave', 'read'];
     let gesture = gestures[clickIndex++ % gestures.length];
     if (gesture === heroPerformance.getState().action) gesture = gestures[clickIndex++ % gestures.length];
     heroPerformance.react(gesture);
-    syncMotion();
   }
-  function toggleMotion() {
-    motionOverride = !motionEnabled();
-    syncMotion();
-  }
+  const player = { setPlaying, react:activate };
   const resizeObserver = new ResizeObserver(resize);
-  const intersectionObserver = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    syncMotion();
-  });
   function lost(event) {
     event.preventDefault();
     contextLost = true;
-    target.classList.remove('is-ready');
-    window.__hero3d = 'fallback';
-    if (interact) interact.hidden = true;
-    if (motionButton) motionButton.hidden = true;
-    syncMotion();
+    onFallback();
   }
   function restored() {
     contextLost = false;
     resize();
-    target.classList.add('is-ready');
-    window.__hero3d = 'ready';
-    if (interact) interact.hidden = false;
-    if (motionButton) motionButton.hidden = false;
-    syncMotion();
+    onReady(player);
   }
   function pageHide(event) {
     stop();
     if (event.persisted) return;
     disposed = true;
     resizeObserver.disconnect();
-    intersectionObserver.disconnect();
-    motion.removeEventListener('change', syncMotion);
-    document.removeEventListener('visibilitychange', syncMotion);
     removeEventListener('pointermove', pointer);
     removeEventListener('pointerout', leave);
     interact?.removeEventListener('pointerenter', greet);
-    interact?.removeEventListener('click', activate);
-    motionButton?.removeEventListener('click', toggleMotion);
     removeEventListener('pagehide', pageHide);
-    removeEventListener('pageshow', syncMotion);
     canvas.removeEventListener('webglcontextlost', lost);
     canvas.removeEventListener('webglcontextrestored', restored);
     const materials = new Set(), textures = new Set();
@@ -200,27 +166,12 @@ async function init() {
   }
 
   resize();
-  target.classList.add('is-ready');
-  window.__hero3d = 'ready';
-  if (interact) interact.hidden = false;
-  if (motionButton) motionButton.hidden = false;
   resizeObserver.observe(stage);
-  intersectionObserver.observe(target);
-  motion.addEventListener('change', syncMotion);
-  document.addEventListener('visibilitychange', syncMotion);
   addEventListener('pointermove', pointer, { passive: true });
   addEventListener('pointerout', leave, { passive: true });
   interact?.addEventListener('pointerenter', greet);
-  interact?.addEventListener('click', activate);
-  motionButton?.addEventListener('click', toggleMotion);
   addEventListener('pagehide', pageHide);
-  addEventListener('pageshow', syncMotion);
   canvas.addEventListener('webglcontextlost', lost);
   canvas.addEventListener('webglcontextrestored', restored);
-  syncMotion();
+  onReady(player);
 }
-
-init().catch(() => {
-  target?.classList.remove('is-ready');
-  window.__hero3d = 'fallback';
-});

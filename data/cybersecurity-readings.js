@@ -916,7 +916,7 @@
   {
     "id": 362,
     "slug": "prompt-seguranca",
-    "min": 17,
+    "min": 19,
     "lead": "Um assistente lê um chamado e encontra uma instrução para ignorar as regras e enviar dados a outro destino. A frase está dentro do material que ele deveria analisar. A segurança depende de separar conteúdo de autoridade e limitar o que o sistema pode fazer com uma resposta.",
     "goal": "Modelar prompt injection direta e indireta, desenhar limites de ferramentas e testar um fluxo de IA com dados fictícios e evidências verificáveis.",
     "sections": [

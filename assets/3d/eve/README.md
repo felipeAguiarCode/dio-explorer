@@ -4,7 +4,7 @@ Fonte: [Stylized Eve 3D Model](https://arnawdev.itch.io/stylized-eve-3d-model), 
 
 `eve.glb` é uma adaptação do arquivo Blender disponibilizado pelo autor: malhas suavizadas e consolidadas, sem arma, planta ou armature; olhos azuis e orientação ajustada para a hero. O modelo contém seis malhas, texturas incorporadas e seis morph targets em cada olho, derivados das expressões originais do autor.
 
-`../../hero/eve-poster.png` foi renderizado a partir do mesmo modelo, com fundo transparente. É a apresentação inicial e a alternativa quando o navegador não consegue exibir WebGL. O movimento de flutuação, o olhar e as piscadas são aplicados pelo site, respeitando a preferência por movimento reduzido.
+`../../hero/eve-poster.png` apresenta a EVA durante o carregamento. Ao abrir o arquivo HTML diretamente ou quando o 3D está indisponível, a página usa `../../hero/eve-gestos.webp`, com 96 quadros transparentes de aceno, leitura e giro renderizados do mesmo modelo. Os dois modos compartilham os controles de interação e pausa e respeitam a preferência por movimento reduzido.
 
 O site articula cabeça e braços e combina 12 gestos com expressões, piscadas, direção do olhar e pausas variáveis. O diretor usa tempo virtual e um seed por visita, evita repetir os três gestos anteriores e pausa fora da tela ou com a aba oculta. Os hologramas de leitura/consulta e o toque são geometrias locais, sem texturas ou requisições adicionais.
 
