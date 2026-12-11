@@ -50,7 +50,7 @@ input:is([type=checkbox],[type=radio]){accent-color:var(--accent,#BF5AF2)}
 .blog-shell{transition:grid-template-columns var(--ui-slow) var(--ui-ease)}
 .blog-side{scrollbar-gutter:stable;overscroll-behavior:contain}
 :root[data-blog-sidebar=compact] .blog-side{scrollbar-gutter:auto}
-.blog-nav-group a{transition:background-color var(--ui-medium),color var(--ui-medium),gap var(--ui-slow) var(--ui-ease),padding var(--ui-slow) var(--ui-ease)}
+.blog-nav-group a{transition:background-size var(--ui-slow) var(--ui-ease),color var(--ui-medium),gap var(--ui-slow) var(--ui-ease),padding var(--ui-slow) var(--ui-ease)}
 .blog-nav-group a svg{transition:color var(--ui-medium),transform var(--ui-medium) var(--ui-ease)}
 .blog-nav-group a::before{transition:opacity var(--ui-medium),transform 320ms var(--ui-ease)}
 .blog-side-toggle-label,.blog-nav-label{transition:max-inline-size var(--ui-slow) var(--ui-ease),opacity 180ms ease}

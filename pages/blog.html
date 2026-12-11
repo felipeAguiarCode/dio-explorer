@@ -99,8 +99,7 @@
     padding:5px 16px;border-radius:7px;transition:background .2s var(--ease)}
   .tab:hover{background:rgba(255,255,255,.06)}
   .tab[aria-current="page"]{color:#fff;background:#636366;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
-  /* ---------- publicação ---------- */
-  .publication-bar{border-bottom:1px solid var(--line);background:var(--bg)}
+  /* ---------- navegação e conteúdo ---------- */
   .blog-shell{display:grid;grid-template-columns:206px minmax(0,1fr);align-items:start}
   :root[data-blog-sidebar="compact"] .blog-shell{grid-template-columns:56px minmax(0,1fr)}
   .blog-stage{min-width:0;padding-inline:clamp(16px,3.5vw,48px)}
@@ -127,14 +126,17 @@
   .blog-nav-group+.blog-nav-group{margin-top:14px}
   .blog-nav-group h2,.archive-filters legend{font:750 .76rem/1.4 var(--sans);color:var(--ink-soft);margin:0 0 4px;padding:0}
   .blog-nav-group ul{list-style:none;margin:0;padding:0}
-  .blog-nav-group a{position:relative;display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:7px;text-decoration:none;color:var(--ink);
-    font-size:.88rem;line-height:1.34;font-weight:600;transition:background .18s ease,color .18s ease,gap .24s ease}
-  .blog-nav-group a::before{content:"";position:absolute;inset:6px auto 6px 1px;width:2px;border-radius:3px;
-    background:var(--accent);opacity:0;transform:scaleY(.45);transition:opacity .18s ease,transform .24s ease}
-  .blog-nav-group a:hover{background:var(--soft)}
-  .blog-nav-group a[aria-current]{color:var(--accent-text);background:color-mix(in srgb,var(--accent) 13%,var(--card));font-weight:750}
-  .blog-nav-group a[aria-current]::before{opacity:1;transform:scaleY(1)}
-  .blog-nav-group a[aria-current] svg{color:inherit}
+  .blog-nav-group a{position:relative;display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:3px;text-decoration:none;color:var(--ink);
+    font-size:.88rem;line-height:1.34;font-weight:600;
+    background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 9%,var(--bg)),var(--soft)) left center / 0% 100% no-repeat;
+    transition:background-size .26s var(--ease),color .18s ease,gap .24s ease}
+  .blog-nav-group a::before{content:"";position:absolute;inset:8px auto 8px 0;width:3px;border-radius:2px;
+    background:var(--accent);opacity:0;transform:scaleY(0);transition:opacity .18s ease,transform .24s ease}
+  .blog-nav-group a:is(:hover,:focus-visible,[aria-current]){color:var(--accent-text);background-size:100% 100%}
+  .blog-nav-group a[aria-current]{font-weight:750}
+  .blog-nav-group a:is(:hover,:focus-visible,[aria-current])::before{opacity:1;transform:scaleY(1)}
+  .blog-nav-group a:is(:hover,:focus-visible,[aria-current]) svg{color:inherit}
+  :root:not([data-blog-sidebar="compact"]) .blog-nav-label{white-space:normal}
   :root:not([data-blog-sidebar="compact"]) #blogOpenFilters{display:none}
   :root[data-blog-sidebar="compact"] .blog-side{padding:10px 7px}
   :root[data-blog-sidebar="compact"] .blog-nav-group h2{position:absolute;width:1px;height:1px;
@@ -149,9 +151,6 @@
   :root[data-blog-sidebar="compact"] .blog-nav-group a{justify-content:center;gap:0;min-height:36px;padding:6px;margin-bottom:2px}
   @media(min-width:951px){.blog-shell{transition:grid-template-columns .27s cubic-bezier(.22,.68,.24,1)}}
   :root[data-blog-sidebar="compact"] .archive-filters{display:none}
-  .publication-inner{min-height:72px;display:flex;align-items:center}
-  .publication-name{display:inline-flex;align-items:center;gap:7px;font-size:clamp(1.19rem,3vw,1.65rem);line-height:1.05;font-weight:800;letter-spacing:-.045em;text-decoration:none}
-  .publication-name svg{width:1.15em;height:1.15em;color:var(--accent-text);flex:none}
   .editorial-link{color:var(--accent-text);font-size:.9rem;font-weight:700;text-decoration:none;text-underline-offset:4px}
   .editorial-link:hover{text-decoration:underline}
   .edition{padding:32px 0 22px}
@@ -785,6 +784,7 @@
     .blog-nav-group,.blog-nav-group ul,.blog-nav-group li{display:contents}
     .blog-nav-group h2{display:none}
     .blog-nav-group a{flex:none;white-space:nowrap;border:1px solid var(--line)}
+    :root:not([data-blog-sidebar="compact"]) .blog-nav-label{white-space:nowrap}
     .blog-nav-group a[aria-current]{box-shadow:none;border-color:var(--accent)}
     :root[data-blog-sidebar="compact"] .blog-nav-group a{min-width:36px}
     .archive-filters fieldset{display:flex;flex-wrap:wrap;align-items:flex-end}
@@ -800,7 +800,6 @@
   }
   @media (max-width:640px){
     .wrap,.post-wrap{padding-inline:16px}
-    .publication-inner{min-height:58px}
     .edition{padding:28px 0 18px}
     .editorial-feature{margin-bottom:26px}
     .feature-story{min-height:0;display:block}
@@ -866,12 +865,6 @@
 </header>
 
 <div class="page">
-<header class="publication-bar">
-  <div class="wrap publication-inner">
-    <a class="publication-name" href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.3 5.3-5.3 2.3 2.3-5.3z"/></svg><span>DIO Explorer</span></a>
-  </div>
-</header>
-
 <div class="blog-shell">
 <aside class="blog-side" aria-label="Explore o blog">
   <div class="blog-sidebar-actions">
