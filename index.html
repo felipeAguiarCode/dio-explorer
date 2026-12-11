@@ -1414,7 +1414,7 @@ CAREERS.forEach(function(c){
   b.innerHTML=
     '<div class="card-top"><span class="ic guide-ori" aria-hidden="true">'+guideIcon(c)+'</span>'
     +'<div><h3>'+c.name+'</h3><div class="cnt">'+countLabel(c)+'</div></div></div>'
-    +'<p>'+c.tag+'</p>'
+    +'<p>'+(c.summary||c.tag)+'</p>'
     +'<div class="go">Ver trilha '+GO+'</div>';
   cardsEl.appendChild(b);
 });

@@ -108,6 +108,7 @@ var CAREERS=[
      {d:"Projetos"},{r:77,s:'proj'}]},
 
   {id:"ciberseguranca",name:"Cibersegurança",hue:"#0E7490",icon:IC.security,
+   summary:"Quero proteger sistemas e dados, analisar vulnerabilidades e responder a incidentes.",
    tag:"Quero proteger sistemas, aplicações e dados: aprender Linux e redes, analisar vulnerabilidades, controlar acessos e investigar incidentes. Depois, aprofundar em segurança de aplicações ou infraestrutura e cloud.",
    steps:[
      {r:54,s:'base'},{r:28,s:'opt'},{r:302},{r:310,s:'art'},{r:21,s:'opt'},
