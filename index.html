@@ -144,12 +144,15 @@
     0%,100%{opacity:.5;transform:translateX(-50%) scale(1)}
     50%{opacity:.28;transform:translateX(-50%) scale(.82)}
   }
-  /* robô 3D (three.js): mesmo palco do sprite; a cena inclui a plataforma, então o palco é um pouco maior.
-     enquanto o modelo baixa, só o brilho neon pulsa no lugar; o canvas entra com fade quando fica pronto */
+  /* EVA: a imagem permanece visível até o primeiro quadro 3D. */
   .hero-3d{--ahc-size:300px}
-  .hero-3d canvas{opacity:0;transition:opacity .8s var(--ease)}
+  .hero-3d .hero-robot-poster{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .6s var(--ease)}
+  .hero-3d .ahc-stage canvas{position:absolute;inset:0;opacity:0;transition:opacity .6s var(--ease)}
   .hero-3d.is-ready canvas{opacity:1}
+  .hero-3d.is-ready .hero-robot-poster{opacity:0}
   .hero-3d::after{bottom:2%}
+  .hero-3d.is-paused::before,.hero-3d.is-paused::after,.hero-3d.is-paused .ahc-stage{animation-play-state:paused}
+  @media(prefers-reduced-motion:reduce){.hero-3d::before,.hero-3d::after,.hero-3d .ahc-stage{animation:none!important}.hero-3d .hero-robot-poster,.hero-3d .ahc-stage canvas{transition:none}}
   @media (min-width:821px){.hero-in>.hero-character:has(.hero-3d){width:300px;right:64px;top:-30px}}
   @media (min-width:1180px){.hero-in>.hero-character:has(.hero-3d){width:340px;right:80px;top:-44px}}
   .eyebrow{font-size:1.15rem;font-weight:600;letter-spacing:-.015em;
@@ -1251,7 +1254,11 @@
     </div>
 
     <div class="hero-character">
-      <div id="heroCharacter"></div>
+      <div id="heroCharacter" class="animated-hero-character hero-3d">
+        <div class="ahc-stage">
+          <img class="hero-robot-poster" src="assets/hero/eve-poster.png" width="640" height="640" alt="EVA, robô branco de WALL-E com olhos azuis, flutuando ao lado das trilhas." decoding="async" fetchpriority="high">
+        </div>
+      </div>
     </div>
     </div>
   </section>
@@ -1297,8 +1304,7 @@
 
   <footer>
     <p>Todos os conteúdos fazem parte da plataforma de ensino DIO. A ordem é uma sugestão de estudo, adapte ao seu ritmo e objetivo.</p>
-    <!-- crédito exigido pela licença CC BY 4.0; aparece quando o robô 3D do hero carrega -->
-    <p class="credit" id="robotCredit" hidden>Robô 3D do topo: <a href="https://sketchfab.com/3d-models/robot-playground-59fc99d8dcb146f3a6c16dbbcc4680da" target="_blank" rel="noopener">“Robot Playground”</a>, de <a href="https://sketchfab.com/Hadrien59" target="_blank" rel="noopener">Hadrien59</a>, licença <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+    <p class="credit" id="robotCredit">EVA de WALL·E: modelo <a href="https://arnawdev.itch.io/stylized-eve-3d-model" target="_blank" rel="noopener">Stylized Eve, por ARNAW</a>, adaptado para a hero.</p>
     <a class="dio" href="https://web.dio.me/" target="_blank" rel="noopener">
       Explorar na plataforma DIO
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
@@ -3027,43 +3033,6 @@ function AnimatedHeroCharacter(root,opts){
   };
 }
 
-/* ---------- hero: montagem da personagem animada ---------- */
-(function(){
-  var target=document.getElementById('heroCharacter');
-  /* versão com o chroma key já processado uma vez (build), para a personagem
-     aparecer certa mesmo quando a página é aberta direto do disco (file://),
-     onde o navegador bloqueia a leitura de pixels do canvas (fallback interno
-     do AnimatedHeroCharacter ainda cobre qualquer outro src não processado) */
-  /* robô LEGO (assets/hero/charbase_1.png, grade 3×3), com as manchas brancas
-     de recorte já limpas em charbase_1-transparent.png. A sequência vai e volta:
-     anotando → olha para cima → sorri, e retorna, com pausas nas pontas.
-     Hoje ele é o PLANO B: o hero tenta primeiro o robô 3D (módulo three.js no fim
-     da página) e só cai no sprite se não houver WebGL, se o modelo não carregar
-     (ex.: página aberta direto do disco, file://) ou se o three.js nem chegar */
-  function startSprite(){
-    if(!target||window.__heroSpriteStarted) return;
-    window.__heroSpriteStarted=true;
-    target.classList.remove('hero-3d','is-ready');
-    target.replaceChildren();
-    AnimatedHeroCharacter(target,{
-      size:280,src:'assets/hero/charbase_1-transparent.png',className:'ahc-flip',
-      columns:3,rows:3,fps:7,chromaKey:false,
-      /* o robô não fica centrado nas células de 418px: cada frame é recortado pelo
-         centro e pelo topo da cabeça medidos, para ele não "pular" entre frames */
-      frameOrigins:[[19,0],[412,1],[805,2],[19,419],[412,421],[805,420],[19,835],[412,836],[805,835]],
-      frameSequence:[0,0,0,1,2,3,4,5,6,7,8,8,8,8,7,6,5,4,3,2,1]
-    });
-  }
-  window.__heroSprite=startSprite;
-  var gl=null;
-  try{ var tc=document.createElement('canvas'); gl=tc.getContext('webgl2')||tc.getContext('webgl'); }catch(e){}
-  if(gl){ var lose=gl.getExtension('WEBGL_lose_context'); if(lose) lose.loseContext(); } /* só testamos; libera o contexto */
-  if(!gl||!('noModule' in HTMLScriptElement.prototype)){ startSprite(); return; }
-  /* redes de segurança: o módulo nem começou (CDN bloqueado) ou o modelo demorou demais */
-  setTimeout(function(){ if(!window.__hero3d) startSprite(); },10000);
-  setTimeout(function(){ if(window.__hero3d!=='ready') startSprite(); },25000);
-})();
-
 /* ---------- hero: estrelas cintilantes (canvas) ---------- */
 (function(){
   var canvas=document.getElementById('heroBubbles');
@@ -3135,142 +3104,7 @@ function AnimatedHeroCharacter(root,opts){
 (function(){ var a=document.getElementById('gdivTrails'), b=document.getElementById('gdivItems'); if(a) a.textContent=CAREERS.length; if(b) b.textContent=Object.keys(CATALOG).length; })();
 </script>
 
-<!-- ---------- hero: robô 3D "Robot Playground" (Hadrien59, CC BY 4.0) com three.js ---------- -->
-<script type="importmap">
-{"imports":{
-  "three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
-  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
-}}
-</script>
-<script type="module">
-import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-
-/* baixado do Sketchfab ("Download 3D Model"): aceita o .glb ou o pacote glTF (scene.gltf + scene.bin + textures/) */
-const MODEL_URLS=['assets/3d/robot-playground/scene.glb','assets/3d/robot-playground/scene.gltf'];
-const target=document.getElementById('heroCharacter');
-
-function fallback(err){
-  if(window.__hero3d==='failed') return;
-  window.__hero3d='failed';
-  console.info('[hero 3D] usando o robô em sprite:',(err&&err.message)||err);
-  if(window.__heroSprite) window.__heroSprite();
-}
-
-async function loadModel(){
-  const loader=new GLTFLoader();
-  let lastErr;
-  for(const url of MODEL_URLS){ try{ return await loader.loadAsync(url); }catch(e){ lastErr=e; } }
-  throw lastErr;
-}
-
-async function init(){
-  if(!target||window.__heroSpriteStarted) return;
-  window.__hero3d='loading';
-  const robotMotion=matchMedia('(prefers-reduced-motion:reduce)');
-  let reduce=robotMotion.matches;
-
-  /* mesmo "palco" do sprite: brilho neon atrás, sombra embaixo e a flutuação suave (CSS) */
-  target.replaceChildren();
-  target.classList.add('animated-hero-character','hero-3d');
-  const stage=document.createElement('div');
-  stage.className='ahc-stage';
-  target.appendChild(stage);
-
-  let renderer;
-  try{ renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'}); }
-  catch(e){ return fallback(e); }
-
-  let gltf;
-  try{ gltf=await loadModel(); }
-  catch(e){ renderer.dispose(); return fallback(e); }
-  if(window.__heroSpriteStarted){ renderer.dispose(); return; } /* o sprite já assumiu (timeout) */
-
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-  renderer.toneMapping=THREE.NeutralToneMapping;
-  renderer.toneMappingExposure=1.05;
-  const canvas=renderer.domElement;
-  canvas.setAttribute('role','img');
-  canvas.setAttribute('aria-label','Robô holográfico em 3D brincando com um icosaedro');
-  stage.appendChild(canvas);
-
-  const scene=new THREE.Scene();
-  const pmrem=new THREE.PMREMGenerator(renderer);
-  scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
-  pmrem.dispose();
-  scene.add(new THREE.HemisphereLight(0xd8f6ff,0x2b0f45,1.2));
-  const key=new THREE.DirectionalLight(0xffffff,1.6);
-  key.position.set(2,4,3);
-  scene.add(key);
-
-  /* centraliza e normaliza o tamanho do modelo; o pivô é quem gira com o mouse */
-  const model=gltf.scene;
-  const pivot=new THREE.Group();
-  pivot.add(model);
-  scene.add(pivot);
-  const box=new THREE.Box3().setFromObject(model);
-  const size=box.getSize(new THREE.Vector3()), center=box.getCenter(new THREE.Vector3());
-  const s=2/Math.max(size.x,size.y,size.z);
-  model.scale.setScalar(s);
-  model.position.copy(center).multiplyScalar(-s);
-
-  /* câmera um pouco acima, em 3/4, enquadrando a esfera que envolve o modelo (com folga para a animação) */
-  const camera=new THREE.PerspectiveCamera(30,1,.01,100);
-  const sphere=new THREE.Box3().setFromObject(pivot).getBoundingSphere(new THREE.Sphere());
-  const dist=sphere.radius*1.08/Math.sin(THREE.MathUtils.degToRad(camera.fov/2));
-  camera.position.copy(new THREE.Vector3(0,.42,1).normalize().multiplyScalar(dist)).add(sphere.center);
-  camera.lookAt(sphere.center);
-
-  const mixer=new THREE.AnimationMixer(model);
-  gltf.animations.forEach(clip=>mixer.clipAction(clip).play());
-
-  function resize(){
-    const w=Math.max(1,Math.round(stage.clientWidth));
-    renderer.setSize(w,w,false);
-    camera.aspect=1;
-    camera.updateProjectionMatrix();
-    renderer.render(scene,camera);
-  }
-  new ResizeObserver(resize).observe(stage);
-
-  /* o robô acompanha o mouse de leve (paralaxe) e balança devagar quando parado */
-  let tx=0,ty=0;
-  if(!reduce) addEventListener('pointermove',e=>{
-    tx=(e.clientX/innerWidth-.5)*.9;
-    ty=(e.clientY/innerHeight-.5)*.22;
-  },{passive:true});
-
-  let running=false,last=0,onScreen=true;
-  function frame(now){
-    if(!running) return;
-    const dt=Math.min((now-last)/1000,.05); last=now;
-    mixer.update(dt);
-    const sway=Math.sin(now/2600)*.22;
-    pivot.rotation.y+=(tx+sway-pivot.rotation.y)*.05;
-    pivot.rotation.x+=(ty-pivot.rotation.x)*.05;
-    renderer.render(scene,camera);
-    requestAnimationFrame(frame);
-  }
-  function start(){ if(running||reduce) return; running=true; last=performance.now(); requestAnimationFrame(frame); }
-  function stop(){ running=false; }
-  /* só anima enquanto o hero está na tela e a aba está visível */
-  new IntersectionObserver(([e])=>{ onScreen=e.isIntersecting; (onScreen&&!document.hidden)?start():stop(); }).observe(target);
-  document.addEventListener('visibilitychange',()=>{ document.hidden?stop():(onScreen&&start()); });
-  robotMotion.addEventListener('change',()=>{
-    reduce=robotMotion.matches;
-    if(reduce)stop();else if(onScreen&&!document.hidden)start();
-  });
-
-  if(reduce) mixer.update(1.5); /* movimento reduzido: um quadro parado, já no meio da brincadeira */
-  resize();
-  window.__hero3d='ready';
-  target.classList.add('is-ready');
-  const credit=document.getElementById('robotCredit');
-  if(credit) credit.hidden=false;
-}
-
-init().catch(fallback);
-</script>
+<!-- EVA por ARNAW: modelo local, pôster transparente e animação progressiva. -->
+<script type="module" src="js/hero-robot.js"></script>
 </body>
 </html>
