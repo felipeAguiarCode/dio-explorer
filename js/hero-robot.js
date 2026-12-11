@@ -1,11 +1,14 @@
 import * as THREE from '../assets/vendor/three/three.module.min.js';
 import { GLTFLoader } from '../assets/vendor/three/GLTFLoader.js';
 import { RoomEnvironment } from '../assets/vendor/three/RoomEnvironment.js';
-import { createEvePerformance } from './hero-robot-performance.js';
+import { createEvePerformance } from './hero-robot-performance.js?v=eve-reactive-2';
+import { getEveAttention } from './hero-robot-motion.js?v=eve-reactive-2';
 
 // The poster stays visible until the first successful frame, including without WebGL.
 const target = document.getElementById('heroCharacter');
 const stage = target?.querySelector('.ahc-stage');
+const interact = document.getElementById('eveInteract');
+const motionButton = document.getElementById('eveMotion');
 export let heroPerformance = null;
 
 async function init() {
@@ -22,7 +25,7 @@ async function init() {
 
   let model;
   try {
-    const gltf = await new GLTFLoader().loadAsync(new URL('../assets/3d/eve/eve.glb', import.meta.url).href);
+    const gltf = await new GLTFLoader().loadAsync(new URL('../assets/3d/eve/eve.glb?v=eve-reactive-2', import.meta.url).href);
     model = gltf.scene;
   } catch {
     renderer.dispose();
@@ -66,28 +69,48 @@ async function init() {
   camera.lookAt(0, 0, 0);
 
   let raf = 0, visible = true, disposed = false, contextLost = false;
-  let desiredX = 0, desiredY = 0, pointerX = 0, pointerY = 0, lastTime = 0;
+  let lastTime = 0, motionOverride = null, lastGreeting = -Infinity, clickIndex = 0;
+  let desired = { x: 0, y: 0, near: 0 }, attention = { x: 0, y: 0, near: 0 };
+  const bounds = new THREE.Box3();
+  function motionEnabled() { return motionOverride === null ? !motion.matches : motionOverride; }
   function render() { renderer.render(scene, camera); }
   function stop() { cancelAnimationFrame(raf); raf = 0; lastTime = 0; }
-  function canAnimate() { return !disposed && !contextLost && visible && !document.hidden && !motion.matches; }
+  function canAnimate() { return !disposed && !contextLost && visible && !document.hidden && motionEnabled(); }
+  function fitCamera(delta = 0) {
+    heroPerformance.getBounds(bounds);
+    const extent = Math.max(Math.abs(bounds.min.x), Math.abs(bounds.max.x), Math.abs(bounds.min.y), Math.abs(bounds.max.y));
+    const zoom = Math.min(1, 2.275 / (extent + 0.13));
+    camera.zoom += (zoom - camera.zoom) * (zoom < camera.zoom ? 1 : 1 - Math.exp(-3 * delta));
+    camera.updateProjectionMatrix();
+  }
   function frame(now) {
     raf = 0;
     if (!canAnimate()) return;
-    const delta = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0;
+    // Keep gesture timing in real seconds even when a slower device misses frames.
+    const delta = lastTime ? Math.min((now - lastTime) / 1000, 2) : 0;
     lastTime = now;
     const ease = 1 - Math.exp(-5 * delta);
-    pointerX += (desiredX - pointerX) * ease;
-    pointerY += (desiredY - pointerY) * ease;
-    heroPerformance.update(delta, pointerX, pointerY);
+    for (const key of ['x', 'y', 'near']) attention[key] += (desired[key] - attention[key]) * ease;
+    heroPerformance.update(delta, attention);
+    fitCamera(delta);
     render();
     raf = requestAnimationFrame(frame);
   }
   function syncMotion() {
     stop();
     target.classList.toggle('is-paused', !canAnimate());
-    if (motion.matches) {
-      desiredX = desiredY = pointerX = pointerY = 0;
+    const enabled = motionEnabled();
+    if (motionButton) {
+      motionButton.setAttribute('aria-pressed', String(enabled));
+      const label = enabled ? 'Pausar animações da EVA' : 'Animar EVA';
+      motionButton.setAttribute('aria-label', label);
+      motionButton.title = label;
+    }
+    if (!enabled) {
+      desired = { x: 0, y: 0, near: 0 };
+      attention = { ...desired };
       heroPerformance.reset();
+      fitCamera();
       if (!disposed && !contextLost) render();
     }
     if (canAnimate()) raf = requestAnimationFrame(frame);
@@ -96,12 +119,31 @@ async function init() {
     if (disposed || contextLost) return;
     const width = Math.max(1, Math.round(stage.clientWidth));
     renderer.setSize(width, width, false);
+    fitCamera();
     render();
   }
   function pointer(event) {
     if (!canAnimate() || event.pointerType === 'touch') return;
-    desiredX = (event.clientX / innerWidth - 0.5) * 0.28;
-    desiredY = (event.clientY / innerHeight - 0.5) * 0.08;
+    desired = getEveAttention(event.clientX, event.clientY, target.getBoundingClientRect());
+  }
+  function leave(event) {
+    if (!event.relatedTarget) desired = { x: 0, y: 0, near: 0 };
+  }
+  function greet(event) {
+    if (event.pointerType === 'touch' || !canAnimate() || performance.now() - lastGreeting < 5500) return;
+    if (heroPerformance.react('wave')) lastGreeting = performance.now();
+  }
+  function activate() {
+    if (!motionEnabled()) motionOverride = true;
+    const gestures = ['spin', 'tap', 'happy', 'wave', 'read'];
+    let gesture = gestures[clickIndex++ % gestures.length];
+    if (gesture === heroPerformance.getState().action) gesture = gestures[clickIndex++ % gestures.length];
+    heroPerformance.react(gesture);
+    syncMotion();
+  }
+  function toggleMotion() {
+    motionOverride = !motionEnabled();
+    syncMotion();
   }
   const resizeObserver = new ResizeObserver(resize);
   const intersectionObserver = new IntersectionObserver(([entry]) => {
@@ -113,6 +155,8 @@ async function init() {
     contextLost = true;
     target.classList.remove('is-ready');
     window.__hero3d = 'fallback';
+    if (interact) interact.hidden = true;
+    if (motionButton) motionButton.hidden = true;
     syncMotion();
   }
   function restored() {
@@ -120,6 +164,8 @@ async function init() {
     resize();
     target.classList.add('is-ready');
     window.__hero3d = 'ready';
+    if (interact) interact.hidden = false;
+    if (motionButton) motionButton.hidden = false;
     syncMotion();
   }
   function pageHide(event) {
@@ -131,6 +177,10 @@ async function init() {
     motion.removeEventListener('change', syncMotion);
     document.removeEventListener('visibilitychange', syncMotion);
     removeEventListener('pointermove', pointer);
+    removeEventListener('pointerout', leave);
+    interact?.removeEventListener('pointerenter', greet);
+    interact?.removeEventListener('click', activate);
+    motionButton?.removeEventListener('click', toggleMotion);
     removeEventListener('pagehide', pageHide);
     removeEventListener('pageshow', syncMotion);
     canvas.removeEventListener('webglcontextlost', lost);
@@ -152,11 +202,17 @@ async function init() {
   resize();
   target.classList.add('is-ready');
   window.__hero3d = 'ready';
+  if (interact) interact.hidden = false;
+  if (motionButton) motionButton.hidden = false;
   resizeObserver.observe(stage);
   intersectionObserver.observe(target);
   motion.addEventListener('change', syncMotion);
   document.addEventListener('visibilitychange', syncMotion);
   addEventListener('pointermove', pointer, { passive: true });
+  addEventListener('pointerout', leave, { passive: true });
+  interact?.addEventListener('pointerenter', greet);
+  interact?.addEventListener('click', activate);
+  motionButton?.addEventListener('click', toggleMotion);
   addEventListener('pagehide', pageHide);
   addEventListener('pageshow', syncMotion);
   canvas.addEventListener('webglcontextlost', lost);

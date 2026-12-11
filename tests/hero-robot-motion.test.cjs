@@ -66,3 +66,51 @@ test('leitura, consulta e toque aparecem somente nos gestos correspondentes e o 
   assert.ok(spin.scale < 0.8);
   assert.notDeepEqual(sampleEvePose('think', 0.5).eyes[0], sampleEvePose('think', 0.5).eyes[1]);
 });
+
+test('a EVA começa acenando e o tempo dos gestos continua correto com poucos frames', async () => {
+  const { createEveDirector } = await motion;
+  const fast = createEveDirector(42), slow = createEveDirector(42);
+  assert.equal(fast.getState().action, 'wave');
+  for (let frame = 0; frame < 120; frame++) fast.update(1 / 60);
+  for (let frame = 0; frame < 8; frame++) slow.update(0.25);
+  assert.equal(slow.getState().action, 'wave');
+  assert.ok(Math.abs(fast.getState().progress - slow.getState().progress) < 1e-8);
+  assert.ok(Math.abs(slow.update(0).left[2]) > 2 || Math.abs(slow.update(0).right[2]) > 2);
+  for (let step = 0; step < 100; step++) {
+    slow.update(0.1);
+    if (!['wave', 'idle'].includes(slow.getState().action)) break;
+  }
+  assert.ok(['inspect', 'read', 'think', 'spin', 'tap', 'happy', 'stretch', 'surprise'].includes(slow.getState().action));
+});
+
+test('as reações ao clique interrompem uma pose com transição contínua, inclusive durante o giro', async () => {
+  const { createEveDirector } = await motion;
+  const director = createEveDirector(4);
+  director.request('spin');
+  const before = director.update(2.2);
+  assert.equal(director.request('think'), true);
+  const initial = director.update(0);
+  assert.deepEqual(initial.root, before.root);
+  assert.deepEqual(initial.left, before.left);
+  let previous = initial;
+  for (let frame = 0; frame < 30; frame++) {
+    const pose = director.update(1 / 60);
+    const angularChange = Math.abs(Math.atan2(Math.sin(pose.root[1] - previous.root[1]), Math.cos(pose.root[1] - previous.root[1])));
+    assert.ok(angularChange < 0.4);
+    previous = pose;
+  }
+  assert.equal(director.getState().action, 'think');
+  assert.equal(director.request('unknown'), false);
+  assert.equal(director.request('think'), false);
+});
+
+test('a atenção usa as coordenadas locais da EVA e limita direção, proximidade e entradas inválidas', async () => {
+  const { getEveAttention } = await motion;
+  const rect = { left: 100, top: 200, width: 300, height: 300 };
+  assert.deepEqual(getEveAttention(250, 350, rect), { x: 0, y: 0, near: 1 });
+  assert.ok(getEveAttention(100, 200, rect).x < 0);
+  assert.ok(getEveAttention(400, 500, rect).y > 0);
+  assert.deepEqual(getEveAttention(9999, -9999, rect), { x: 1, y: -1, near: 0 });
+  for (const bounds of [null, { ...rect, width: 0 }]) assert.deepEqual(getEveAttention(250, 350, bounds), { x: 0, y: 0, near: 0 });
+  assert.deepEqual(getEveAttention(NaN, 350, rect), { x: 0, y: 0, near: 0 });
+});

@@ -1,5 +1,5 @@
 import * as THREE from '../assets/vendor/three/three.module.min.js';
-import { createEveDirector, sampleEvePose } from './hero-robot-motion.js';
+import { createEveDirector, sampleEvePose } from './hero-robot-motion.js?v=eve-reactive-2';
 
 function joint(model, name, position, nodes) {
   const group = new THREE.Group();
@@ -60,6 +60,8 @@ export function createEvePerformance(model, pivot, seed) {
   ripple.position.set(-0.96, -0.2, 2.2);
   ripple.visible = false;
   model.add(ripple);
+  const meshes = [];
+  model.traverse(node => { if (node.geometry) meshes.push(node); });
 
   function setHologram(group, opacity) {
     group.visible = opacity > 0.01;
@@ -68,23 +70,33 @@ export function createEvePerformance(model, pivot, seed) {
       if (node.material) node.material.opacity = opacity * (node.isMesh ? 0.08 : 0.85);
     });
   }
-  function apply(pose, pointerX = 0, pointerY = 0) {
-    pivot.rotation.set(pose.root[0] + pointerY, pose.root[1] - 0.2 + pointerX, pose.root[2]);
+  function apply(pose, attention = {}) {
+    const x = Math.max(-1, Math.min(1, attention.x || 0)), y = Math.max(-1, Math.min(1, attention.y || 0));
+    const near = Math.max(0, Math.min(1, attention.near || 0)), weight = pose.attention;
+    pivot.rotation.set(pose.root[0] + y * 0.065 * weight, pose.root[1] - 0.2 + x * 0.13 * weight, pose.root[2]);
     pivot.position.set(...pose.position);
-    pivot.scale.setScalar(pose.scale);
-    head.rotation.set(...pose.head);
+    pivot.position.x += x * near * 0.035;
+    pivot.scale.setScalar(pose.scale * (1 + near * 0.015));
+    head.rotation.set(pose.head[0] + y * 0.28 * weight, pose.head[1] + x * 0.5 * weight, pose.head[2] - x * 0.055 * weight);
+    right.position.y = 0.1 + pose.rightLift;
+    left.position.y = 0.1 + pose.leftLift;
     right.rotation.set(...pose.right);
     left.rotation.set(...pose.left);
+    const welcomingArm = x < 0 ? right : left;
+    welcomingArm.rotation.z += (x < 0 ? -1 : 1) * near * (1 - pose.gestureWeight) * 0.55;
     eyes.forEach((eye, index) => {
       eye.node.scale.copy(eye.scale);
       eye.node.scale.y *= pose.eyeScale[index];
       eye.node.position.copy(eye.position);
-      eye.node.position.x += pose.gaze[0];
-      eye.node.position.y += pose.gaze[1];
+      eye.node.position.x += pose.gaze[0] + x * 0.055 * weight;
+      eye.node.position.y += pose.gaze[1] - y * 0.028 * weight;
       eye.node.morphTargetInfluences?.fill(0);
-      for (const [name, value] of Object.entries(pose.eyes[index])) {
+      const expression = { ...pose.eyes[index] };
+      expression.curious = Math.max(expression.curious || 0, near * 0.28 * weight);
+      const total = Math.max(1, Object.values(expression).reduce((sum, value) => sum + value, 0));
+      for (const [name, value] of Object.entries(expression)) {
         const morph = eye.node.morphTargetDictionary?.[name];
-        if (morph !== undefined) eye.node.morphTargetInfluences[morph] = value;
+        if (morph !== undefined) eye.node.morphTargetInfluences[morph] = value / total;
       }
     });
     setHologram(book, pose.book);
@@ -94,9 +106,26 @@ export function createEvePerformance(model, pivot, seed) {
     ripple.material.opacity = pose.ripple * 0.8;
     ripple.scale.setScalar(pose.rippleScale);
   }
-  function update(delta, pointerX = 0, pointerY = 0) {
-    apply(director.update(delta), pointerX, pointerY);
+  function update(delta, attention) {
+    apply(director.update(delta), attention);
   }
   function reset() { apply(sampleEvePose(null, 0, 0)); }
-  return { update, reset, applyPose: apply, getState: director.getState };
+  function getBounds(box) {
+    pivot.updateMatrixWorld(true);
+    box.makeEmpty();
+    for (const mesh of meshes) {
+      let visible = true;
+      for (let parent = mesh; parent; parent = parent.parent) if (!parent.visible) { visible = false; break; }
+      if (visible) box.expandByObject(mesh);
+    }
+    return box;
+  }
+  function getPoseState() {
+    return {
+      head: head.rotation.toArray().slice(0, 3),
+      left: left.rotation.toArray().slice(0, 3), right: right.rotation.toArray().slice(0, 3),
+      eyes: eyes.map(eye => ({ position: eye.node.position.toArray(), expression: [...(eye.node.morphTargetInfluences || [])] }))
+    };
+  }
+  return { update, reset, applyPose: apply, getState: director.getState, react: director.request, getBounds, getPoseState };
 }
