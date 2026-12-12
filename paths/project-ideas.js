@@ -162,7 +162,8 @@ var PROJECT_IDEAS=[
 var TECH_ICONES={
   'React':{skill:'react'}, 'Python':{skill:'python'}, 'Java':{skill:'java'}, 'JavaScript':{skill:'javascript-node'},
   'C#/.NET':{skill:'dotnet'}, 'Go':{skill:'go'}, 'Kotlin':{skill:'kotlin'}, 'Flutter':{skill:'flutter'},
-  'AWS':{skill:'aws'}, 'Azure':{skill:'azure'}, 'Segurança':{skill:'cybersecurity'},
+  'AWS':{skill:'aws'}, 'Azure':{skill:'azure'},
+  'Segurança':{cor:'#0E7490', logo:'<path d="M12 2.2l7.6 3v5.8c0 4.8-3.2 8.8-7.6 10.7-4.4-1.9-7.6-5.9-7.6-10.7V5.2z"/><rect x="9" y="11" width="6" height="5.2" rx="1" fill="var(--ori-k)"/><path d="M10.1 11V9.6a1.9 1.9 0 0 1 3.8 0V11" fill="none" stroke="var(--ori-k)" stroke-width="1.4"/>'},
   'HTML':{cor:'#E34F26', logo:'<path d="M4 2.5h16l-1.5 17L12 21.5l-6.5-2z"/><text x="12" y="16.2" text-anchor="middle" font-size="10" font-weight="800" font-family="Arial,Helvetica,sans-serif" fill="var(--ori-k)">5</text>'},
   'CSS':{cor:'#1572B6', logo:'<path d="M4 2.5h16l-1.5 17L12 21.5l-6.5-2z"/><text x="12" y="16.2" text-anchor="middle" font-size="10" font-weight="800" font-family="Arial,Helvetica,sans-serif" fill="var(--ori-k)">3</text>'},
   'TypeScript':{cor:'#3178C6', logo:'<text x="20" y="19.6" text-anchor="end" font-size="11" font-weight="800" font-family="Arial,Helvetica,sans-serif">TS</text>'},

@@ -19,8 +19,10 @@ test('cobre todas as leituras do caminho e dos painéis de especialização',()=
   Object.entries(catalog).forEach(([id,article])=>{
     if(article.ancora?.some(anchor=>steps.has(anchor)))expected.add(Number(id));
   });
-  assert.deepEqual(Object.keys(readings).map(Number).sort((a,b)=>a-b),[...expected].sort((a,b)=>a-b));
-  assert.equal(expected.size,27);
+  // Os artigos de VS Code e lógica de programação usam a edição geral do blog.
+  const generalReadings=[303,316];
+  assert.deepEqual(Object.keys(readings).map(Number).concat(generalReadings).sort((a,b)=>a-b),[...expected].sort((a,b)=>a-b));
+  assert.equal(Object.keys(readings).length,27);
 });
 
 test('leituras têm seções próprias, diagramas coerentes e feedback explicativo',()=>{

@@ -756,7 +756,7 @@ function buildMap(def){
         });
       }else{
         var alts=st.opts.map(function(o){
-          return {label:o.l,skill:skillFor(def.career,o.l),nodes:o.n.filter(available).map(function(id){ return node(id,'alt'); })};
+          return {label:o.l,roadmap:o.roadmap||skillFor(def.career,o.l),nodes:o.n.filter(available).map(function(id){ return node(id,'alt'); })};
         }).filter(function(a){ return a.nodes.length; });
         if(alts.length) rows.push({kind:'fork',label:st.fork,alts:alts});
       }
@@ -1462,7 +1462,7 @@ function showMap(id,nodeKey){
           +r.alts.map(function(a){
             return '<div class="alt"><div class="alt-label">'+esc(a.label)+'</div>'
               +a.nodes.map(function(n){ n.alt=a; n.fork=r.label; return nodeBtn(n); }).join('')
-              +(a.skill?'<a class="alt-link" href="#'+a.skill+'">Ver roadmap de '+esc(DEFS[a.skill].name)+' →</a>':'')+'</div>';
+              +(a.roadmap?'<a class="alt-link" href="#'+a.roadmap+'">Ver roadmap de '+esc(DEFS[a.roadmap].name)+' →</a>':'')+'</div>';
           }).join('')+'</div></div></div>';
       }else{
         body+='<div class="row"><div class="col l">'+sideHtml(r.left)+'</div>'
@@ -1653,7 +1653,7 @@ function openPanel(key,updateHash){
         +related.map(function(t){ return '<li><a href="'+esc(t.u)+'"><b>'+esc(t.t)+'</b><small>'+esc(t.tag)+' · '+t.min+' min</small></a></li>'; }).join('')
         +'</ul></div>';
     }
-    if(n.cls==='alt'&&n.alt.skill) h+='<div class="pn-sec"><h3>Roadmap desta rota</h3><a class="pn-step" href="#'+n.alt.skill+'">Ver roadmap de '+esc(DEFS[n.alt.skill].name)+GO_SVG+'</a></div>';
+    if(n.cls==='alt'&&n.alt.roadmap) h+='<div class="pn-sec"><h3>Roadmap desta rota</h3><a class="pn-step" href="#'+n.alt.roadmap+'">Ver roadmap de '+esc(DEFS[n.alt.roadmap].name)+GO_SVG+'</a></div>';
     if(n.anchor) h+='<div class="pn-sec"><h3>Reforça</h3>'+stepBtn(n.anchor)+'</div>';
     else{
       var nx=nextOf(n);
@@ -1717,10 +1717,16 @@ function route(){
   var raw=location.hash.replace(/^#/,''), q='', qi=raw.indexOf('?');
   if(qi>=0){ q=raw.slice(qi+1); raw=raw.slice(0,qi); }
   var h=decodeURIComponent(raw), parts=h.split('/'), key=parts[0];
+  var nodeKey=parts[1]&&encodeURIComponent(parts[1]);
+  /* links salvos antes da unificação, incluindo o projeto que ficava em Especializações */
+  if(key==='cybersecurity'||(key==='emergentes'&&parts[1]==='t88')){
+    key='ciberseguranca';
+    history.replaceState(null,'','#'+key+(nodeKey?'/'+nodeKey:'')+(q?'?'+q:''));
+  }
   if(key==='project-ideas'&&IDEAS.length){ showList(key); showIdeas(q,parts[1]); return; }
   if(key==='lesson-packs'&&PACKS.length) return parts[1]?showPack(parts[1]):showList(key);
   if(SOON[key]) return showList(key);
-  if(DEFS[key]) return showMap(key,parts[1]);
+  if(DEFS[key]) return showMap(key,nodeKey);
   showList('roadmaps',key==='role-based'||key==='skill-based'?key:null);
 }
 window.addEventListener('hashchange',route);

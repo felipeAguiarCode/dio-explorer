@@ -8,7 +8,8 @@
             {r:id, s:'proj'}     projeto     |  {r:id, s:'ment'}  mentoria
             {fork:"rótulo", opts:[{l:"Python", n:[18,17]}, ...]}  escolha 1 entre rotas
                                  opt:[id] adiciona extensões opcionais ao roadmap da rota
-                                 (cada rota vira um roadmap skill-based em paths/roadmaps-skill.js)
+                                 roadmap:<id> aponta para um mapa já existente. As demais rotas
+                                 podem ter um mapa próprio em paths/roadmaps-skill.js.
             {d:"Projetos"}       divisória com título
    ===================================================================== */
 var IC={
@@ -111,10 +112,10 @@ var CAREERS=[
    summary:"Quero proteger sistemas e dados, analisar vulnerabilidades e responder a incidentes.",
    tag:"Quero proteger sistemas, aplicações e dados: aprender Linux e redes, analisar vulnerabilidades, controlar acessos e investigar incidentes. Depois, aprofundar em segurança de aplicações ou infraestrutura e cloud.",
    steps:[
-     {r:54,s:'base'},{r:28,s:'opt'},{r:302},{r:310,s:'art'},{r:21,s:'opt'},
-     {r:375},{r:377},{r:378},{r:18},{r:36},{r:408},{r:409},{r:362,s:'art'},
+     {r:54,s:'base'},{r:28},{r:302},{r:310,s:'art'},{r:21,s:'opt'},
+     {r:375},{r:377},{r:378},{r:18},{r:36},{r:88,s:'proj'},{r:408},{r:409},{r:362,s:'art'},
      {fork:'Escolha seu aprofundamento',opts:[
-       {l:'Segurança de aplicações (AppSec)',n:[17,58,88]},
+       {l:'Segurança de aplicações (AppSec)',n:[17,58]},
        {l:'Infraestrutura e cloud',n:[3,49,412]}
      ]},
      {r:407},{r:410},{r:411}]},
@@ -154,13 +155,12 @@ var CAREERS=[
    tag:"Eu quero me aprofundar em áreas mais avançadas da tecnologia, depois de já ter uma base em programação.",
    steps:[
      {fork:"Escolha uma especialização",opts:[
-       {l:"Cybersecurity",n:[36]},
+       {l:"Cibersegurança",n:[36],roadmap:'ciberseguranca'},
        {l:"Web3 & Blockchain",n:[34,52]},
        {l:"IoT",n:[37]},
        {l:"Low-code (OutSystems)",n:[30]},
        {l:"CRM (Dynamics 365)",n:[63]}
-     ]},
-     {d:"Projetos"},{r:88,s:'proj'}]},
+     ]}]},
 
   {id:"gestao",name:"Gestão & Ágil",hue:"#475569",icon:IC.gestao,
    tag:"Quero liderar times e processos, aplicando metodologias ágeis em qualquer área técnica.",
